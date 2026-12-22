@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22 13:37 (台灣時間)",
+  "updated_at": "2026-12-22 14:39 (台灣時間)",
   "weather": {
-    "temp": 12.3,
+    "temp": 12.4,
     "desc": "晴朗",
     "daily": [
       {
@@ -161,9 +161,9 @@
       "is_new": false
     },
     {
-      "title": "名古屋MIRAI TOWER傳火警 出動20車撲滅、無人傷亡 - Rti 中央廣播電臺",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GOHhmTEpZc09abGs2WVpuTmhLdmZhZHpldVE5X2R5ajNOaFFyVHNtNlhWN1hkZUt5MkxlanAxVmU3Z2RNUkN1cEl5b0c0Nk9WR3JLLXpvVQ?oc=5",
-      "source": "Rti 中央廣播電臺",
+      "title": "影音／日本地標驚傳火警！名古屋電視塔濃煙狂竄 30人急疏散 - TVBS新聞",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15ejlEMldSeHFUMmtMcTJBeTYwaEZnd1JwRUplV3lHUThfdEhlRERmSHBnUGp6NFJPZ0I4MmxJZzVONW01ejJFTkZWMFVkWU0?oc=5",
+      "source": "TVBS新聞",
       "date": "2026/09/26 15:00",
       "ts": 1790406000,
       "is_new": false
