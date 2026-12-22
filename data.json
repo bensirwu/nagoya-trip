@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-22 18:35 (台灣時間)",
+  "updated_at": "2026-12-22 19:29 (台灣時間)",
   "weather": {
-    "temp": 8.9,
-    "desc": "多雲",
+    "temp": 8.3,
+    "desc": "晴朗",
     "daily": [
       {
         "date": "12-22",
@@ -14,25 +14,25 @@
         "date": "12-23",
         "min": 3,
         "max": 14,
-        "rain": 68
+        "rain": 57
       },
       {
         "date": "12-24",
         "min": 6,
         "max": 15,
-        "rain": 87
+        "rain": 98
       },
       {
         "date": "12-25",
         "min": 5,
         "max": 8,
-        "rain": 52
+        "rain": 94
       },
       {
         "date": "12-26",
         "min": -1,
         "max": 7,
-        "rain": 39
+        "rain": 59
       }
     ]
   },
@@ -65,19 +65,19 @@
       "is_new": false
     },
     {
-      "title": "飛驒高山「出張輪島朝市」11月22、23日 陣屋前與宮川朝市支援能登震災復興 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxOa09ZdXVjbEJoMUVmbFlkZ2NyanQyd0FjMHVaZXF5UUswQ2pNbTZuSzlhdGZfcWp5MW1KZERFSURYZWdpMjY0c1M1ZW44eHNWMlpRS0VLMkV1R2dsblExNTM3LVBwV00xaFBBd08xMXZRblJTSjc4QU11WTJJbVhYeEZLd3JlRHlpaXZzVDk5TnFTM1JPNkFHcUZQZEFudl8wUkdaQ2NEV29wdUE3VllQZmpGMkJDZ1o3N21LS2hZYW52dHZkNlRZajNWb3I5dDJWRjdXZmVQcF9PZTNBR082SmdTSG9iNXd3VUJiV2doRjA5eDlBdTZXcVdweGZIYkhVdnFqaXh0SllBeVpkRk9YVDc3NWhkV3lhWF9UclJlcE9uTDJUajZhd084UXNYLV85Q2FyaUtnTmlhTHBIRWtaYTRPMzJrNWFNc0lyNTVLUGgyX2hFTk1RRVZKS0VKamhOVjlB?oc=5",
-      "source": "報新聞 Mega News",
-      "date": "2026/11/01 15:00",
-      "ts": 1793516400,
-      "is_new": false
-    },
-    {
       "title": "北海道賞雪、白川鄉合掌村點燈、東北樹冰與溫泉美食日本冬季5大最熱門行程一次看| 旅人生活| 品味 - 經濟日報",
       "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5OdFoxMnA0OFV6S3dYcTFPVzNVZnFlaE1PYWd0T1ZIM0ozVGpicGFRSjVOWkJZOG1vdHp0bXZRdm1nS3VPTVJ5YkNwMzY1bUh2cUlMSmU0RTFZeTVZ?oc=5",
       "source": "經濟日報",
       "date": "2026/10/25 15:00",
       "ts": 1792911600,
+      "is_new": false
+    },
+    {
+      "title": "飛驒高山「本陣平野屋 櫻明莊」12月21日開幕 酒藏巡禮、夜間導覽與單車里山遊 - 報新聞 Mega News",
+      "link": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxPNFlXZUpOc3U4ODJlaS1VczN0MTlrWVg3OXRLUm9uLXFyYWRDLU5QX1BQYjVvQ0xLdzVBRTh3dXZmUUlpTU12VWc3UnhHaDczejBZZTdYTGIydnZ4NEhPRzN2OFFYRl9lUWdJNFFaQWRiUkFaUnNDZ2U4YTBBdU9oams4OVJYcWpsbHJYNHpuUWJxVmo4a3hYU1BxOHVwNnBVWmVnN0c0UGZMdXcxdlNxOHExcGl5eFRIWi00dkxHQVJXbEtWMlFkSUZ4SGR1YlVEdWVHa25jb3R4VFRXaXZDOHY5QjhKTVRoVEVmclJMWGVJa3Rqb2Q5cTNjQXgwLUtSQzczWkZFWFFLT09DSEplWkt5RnkwTVFjTVlGQ09sNzN2d0c0c3F4aF9sVkk1Sk5GSEtrRThpbHdKQmhpWXdUUlV4dzVrVDh0YTFiaGk5aFltdm9xM2haaklIX3F5WlgyZFE?oc=5",
+      "source": "報新聞 Mega News",
+      "date": "2026/10/22 15:00",
+      "ts": 1792652400,
       "is_new": false
     },
     {
