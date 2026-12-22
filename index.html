@@ -199,8 +199,9 @@
 
         if(data.family_favorites){
           document.getElementById('family-box').innerHTML = data.family_favorites.map(g=>`
-            <div class="card"><div class="card-header"><h2>${g.group}</h2></div>
+            <div class="card">${g.photo?`<img class="rec-photo" src="${g.photo}" alt="${g.group}" loading="lazy">`:''}<div class="card-header"><h2>${g.group}</h2></div>
             ${g.items.map(r=>`<div style="padding:8px 0;border-bottom:1px dashed #eee;">
+              ${r.photo?`<img class="rec-photo" src="${r.photo}" alt="${r.name}" loading="lazy" style="height:140px;">`:''}
               <strong>${r.name}</strong>
               <p style="font-size:0.9rem;color:#555;">${r.note}</p>
               ${r.map?`<a class="map-link" href="${mapUrl(r.map)}" target="_blank" rel="noopener">在 Google Maps 開啟導航 →</a>`:''}
