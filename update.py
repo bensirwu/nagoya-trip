@@ -38,10 +38,13 @@ except Exception as e:
 
 # 3. 跨網站多組關鍵字搜尋最新名古屋動態
 queries = [
-    "名古屋 旅遊 OR 名古屋 景點 OR 名古屋 活動 OR 名古屋 美食",
-    "白川鄉 OR 飛驒高山 OR 犬山城 OR 吉卜力公園 OR 榮商圈",
-    "(site:letsgojp.com OR site:kkday.com OR site:klook.com OR site:travel.ettoday.net OR site:supertaste.tvbs.com.tw OR site:yahoo.com.tw) 名古屋"
+    "名古屋 旅遊 OR 名古屋城 OR 熱田神宮 OR 大須商店街 OR 榮商圈",
+    "白川鄉合掌村 OR 飛驒高山 OR 犬山城 OR 吉卜力公園 門票",
+    "リラックマストア 名古屋 OR 名古屋パルコ OR 3COINS 名古屋 OR 三井アウトレットパーク岡崎 OR ジャズドリーム長島",
+    "名古屋 冬季燈飾 OR 久屋大通 OR MIRAI TOWER OR 中部國際機場 OR 國泰航空 名古屋"
 ]
+KEYWORDS = ["名古屋","白川鄉","合掌村","飛驒","高山","犬山","吉卜力","熱田","大須","榮","栄","久屋","綠洲21","オアシス21","MIRAI","拉拉熊","リラックマ","角落生物","すみっコ","PARCO","パルコ","3COINS","Standard Products","THREEPPY","CouCou","Lattice","Seria","二手","古著","古着","2nd STREET","BOOKOFF","KOMEHYO","Outlet","outlet","アウトレット","岡崎","長島","土岐","中部國際機場","セントレア","國泰","名鐵","地鐵","地下鐵","味噌","鰻魚飯","手羽先","矢場","蓬萊軒","Workman","ワークマン","退稅","免稅"]
+EXCLUDE = ["地震","火災","事故","殺人","選舉","棒球","足球","中日龍","股市","房價"]
 
 all_news = []
 seen_titles = set()
@@ -63,6 +66,10 @@ for q in queries:
             # 去除重複標題（比對前 18 字）
             clean_key = raw_title[:18]
             if not raw_title or clean_key in seen_titles:
+                continue
+            if not any(k in raw_title for k in KEYWORDS):
+                continue
+            if any(k in raw_title for k in EXCLUDE):
                 continue
             seen_titles.add(clean_key)
 
@@ -94,7 +101,7 @@ for q in queries:
 # 依照發布時間由新到舊排序，保留最新 25 則
 if all_news:
     all_news.sort(key=lambda x: x["ts"], reverse=True)
-    data["news"] = all_news[:25]
+    data["news"] = all_news[:15]
 
 # 4. 寫回 data.json
 with open("data.json", "w", encoding="utf-8") as f:
