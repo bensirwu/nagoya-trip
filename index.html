@@ -18,13 +18,19 @@
     .section { display: none; }
     .section.active { display: block; }
     .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .card h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; border-left: 4px solid var(--primary); padding-left: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card h2 { font-size: 1.1rem; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 8px; margin: 0; }
+    .mark-all-btn { border: 1px solid #ccc; background: #fff; color: #555; font-size: 0.78rem; padding: 4px 10px; border-radius: 14px; cursor: pointer; }
     .alert-item { background: #fff8e6; border-left: 4px solid #e6a23c; padding: 10px 12px; margin-bottom: 8px; border-radius: 6px; font-size: 0.9rem; }
     .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 10px; }
     .weather-day { background: #f0f5f3; padding: 10px; border-radius: 8px; text-align: center; font-size: 0.85rem; }
-    .news-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+    .news-item { padding: 12px 0; border-bottom: 1px solid #eee; }
     .news-item:last-child { border-bottom: none; }
     .news-item a { color: #1a56db; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .news-item.is-read a { color: #666; font-weight: 500; }
+    .badge { display: inline-block; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; vertical-align: middle; }
+    .badge-new { background: #e53e3e; color: #fff; }
+    .badge-unread { background: #2b6cb0; color: #fff; }
     .news-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     .day-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
     ul { padding-left: 20px; font-size: 0.92rem; }
@@ -48,22 +54,25 @@
   <div class="container">
     <div id="latest" class="section active">
       <div class="card">
-        <h2>名古屋近期天氣預報</h2>
+        <div class="card-header"><h2>名古屋近期天氣預報</h2></div>
         <div id="weather-box">載入中...</div>
       </div>
       <div class="card">
-        <h2>行前重點提醒（設施與活動）</h2>
+        <div class="card-header"><h2>行前重點提醒（設施與活動）</h2></div>
         <div id="alerts-box"></div>
       </div>
       <div class="card">
-        <h2>名古屋最新旅遊動態（每日自動更新）</h2>
+        <div class="card-header">
+          <h2>名古屋最新動態（每小時更新）</h2>
+          <button class="mark-all-btn" onclick="markAllRead()">全部標為已讀</button>
+        </div>
         <div id="news-box">載入中...</div>
       </div>
     </div>
 
     <div id="itinerary" class="section">
       <div class="card">
-        <h2>航班與住宿資訊</h2>
+        <div class="card-header"><h2>航班與住宿資訊</h2></div>
         <div id="flight-hotel-box" style="font-size:0.92rem;"></div>
       </div>
       <div id="itinerary-box"></div>
@@ -75,6 +84,59 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'nagoya_read_news_links';
+    let currentNews = [];
+
+    function getReadLinks() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveReadLinks(set) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    }
+
+    function markRead(idx) {
+      const item = currentNews[idx];
+      if (!item) return;
+      const readSet = getReadLinks();
+      readSet.add(item.link);
+      saveReadLinks(readSet);
+      renderNews();
+    }
+
+    function markAllRead() {
+      const readSet = getReadLinks();
+      currentNews.forEach(n => readSet.add(n.link));
+      saveReadLinks(readSet);
+      renderNews();
+    }
+
+    function renderNews() {
+      const box = document.getElementById('news-box');
+      if (!currentNews || currentNews.length === 0) {
+        box.innerHTML = '<p style="color:#666;font-size:0.9rem;">尚未執行自動抓取，請至 GitHub Actions 手動觸發一次或等待整點排程。</p>';
+        return;
+      }
+      const readSet = getReadLinks();
+      box.innerHTML = currentNews.map((n, idx) => {
+        const isRead = readSet.has(n.link);
+        const newBadge = n.is_new ? '<span class="badge badge-new">新消息</span>' : '';
+        const unreadBadge = !isRead ? '<span class="badge badge-unread">未讀</span>' : '';
+        const sourceText = n.source ? `${n.source}・` : '';
+        return `
+          <div class="news-item ${isRead ? 'is-read' : ''}">
+            <a href="${n.link}" target="_blank" rel="noopener" onclick="markRead(${idx})">${n.title}</a>
+            ${newBadge}${unreadBadge}
+            <div class="news-meta">${sourceText}${n.date}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function showTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -98,13 +160,8 @@
 
         document.getElementById('alerts-box').innerHTML = data.alerts.map(a => `<div class="alert-item">${a}</div>`).join('');
 
-        if (data.news && data.news.length > 0) {
-          document.getElementById('news-box').innerHTML = data.news.map(n =>
-            `<div class="news-item"><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a><div class="news-meta">${n.date}</div></div>`
-          ).join('');
-        } else {
-          document.getElementById('news-box').innerHTML = '<p style="color:#666;font-size:0.9rem;">尚未執行自動抓取，請至 GitHub Actions 手動觸發一次或等待每日排程。</p>';
-        }
+        currentNews = data.news || [];
+        renderNews();
 
         document.getElementById('flight-hotel-box').innerHTML = `
           <p><strong>去程：</strong>${data.trip_info.flight_out}</p>
