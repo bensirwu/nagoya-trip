@@ -45,7 +45,7 @@ queries = [
     "MIRAI TOWER 名古屋 OR オアシス21 OR 中部國際機場 セントレア OR 國泰航空 名古屋 OR 名古屋 退稅"
 ]
 KEYWORDS = ["名古屋城","熱田神宮","大須","榮","栄","錦","久屋","綠洲21","オアシス21","MIRAI","白川鄉","合掌村","飛驒","高山","拉拉熊","リラックマ","名古屋パルコ","3COINS","2nd STREET","セカンドストリート","KOMEHYO","アウトレット岡崎","岡崎アウトレット","中部國際機場","セントレア","國泰","名鐵","地鐵","地下鐵","Workman","ワークマン","イオンモールナゴヤドーム前","退稅","免稅"]
-EXCLUDE = ["地震","火災","事故","殺人","選舉","棒球","足球","中日龍","股市","房價","犬山","吉卜力","長島","土岐","松井珠理奈"]
+EXCLUDE = ["地震","火災","事故","殺人","選舉","棒球","足球","中日龍","股市","房價","犬山","吉卜力","長島","土岐","松井珠理奈","亞運","アジア大会","獎牌","メダル","スポーツ","卓球","バレーボール"]
 
 all_news = []
 seen_titles = set()
@@ -99,10 +99,15 @@ for q in queries:
     except Exception as e:
         print(f"抓取失敗 ({q}):", e)
 
-# 依照發布時間由新到舊排序，保留最新 25 則
-if all_news:
-    all_news.sort(key=lambda x: x["ts"], reverse=True)
-    data["news"] = all_news[:15]
+# 保留人工查證的最新動態（date 含「查證」），自動抓取只補最近 30 天、行程相關的新聞，
+# 避免每小時自動更新把查證內容洗掉、塞入舊聞與雜訊
+curated = [n for n in data.get("news", []) if "查證" in str(n.get("date", ""))]
+curated_keys = {n.get("title", "")[:18] for n in curated}
+fresh = [n for n in all_news
+         if n["ts"] and (now_tw.timestamp() - n["ts"]) <= 30 * 24 * 3600
+         and n["title"][:18] not in curated_keys]
+fresh.sort(key=lambda x: x["ts"], reverse=True)
+data["news"] = (curated + fresh)[:15]
 
 # 4. 寫回 data.json
 with open("data.json", "w", encoding="utf-8") as f:

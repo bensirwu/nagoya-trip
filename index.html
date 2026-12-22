@@ -117,6 +117,16 @@ a{color:#1d4ed8;}
 .news-item{transition:background .15s;border-radius:8px;padding-left:8px!important;padding-right:8px!important;}
 .news-item:hover{background:rgba(255,255,255,.55);}
 </style>
+
+<style>
+/* 2026-12-22 readability over watermark + heading ornament (travel-site style) */
+.card{background:rgba(255,252,245,.72)!important;box-shadow:0 6px 18px rgba(90,60,30,.10)!important;}
+.card-header h2{position:relative;padding-bottom:6px;}
+.card-header h2::after{content:'';position:absolute;left:8px;bottom:0;width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#b91c3a,#d4a017);}
+.rec-photo{transition:transform .25s ease,box-shadow .25s ease;}
+.rec-photo:hover{transform:scale(1.015);box-shadow:0 8px 20px rgba(90,60,30,.18);}
+@media (prefers-reduced-motion: reduce){#snow{display:none!important;}*{transition:none!important;animation:none!important;}}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow"),x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();</script>
   <header>
