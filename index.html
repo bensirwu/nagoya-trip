@@ -332,5 +332,15 @@ a{color:#1d4ed8;}
     <div>網站造訪人次</div>
     <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;">
   </footer>
+<style>
+/* 2026-12-23 back-to-top button (long tabs on mobile) */
+#to-top{position:fixed;right:16px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid #b91c3a;background:rgba(255,252,245,.94);color:#b91c3a;font-size:1.15rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(90,60,30,.25);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;}
+#to-top.show{opacity:1;pointer-events:auto;transform:none;}
+#to-top:focus-visible{outline:3px solid #b91c3a;outline-offset:2px;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+<button id="to-top" type="button" aria-label="回到頂部">↑</button>
+<script>(function(){var b=document.getElementById('to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
 </body>
 </html>
