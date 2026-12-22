@@ -1,9 +1,40 @@
 {
-  "updated_at": "尚未執行排程更新",
+  "updated_at": "2026-12-22 11:30 (台灣時間)",
   "weather": {
-    "temp": "--",
-    "desc": "等待更新",
-    "daily": []
+    "temp": 11.2,
+    "desc": "晴朗",
+    "daily": [
+      {
+        "date": "12-22",
+        "min": 2,
+        "max": 13,
+        "rain": 0
+      },
+      {
+        "date": "12-23",
+        "min": 3,
+        "max": 14,
+        "rain": 68
+      },
+      {
+        "date": "12-24",
+        "min": 6,
+        "max": 16,
+        "rain": 87
+      },
+      {
+        "date": "12-25",
+        "min": 6,
+        "max": 11,
+        "rain": 52
+      },
+      {
+        "date": "12-26",
+        "min": 0,
+        "max": 8,
+        "rain": 39
+      }
+    ]
   },
   "alerts": [
     "綠洲21「水之宇宙船」屋頂整修中（2026/11/4～2027/4/30 暫停開放，夜間點燈照常）",
@@ -16,7 +47,208 @@
     "白川鄉2月積雪最深（平均最深173cm、-5~4°C），防水防滑靴最重要，斜坡結冰很滑",
     "二月名古屋白天約10°C、清晨約1°C，日落約17:31，戶外景點16:30前收尾"
   ],
-  "news": [],
+  "news": [
+    {
+      "title": "【保證成團】北陸煙花2日遊｜富山夜櫻點燈煙花與金澤｜名古屋站出發 - KKday",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sYl90dXhaN2lmaF90ZkM2UFFNQnZRc0dOcTgtQ0E0V2JwVy01YUROb2xjcDVUNjBlYjAwdmlRMkJNUHlTbnIzVnVrWEx3RFJuTE9vRQ?oc=5",
+      "source": "KKday",
+      "date": "2026/12/22 02:34",
+      "ts": 1797878095,
+      "is_new": true
+    },
+    {
+      "title": "[Tour Confirmed] 2-Day Hokuriku Fireworks Tour | Toyama Night Cherry Blossom Illumination & Fireworks and Kanazawa | Departing from Nagoya Station - KKday",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE03Z3lGc2twX0RiMDNkZXJWbkF1MnlIV3NDV29YRWYxLUZRcTlTZUNNOWR3dVR1blFEWkZHcGVXVkhiR2hkVnloZDM5Q1F3a1E2RENuZg?oc=5",
+      "source": "KKday",
+      "date": "2026/12/22 02:33",
+      "ts": 1797877997,
+      "is_new": true
+    },
+    {
+      "title": "白川鄉點燈團最便宜的在哪家？18 支最低 NT$46,000，只有 2 支的可樂拿下喲😃 - 輕旅行",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFAwYWZORHlMMm1qdlFSWVJvdzVKaUI1ekFXY291LU92Zkk3VjZtUHg0MVA5T3NPM2pXYlpsYi1hMGV5YVZ2eTc4?oc=5",
+      "source": "輕旅行",
+      "date": "2026/12/21 11:37",
+      "ts": 1797824225,
+      "is_new": true
+    },
+    {
+      "title": "台灣人限定！日本民宿推住宿8折　熊本自駕送5000日圓消費券 - ETtoday旅遊雲",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DWFZLRFFuaXk1TFFzZzFhdjJfTXVBNzQzMDdMMGY4WEY4M1Fqc2ZMRS04dFZ4OVZOX0NmdURvMHN1MFRGaHJHNHZudHJCT1NFMFFkOGFMcUU0Z9IBT0FVX3lxTE1ldHJ6TWhYZ2xxd0NjVE85WXNiU0MxSGJidkt6YVRpMlpOTmdia1JfQkJYUFRqQkNfZUdxeXkyZG5pLTMyX2txNWp2YjhXXzg?oc=5",
+      "source": "ETtoday旅遊雲",
+      "date": "2026/12/21 10:40",
+      "ts": 1797820800,
+      "is_new": true
+    },
+    {
+      "title": "白川鄉點燈團有折扣嗎？18 支只有 4 支把「折 2 千、折 3 千」寫進標題喲😃 - 輕旅行",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1FOTNaVFIxQmJhR0JjMEZnbmNKUXJfMHE2RDc1REd0ZFZZZktVaXZtOWlGUXNBX0RKQUdlX0MxTEZCM01Bc2Jv?oc=5",
+      "source": "輕旅行",
+      "date": "2026/12/20 11:39",
+      "ts": 1797737954,
+      "is_new": true
+    },
+    {
+      "title": "邊泡湯邊賞梅田夜景！大阪高空露天風呂飯店　門口直達關西機場 - ETtoday旅遊雲",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE55SmtnQmhqdS0yZHFhU216ZVB0dzFHWE80S2xBclg5V1JraVN2S0h4UVEyOV80NmRjUm44Mi1xUEhSXzdGU3BQcm5RTDFnbWFLUkhSbk1IODFjd9IBT0FVX3lxTE9JdWJiMWV6M0FUQVNRbUtPUGp3VjFqMVVmcjdYdGRwNVUzaWpKSzhvNkZQVjZoU3BNeE5ISEFFV0ZVUk1fMEdwUnEzbzljYmM?oc=5",
+      "source": "ETtoday旅遊雲",
+      "date": "2026/12/20 10:41",
+      "ts": 1797734460,
+      "is_new": false
+    },
+    {
+      "title": "機場最佳推薦資訊、熱門討論及評價都在 - 食尚玩家",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdnZBcERNZzdaQ0JDdnliTl9PdmlaeDFmdFF6dHhJYXVCemhsbDJXTmZaRVhYeDJRWjFJblNybzVhTW1UcXZwQnZtX0didmJzMEMxUzNSaVNFejJQSTlpWlZPa0JBQVlDWjBYdkNsQkx5ZEFGb1ZLdW5HSTNXR1AxZHRvUE03aVVJNG45Q3RxT2o?oc=5",
+      "source": "食尚玩家",
+      "date": "2026/12/20 05:38",
+      "ts": 1797716299,
+      "is_new": false
+    },
+    {
+      "title": "nikko style nagoya最佳推薦資訊、熱門討論及評價都在 - 食尚玩家",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNanBrWnExVHItZDRwNUtjWEZBUmktOHZ2RDFPZlJYQVRteUZxSlRWMkxWdnJtZ2gxOE5hR2R3V0oxaXNXSjN4TEdRSnNfODFOYXNiNVBiN29paVlaY1VvbjRFM0E2cm8xZjNvc19KcDFUUDVPZnozTkhJMTlNZmVRQXoxQmJmQQ?oc=5",
+      "source": "食尚玩家",
+      "date": "2026/12/20 02:59",
+      "ts": 1797706759,
+      "is_new": false
+    },
+    {
+      "title": "名古屋議員訪團拜會台中市府 副秘書長林育鴻盼擴大觀光文化合作 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TRk1reWpzT1BpT2JNSDEydnlIQTk4M0pOdDNiN25XQThxMGg0Y0xGWkFxQWdtZGZOOEVfV29ub2VVRTlPU1FJdHl1elA4OWMzTFE?oc=5",
+      "source": "蕃新聞",
+      "date": "2026/12/19 14:39",
+      "ts": 1797662343,
+      "is_new": false
+    },
+    {
+      "title": "名古屋私人包車一日遊｜客製化行程預訂 - KKday",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5XSTQwaDlUMk5BVXhMOF9PWFRZN1JBaXZhVVBFaTZ0MUxTcElUeDIwT3F4VEczYWlmbWpVai1zTHJBQ3FNSVRBSE1uRmRWdTNqNXRGNQ?oc=5",
+      "source": "KKday",
+      "date": "2026/12/19 02:35",
+      "ts": 1797618901,
+      "is_new": false
+    },
+    {
+      "title": "白川鄉點燈 18 支怎麼挑？先扣掉重複的啦：5 組是同一支行程兩家在賣喲😃 - 輕旅行",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9PTG42cXJoSDdQVkg0ZWFlTmVLSEdJazJDSGdBSTNraG9yM3lSMkhPX01lVUVieFZGaEVwd3Z2REZDYlpQYXE4?oc=5",
+      "source": "輕旅行",
+      "date": "2026/12/18 13:21",
+      "ts": 1797571305,
+      "is_new": false
+    },
+    {
+      "title": "香嵐溪賞楓攻略：紅葉祭點燈時間、名古屋到香嵐溪交通、美食與一日遊 - chubu.letsgojp.com",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UUUVJVGhaa0d0dFhmUVVrS05GbW50WGNISEVVZnlxdU02d19FTFk1RmY3V1c0V1U4U3NVb1prRzE5dmlZSi1BX2VCdkxOSW51WEFlWVVB?oc=5",
+      "source": "chubu.letsgojp.com",
+      "date": "2026/12/18 10:50",
+      "ts": 1797562200,
+      "is_new": false
+    },
+    {
+      "title": "白川鄉點燈想上展望台看全景？18 支裡只有 2 支標上展望台，住一晚也只有 3 支喲😩 - 輕旅行",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBBUnZfTmtGeGtMUE9TUFkxTXJXQ3M4c1ZRdG43UTltUm44eF9Ja2NOWkFyZHFkVHBEOHU3aHQxbW02aTd5bmQ4?oc=5",
+      "source": "輕旅行",
+      "date": "2026/12/17 13:24",
+      "ts": 1797485077,
+      "is_new": false
+    },
+    {
+      "title": "日本白川鄉停車場建物起火　合掌村今晚光雕活動取消 - 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUGJncnJKV0tJY2tJRTdkWTdUOXdwdWtCNDhzSHpJWkt5b05QZlZJR3pPcHJWendidE10MmlkdXdEQWpHMDBGN3V1anlTTU01V2F6VjBYODZobTRJbEgxNEhxUzRXV2VnbzNVbl9reGlkMFQ3WUQ0UnJSbnNWSy1zRFpSVEJPZFlxWkFsZ0pLSFBTSE1XcU1zRW0zVWVDaEp6WlNZaU1lYzDSAUtBVV95cUxPNFp3cHRYU0I0NW5qRS1KSDBBRFpJcFcyZUJqcFd4SU10Ylo2WWVIWk9qdkI4TWZYbWIydmhtY1RUekRDRVg3N3dKbDQ?oc=5",
+      "source": "三立新聞",
+      "date": "2026/12/17 00:04",
+      "ts": 1797437067,
+      "is_new": false
+    },
+    {
+      "title": "2027名古屋春季盛事！看完F1日本站後還去哪玩？必去景點與鈴鹿賽道巡禮 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96Q0wzRGI5MlRna2dRa1FTZGtCR2lFcnp2N0tuOEJqMDN5TjRJS0hNQ0xkOWxXSzhsUGtoTXdNa2RxNnVNS3hYOVpQb1VmVTF0LVNIUDlya0h3UTQy?oc=5",
+      "source": "UDN",
+      "date": "2026/12/14 10:00",
+      "ts": 1797213612,
+      "is_new": false
+    },
+    {
+      "title": "【家庭plus．微幸福案內】名古屋庶民美食 專程去吃都值得 - 自由藝文網",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5JMVRvMWpVZG1paFJldlVvNk9uVUxwRFd3U1E2dFVfcWxQaWpzWC1sVjk2YmEwZF81VFlLanUtQ0JNaXZwNzZwdjFORFpMT2tQTnhYV1Z6UdIBXEFVX3lxTFBrQWloeFBoMUJRODh5Qlh1T3FreVJ3dTBoaVllaS12RlRmYTczdVdGUU9kNncxOXRQTFRWNXc4UGE1VllIR3hHVFlXQ2ltZmlydmpaNXNIdDYyUlhK?oc=5",
+      "source": "自由藝文網",
+      "date": "2026/12/11 16:00",
+      "ts": 1796976000,
+      "is_new": false
+    },
+    {
+      "title": "名古屋磁浮鐵道館完整攻略：世界紀錄列車、模擬駕駛與門票一次看 - chubu.letsgojp.com",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9JMG56T1l0NmYyQmY0VS16am1kQVlZY0Z1dE9tVk9BdU5vNFVHaHBEUFVzVW9hbW1ic3M2MVJST3BJMzJtaDhzMWhhdThVMnZnZUJIeTRB?oc=5",
+      "source": "chubu.letsgojp.com",
+      "date": "2026/12/09 16:00",
+      "ts": 1796803200,
+      "is_new": false
+    },
+    {
+      "title": "吉卜力公園交通攻略》名古屋到吉卜力公園怎麼去？交通時間花費一次看 - KKday",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMkNGV3RBWjdZLUk1N05EQXRlNWN4SnhaRU44dmpWQktmbjdNZmhaRmhWSzFRNUR2WlBOQ2xJeGRHSUs5X0xCMTVydEtKYnNlVnlTNVlmN2VYMFNrSF9laGVKZ3FuQ2NId1JtX3dtZGVuNHY5YTZSOE96M2dFTkxxVGxYN2FJMFlaTWJKeg?oc=5",
+      "source": "KKday",
+      "date": "2026/12/08 16:00",
+      "ts": 1796716800,
+      "is_new": false
+    },
+    {
+      "title": "飛驒高山冬季鰤魚祭 「第26回鰤魚街道祭」12月13日道之驛登場 - 報新聞 Mega News",
+      "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxOUU8tLWJqWVNjdmRXbHR5cnVGX2xhUms5SGI4TTJmNWUwQ1FKeHQzLTNTdlhJa2Z3Q2hwRlFnQVFSczE1LVJnLWpjVDJmdW1jS04yTklKNlMxNzJxeTU1SkROU0pwMFBnQ01ncW53V1MwQU11WmJTbHJxZ0VPa3FMc3pPZHhudzlMZWNsLThwWWpDWUZueWJGTGM4ZWdOSEpQUXBqMk5xSkw4YXJfN1g4eXNOMms0R1ZXQU0tOE84cDVQX3lETjdFR1NRQV9RYW5PNGYxUUFHNlM3TWd6LXV1UzV1RE53Z3VDTXM0Uk1jcW56ZUcwbGVXTndnektxc2Z3MlVYcmIxRWxGblM0N2FfbWNmVVJJeEVqZ292N1JEaDNpVDhBUzdVXzJ2NnhJVTlfdDJkVkVBa0RyMDJ3WjR2RzlSdFZuckNkZFNkU0h2UDV6UnlRX0Z4bHBXdTRlaHVTMGpJ?oc=5",
+      "source": "報新聞 Mega News",
+      "date": "2026/12/08 11:53",
+      "ts": 1796702035,
+      "is_new": false
+    },
+    {
+      "title": "名古屋新地標2027｜「PARCO_ya名古屋」2027年春天登陸松坂屋南館！集結約100間店舖涵蓋時裝美食 - U Travel",
+      "link": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxNa09ybDZaOVgyUk04N2plaXFNbEhqWTZaS0lHdWlybU9qNDNlMGRDT3JLT0ZFOUg3U20zZXNNUjlESWdNUG5QSkpwRm1vMXdpQkF6NWtIamhSZjN2YVR6ZGY5Ry1LQnZFNmZsVi1XaEQydmsySFAxTnJPOHRYZVNEVDRsVTF1aDlRejJBUERHTHFWN0wyU0pWd3NOelJEcnl6cFNIUHo2U0k0d3ZQemdmUnJxRWtVZFNRY3pORlJRbFREb1p1SW9FRy1qUkNXSEY4ckJiVDMwRVE4MlB2V0p6ZlRrdEJwZnlEOWhzdTZDTTJRRmt0enBwV05wekdHNGdpcWZ6Q3hzUG1ETUE3MHdDRDlaQmZ2eVlIOFJpelFwTng4c1VVZnV1RTg1ZEhKeG15ejdrT1NxYmFzRE5UMkE0OWJjcF9NZThDOVhNd05wQzlMeTZQVnRtamh5bWlGRFJ1NXhoSWlGcWx3MXlMZXdCRUNnY3ppcFd3T2IxODcwT01abHN0Y0ZaakdaSjJFTU1vTHVRME9WRXFNQWdCUFA3ZHZ2QjJ3MEZmblAwWUI5YkVtaG9CR2ZlMHE1RHpmc2g4MWZGLTRhYnFiMHNON2Itd3BvdEdzUTVhUWsw?oc=5",
+      "source": "U Travel",
+      "date": "2026/12/06 16:00",
+      "ts": 1796544000,
+      "is_new": false
+    },
+    {
+      "title": "謝金河：犬山城美得令人難忘！山城、木曾川交織如水墨畫 - 財訊",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5qeFktZ25ITTlieFRzamhaNEVJcGFmNHZVdnlCNTdNUkRzZXl1M1ZsSkxfWmR6ZTZ1NGpuTW9VVUZrY1UtX01OcW0wTlRTMlNiLUlpQVZUVmtuUVEwZzNCRVE3RVo4N0ZxSHNOLXJBNVZ2cXVKVzdCZjM4dw?oc=5",
+      "source": "財訊",
+      "date": "2026/12/03 16:00",
+      "ts": 1796284800,
+      "is_new": false
+    },
+    {
+      "title": "高雄LaLaport這天開幕！UNIQLO勁敵來台，吃得到名古屋拉麵、新加坡文華雞飯 - 食尚玩家",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBrRkRnR1dYX08zSUNJdUlScWhFdnluVzFqaXNxTEh2YWdabWpwcnRfbHZFYlE2Y3p5cTJKQV9SNVhNM19KdkFPclBPWUxzT0RWY05v?oc=5",
+      "source": "食尚玩家",
+      "date": "2026/11/27 16:00",
+      "ts": 1795766400,
+      "is_new": false
+    },
+    {
+      "title": "名古屋日航尚格酒店 樂天卡友住宿最高現折15% - 卡優新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00emtMSS12Z1JKRWZldExfNDE4eWpEQlFsZEMzOHFNU1Rkak1yVERvaEtfS19vVW5nUW5WUWNTektnLUJITW1NdGZNQVpvcENxNko1V0NVdTMwbVZ0MFE?oc=5",
+      "source": "卡優新聞網",
+      "date": "2026/11/27 16:00",
+      "ts": 1795766400,
+      "is_new": false
+    },
+    {
+      "title": "名古屋壽司推薦8選：名古屋車站和榮必吃 Omakase、立食壽司、迴轉壽司 - chubu.letsgojp.com",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBGQmlMcEYzeFhpZnBnLXZ2NmI4SjR0M0YwUFdLdW9rWV9rckdPRS0wcU5tRUtGcUZ4MC1sazM2ZGlSanR4YnRTeDBSOHZnM2JtaW1vZlN3?oc=5",
+      "source": "chubu.letsgojp.com",
+      "date": "2026/11/27 16:00",
+      "ts": 1795766400,
+      "is_new": false
+    },
+    {
+      "title": "日本演唱會場地+1！名古屋萬人級場館「LaLa arena NAGOYA」2028年1月開幕，交通與規模懶人包 - GirlStyle 女生日常",
+      "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPblYyMFA0bmJ5c2tjcnhSMnZfZm9aa3dCMW5KRTJ0R2hmcWJ6V0xMa3hHTjIwNW1Sb0MzdzRTQVczelBZb3lWeXFPaGpZNXExdm1aZ2dGelpBbzI5SWhuYUdJX19QWTduRHd5NlZ4d2Q4bGZ2WV9jQ25BOG85YWVaMHVIVUdOTlRWZHAwMmJmZVFyODd2ek5iRXM2OHh3WW1jN1UtWjhKY2RUblB6dXFNSVQzcjQyeEtPaGtSdkJpRXZSZVdnVkpidnh6OEhpNFZobHV1LXh3TWxUdjdaZXRITFB4VnhqaXJqdFhGTDNfdnVvYmpuZnFVcHZQUlBpSjBFbE9qRm96TllhSnM0cTVKbXA0VFQ1V01POG0wQ1hjZWZxbTBwendGYXNFQ1UzNDgwSkhJVWRuRG00NUdSWVVWazFsMFJ0UEhCVG53VEFXemZfT3F2?oc=5",
+      "source": "GirlStyle 女生日常",
+      "date": "2026/11/26 16:00",
+      "ts": 1795680000,
+      "is_new": false
+    }
+  ],
   "trip_info": {
     "title": "2027 名古屋五天四夜之旅",
     "dates": "2027/02/12 (五) ～ 2027/02/16 (二)",
