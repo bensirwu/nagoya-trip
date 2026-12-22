@@ -57,6 +57,7 @@
 
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('latest', this)">最新動態＆天氣</button>
+    <button class="tab-btn" onclick="showTab('family', this)">家人喜愛</button>
     <button class="tab-btn" onclick="showTab('itinerary', this)">預定行程</button>
     <button class="tab-btn" onclick="showTab('recs', this)">網路必推</button>
     <button class="tab-btn" onclick="showTab('prep', this)">預算＆清單</button>
@@ -81,6 +82,7 @@
       </div>
     </div>
 
+    <div id="family" class="section"><div id="family-box"></div></div>
     <div id="itinerary" class="section">
       <div class="card">
         <div class="card-header"><h2>航班與住宿資訊</h2></div>
@@ -194,6 +196,16 @@
           <p><strong>住宿：</strong>${data.trip_info.hotel}</p>
         `;
 
+
+        if(data.family_favorites){
+          document.getElementById('family-box').innerHTML = data.family_favorites.map(g=>`
+            <div class="card"><div class="card-header"><h2>${g.group}</h2></div>
+            ${g.items.map(r=>`<div style="padding:8px 0;border-bottom:1px dashed #eee;">
+              <strong>${r.name}</strong>
+              <p style="font-size:0.9rem;color:#555;">${r.note}</p>
+              ${r.map?`<a class="map-link" href="${mapUrl(r.map)}" target="_blank" rel="noopener">在 Google Maps 開啟導航 →</a>`:''}
+            </div>`).join('')}</div>`).join('');
+        }
         const todayIdx = Math.floor((new Date()-new Date('2027-02-12T00:00:00+08:00'))/86400000);
         document.getElementById('itinerary-box').innerHTML = data.itinerary.map((d,idx) => `
           <div class="card ${idx===todayIdx?'today-card':''}">
