@@ -522,133 +522,62 @@
   ],
   "family_favorites": [
     {
-      "group": "拉拉熊專門店（名古屋有2間）",
+      "group": "拉拉熊專門店（行程順路）",
       "items": [
         {
-          "name": "リラックマストア＆すみっコぐらしshop 名古屋PARCO店",
-          "note": "榮 PARCO 東館3F，10:00–21:00。2025/4/25開幕，名古屋喫茶店主題裝潢，隔壁就是角落生物專門店，離飯店步行可達，最推薦這間。",
+          "name": "拉拉熊專賣店 名古屋PARCO店",
+          "note": "東館3F，10:00–21:00，榮站直結，2/12或2/16順路逛。",
           "map": "リラックマストア 名古屋パルコ",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagoya%20parco%20midi.JPG?width=800"
-        },
-        {
-          "name": "リラックマストア 名古屋店（高島屋 Gate Tower Mall 7F）",
-          "note": "名古屋站內，10:00–20:00，可退稅但要到 JR 高島屋退稅櫃台辦、收手續費，預留找路時間。去名古屋站或白川鄉集合日順路。",
-          "map": "リラックマストア 名古屋 タカシマヤゲートタワーモール"
-        },
-        {
-          "name": "リラックマストア 上小田井店（mozo wondercity 3F）",
-          "note": "名古屋市西區二方町40，10:00–22:00。mozo 是名古屋市最大商場（約230店），專程去可連商場一起逛，交通較遠。",
-          "map": "リラックマストア mozoワンダーシティ",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mozo%20Wondercity-Westentrance.jpg?width=800"
+          "link": "https://www.parco.co.jp/",
+          "more": "2025/4/25開幕，名古屋喫茶店主題限定商品；與角落生物專賣店同區。免稅尚未查證（高島屋店有標TAXFREE），結帳前先問；每月有滿¥4,400贈品活動，出發前看San-X官方部落格確認2月贈品。"
         }
-      ],
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagoya%20parco%20midi.JPG?width=800"
+      ]
     },
     {
-      "group": "類似3COINS的300日圓雜貨店",
+      "group": "300円雜貨（行程順路）",
       "items": [
         {
           "name": "3COINS",
-          "note": "300日圓起，奶油色系設計雜貨、收納、廚房、小家電、配件，每月大量上新。榮 PARCO／名古屋站一帶有店，用地圖搜尋最近分店。",
-          "map": "3COINS 栄 名古屋"
+          "note": "榮／大須一帶分店，雜貨、旅行小物、手機配件。",
+          "map": "3COINS 栄 名古屋",
+          "more": "先裝PAL CLOSET App註冊，新會員100點；半年一次パルクロウィーク滿¥3,000折¥500券，2027/2是否撞期尚未查證。免稅依分店尚未查證。"
         },
         {
-          "name": "Standard Products（大創旗下）",
-          "note": "被稱平價無印良品，300–1,000日圓，簡約自然色，餐具收納香氛布袋。",
-          "map": "Standard Products 名古屋 栄"
-        },
-        {
-          "name": "THREEPPY（大創旗下）",
-          "note": "300日圓，粉嫩成人可愛風，飾品收納寢具廚房香氛，適合喜歡生活氛圍的人。",
-          "map": "THREEPPY 名古屋"
-        },
-        {
-          "name": "CouCou（大創旗下）",
-          "note": "300日圓，粉紅夢幻少女風，文具家居廚房飾品，分店少（關東、名古屋、福岡），看到別錯過。",
-          "map": "CouCou 名古屋"
-        },
-        {
-          "name": "Lattice",
-          "note": "飾品專門，耳環戒指項鍊髮飾多在300日圓上下，質感好，適合買伴手禮。",
-          "map": "Lattice 名古屋 栄"
-        },
-        {
-          "name": "Seria／DAISO／Can★Do（100日圓店）",
-          "note": "Seria 設計感文具手作最強，DAISO 品項最全，Can★Do 廚房日用。榮地下街、大須、Aeon 內都常見。",
-          "map": "Seria 栄 名古屋"
-        },
-        {
-          "name": "Workman Colors Aeon Mall名古屋巨蛋前店（使用者想去）",
-          "note": "2026/11/6開幕，商場3F、約179店，10:00–21:00。榮站名城線直達ナゴヤドーム前矢田約15–16分鐘¥240，出站步行6–8分鐘。Colors是休閒機能服、沒有工作服。建議排2/12抵達晚間或2/16上午二選一，見行程註記。",
-          "map": "ワークマンカラーズ イオンモールナゴヤドーム前"
+          "name": "Workman Colors Aeon Mall名古屋巨蛋前店",
+          "note": "2/12晚間行程：商場3F、10:00–21:00，榮站名城線直達15–16分鐘。",
+          "map": "ワークマンカラーズ イオンモールナゴヤドーム前",
+          "more": "休閒機能服、沒有工作服；官方不發優惠券靠店內降價。晚餐直接在Aeon Mall內吃，商場約179店。"
         }
-      ],
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagoya%20parco%20midi.JPG?width=800"
+      ]
     },
     {
-      "group": "二手衣／古著（大須為主、榮為輔）",
+      "group": "二手衣店（2/14大須）",
       "items": [
+        {
+          "name": "KOMEHYO 名古屋本店",
+          "note": "大須3-25-31，名牌二手，可免稅。",
+          "map": "KOMEHYO 名古屋本店",
+          "more": "全店（除子品牌）可免稅，同店同日未稅¥5,000以上；二手商品成色逐件確認，退換貨條件結帳前問清。"
+        },
         {
           "name": "2nd STREET 大須一帶",
-          "note": "連鎖二手，基本款¥500–2,000，運動品牌、鞋、包都有，適合補買實穿衣物。",
-          "map": "セカンドストリート 大須 名古屋"
-        },
-        {
-          "name": "古著屋JAM 名古屋店（大須）",
-          "note": "美式休閒、Levi's、工裝、學院衛衣，普通單品¥2,000–8,000，貨量大適合第一次逛古著。",
-          "map": "古着屋JAM 名古屋 大須"
-        },
-        {
-          "name": "BIG TIME 名古屋店（大須）",
-          "note": "美式古著量販，T恤襯衫牛仔，慢慢翻有驚喜。",
-          "map": "BIGTIME 名古屋 大須"
-        },
-        {
-          "name": "KOMEHYO 名古屋本館（大須3-25-31）",
-          "note": "品牌二手百貨，精品包、錶、珠寶、日本設計師品牌，鑑定與成色標示清楚，價格高於一般回收店。",
-          "map": "KOMEHYO 名古屋本館 大須"
-        },
-        {
-          "name": "BOOKOFF SUPER BAZAAR 榮スカイル店（榮3-4-5 スカイル8F）",
-          "note": "大型綜合二手，服飾包鞋玩具生活用品一起翻，價格親民，離飯店近。",
-          "map": "BOOKOFF SUPER BAZAAR 栄スカイル"
-        },
-        {
-          "name": "逛法提醒",
-          "note": "大須店多11:00–20:00；基本T恤¥800–3,000、襯衫¥1,500–5,000、牛仔/軍裝外套¥4,000–15,000；先比三家再買；二手店不一定能退稅，付款前先問（同店同日未稅¥5,000門檻）。",
-          "map": "大須商店街 名古屋",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Dospara-Osu-Nagoya-002.jpg?width=800"
+          "note": "平價二手衣，2/14逛大須順路。",
+          "map": "セカンドストリート 大須",
+          "more": "App首次註冊送券可先裝；部分店可免稅且退稅扣手續費，大須店是否在名單尚未查證。"
         }
-      ],
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Dospara-Osu-Nagoya-002.jpg?width=800"
+      ]
     },
     {
-      "group": "Outlet（名古屋近郊3間）",
+      "group": "Outlet（2/15要去的）",
       "items": [
         {
-          "name": "三井 OUTLET PARK 爵士之夢長島",
-          "note": "約260店，日本最大級。名鐵巴士中心直達巴士約50分鐘、單程¥1,400，終點長島溫泉下車；旁邊長島溫泉樂園＋湯網之島溫泉，名牌到休閒都有，免稅店多。",
-          "map": "三井アウトレットパーク ジャズドリーム長島",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mitsui%20Outlet%20Park%20Jazz%20Dream%20Nagashima%20s2.jpg?width=800"
-        },
-        {
-          "name": "土岐 PREMIUM OUTLETS（岐阜）",
-          "note": "約180店，COACH、kate spade、Michael Kors、Nike、adidas。名鐵巴士中心直達約70分鐘¥1,000，但巴士只在週六日與假日行駛；平日要JR到多治見/土岐市再轉巴士。",
-          "map": "土岐プレミアム・アウトレット",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%9C%9F%E5%B2%90%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%881.jpg?width=800"
-        },
-        {
-          "name": "三井 OUTLET PARK 岡崎（2025/11/4新開幕）",
-          "note": "約180店（outlet區157店），餐飲多。名鐵本線「本宿」站步行約13分鐘，交通最單純，適合不想搭長途巴士的人。",
-          "map": "三井アウトレットパーク 岡崎"
-        },
-        {
-          "name": "排程建議",
-          "note": "建議放2/15（一）：拿掉磁浮鐵道館（或名古屋城二選一），改去岡崎三井（名鐵本宿站步行13分鐘，交通最單純，半天到一天）或長島爵士之夢（巴士50分鐘，店最多，可順道名花之里燈海，整天）。2/14週日土岐直達巴士有開，但那天是熱田神宮＋大須，不建議換；2/13白川鄉、2/16返台都不能動。",
-          "map": "名鉄バスセンター"
+          "name": "三井 OUTLET PARK 岡崎",
+          "note": "2/15下午行程：約180店，店舖10:00–20:00、美食街到21:00；名鐵本宿站步行13分鐘或免費接駁。",
+          "map": "三井アウトレットパーク 岡崎",
+          "link": "https://mitsui-shopping-park.com/mop/okazaki/",
+          "more": "2025/11/4開幕。2/15營業待確認：官方不定休、2027年2月行事曆未公布，1月查官網。冬季大檔只到1/17，2月多為各店出清＋免稅；三井App先下載登錄岡崎收券，到場先問案內所訪日客優惠。免稅同店同日未稅¥5,000以上、先付含稅價、離境確認後退稅。三人來回車資¥5,880。"
         }
-      ],
-      "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jazz-dream%20nagashima.JPG?width=800"
+      ]
     }
   ],
   "preparation": [
