@@ -59,8 +59,24 @@ header{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important;
 .card-header h2{color:#db2777}
 .map-link{color:#2563eb!important;font-weight:700}
 </style>
+
+<style>
+body{background:#f7f3ea;font-family:'Hiragino Mincho ProN','Noto Serif TC',serif;}
+header{background:linear-gradient(135deg,#7f1d2d,#b91c3a 55%,#1e3a5f)!important;}
+.tab-btn.active{background:linear-gradient(135deg,#b91c3a,#7f1d2d)!important;}
+.card{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(2px);}
+.section{position:relative;}
+.section::before{content:'';position:fixed;inset:0;background-size:cover;background-position:center;opacity:.14;pointer-events:none;z-index:-1;}
+#latest::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Nagoya_Castle_Main_Tower_2023.jpg/1280px-Nagoya_Castle_Main_Tower_2023.jpg');}
+#family::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Rilakkuma_plush.jpg/800px-Rilakkuma_plush.jpg');opacity:.10;}
+#itinerary::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Shirakawa-go_Gassho-zukuri.jpg/1280px-Shirakawa-go_Gassho-zukuri.jpg');}
+#recs::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Osu_Kannon_Nagoya.jpg/1280px-Osu_Kannon_Nagoya.jpg');}
+#ready::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Atsuta_Shrine_Nagoya.jpg/1280px-Atsuta_Shrine_Nagoya.jpg');}
+#prep::before{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Nagoya_TV_Tower_2023.jpg/800px-Nagoya_TV_Tower_2023.jpg');}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+</style>
 </head>
-<body>
+<body><canvas id="snow"></canvas><script>const c=document.getElementById("snow"),x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();</script>
   <header>
     <h1 id="trip-title">名古屋旅遊情報站</h1>
     <p id="trip-dates">載入中...</p>
