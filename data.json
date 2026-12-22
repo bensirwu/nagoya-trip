@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22 16:41 (台灣時間)",
+  "updated_at": "2026-12-22 15:54 (台灣時間)",
   "weather": {
-    "temp": 10.5,
+    "temp": 11.3,
     "desc": "多雲",
     "daily": [
       {
@@ -38,79 +38,47 @@
   },
   "alerts": [
     "2/12抵達晚間定版：17:00到飯店放行李→17:20榮站直達巨蛋前Workman Colors逛到19:30→晚餐直接在Aeon Mall內吃→回榮看燈飾；班機延誤逾1小時則改榮商圈＋MIRAI TOWER，Workman挪2/16上午",
-    "2/13白川鄉一日遊尚未訂購（KKday國語導遊直達展望台、三人NT$5,229）；2月積雪最深，防水防滑靴最重要",
+    "2/13白川鄉一日遊尚未訂購（KKday國語導遊直達展望台、三人NT$5,229）；2027年合掌村點燈只有1/11、1/17、1/24、1/31，2/13是白天雪景、沒有點燈；2月積雪最深，防水防滑靴最重要",
     "2/14蓬萊軒一般席不能事先訂位，當天先店頭登記再逛熱田神宮；矢場とん本店不能訂位，17:00前後先排避尖峰",
-    "2/15名古屋城週一有開（天守閣封閉看本丸御殿¥1,000，2月本丸以外免費試辦）；午餐しら河榮店11:30開店、事先訂位，12:20出發搭名鐵去岡崎Outlet",
-    "行程模擬結論：岡崎Outlet版最順（換長島須拿掉名古屋城、換土岐須打散三天）；Outlet 2/15營業待確認，官方不定休、2027年2月行事曆未公布，1月查官網",
+    "2/15名古屋城週一有開（天守閣封閉看本丸御殿¥1,000，2月本丸以外免費試辦）；本丸御殿上洛殿障壁畫表具工事至2027/3/19，御殿照常開放但部分房間有鷹架／地板保護、室內景觀與平常不同；午餐しら河榮店11:30開店、事先訂位，12:20出發搭名鐵去岡崎Outlet",
+    "行程模擬結論：岡崎Outlet版最順（換長島須拿掉名古屋城、換土岐須打散三天）；Outlet 2/15營業待確認，官方不定休、2026/12/22查官網尚無2027年2月休館公告，1月再查官網",
     "2/15休館：豐田紀念館、水族館、東山動植物園；2/16磁浮鐵道館、吉卜力休園，蓬萊軒松坂屋店、山本屋休",
     "退稅新制：先付含稅價，2/16託運前帶護照＋全部免稅品到機場kiosk確認後才退稅",
-    "綠洲21屋頂整修至2027/4/30暫停開放（夜間點燈照常）；榮南／大須冬季燈飾至2027/2/21",
+    "綠洲21屋頂整修至2027/4/30暫停開放（夜間點燈照常）；榮南／大須冬季燈飾至2027/2/21、17:00–24:00；MIRAI TOWER「NAKED 天空のSTAR ILLUMINATION」至2027/2/28，2月18:00開始（成人¥1,800），不要太早到展望台等",
     "二月名古屋白天約10°C、清晨約1°C，日落約17:31；名鐵百貨本店已歇業，名古屋站動線與舊遊記不同"
   ],
   "news": [
     {
-      "title": "名古屋「日本城祭2027」3月6、7日登場 全國城郭資訊、武將隊演武，同場辦日本酒祭 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxOckxwdEx2al9Jazd2NktOSDBCTjVwV2JiRVgyaXpyWWMxazZfYmRNZlhPWlZROG5QN0hwVkJzMEdFU0xiSEtOVjlKOEFfdjJpYTJwcGxvWWVla195Vk5IZWJDd2V4Zm9Sbkwwa3lNUkJpeXYwQmJ3WjUwdTNkbjR5NXBUX0Exam5yZUtXNm5PRHJVdl9rWUljZ0lnaDVUY2RKeDVyRjB6VzBMSHFDeWtxQ3d5M2U1d2I5U2UxWVRfNWhBS25QQUJTNlpIUF9pYjRYLW1hbURjWkJfSjcyNEd0NzlIT0RZSWQ3R2ljamFvRS16T3dBVThkV1AyZThiWFNOSU41a1BvZ3pBWUlKaTBxam1ZeXJncUoyazU2dlBsWk1Ndm9GbmxxajJPaEhVczh5REhtUE9BMXAwRTJZRDc1S1lTUmhuSFl6RjhZUVo2LV9oZE5qU1pGUURzUFNwYTJobHpRSg?oc=5",
-      "source": "報新聞 Mega News",
-      "date": "2026/12/18 11:22",
-      "ts": 1797564150,
-      "is_new": false
+      "title": "MIRAI TOWER「NAKED 天空のSTAR ILLUMINATION」至2027/2/28，2月18:00開始、成人¥1,800",
+      "link": "https://www.hisayaodoripark.com/tag/%e3%82%a4%e3%83%ab%e3%83%9f%e3%83%8d%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3/",
+      "source": "久屋大通公園官方",
+      "date": "2026/12/22 查證",
+      "ts": 1797928016,
+      "is_new": true
     },
     {
-      "title": "名古屋榮松井珠理奈與Under Point公開錄音 12月20日16點自由觀看 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxPOEg1cUNTZ2hCTEVxMVBENHN5WHV6TG1CSVdrQlVZWms0RnpkR1VNTHlmLXptNHFzb2JQY0VnSlFwSF9JZ1hkSThIQkJBbzA1UVVlMWQzNUtPWF9SS25ycTQwWVVtNG12Vk1fakl4TkJfS2pURm5ONHd6ZmdUQ2pZbzRGMzYtcHpZWXZVRm85Q19wcExMVHhWTml6Q0tvekZ0Y0FGTmIwallxT1A2OGV4LXpoXzkyQ21ERHZPZGRWYkRzemlxR3pIQmQtMHRHSTk5X2tNVHhDQ21hT0ZlcFpWQkUtMC1veFZMd2xfdWtjZUZXMjVVdEk4V0FuQ2V3amtBUmNPeDIwbHEtN2lrNkhES3RaZTF5TTRsTHJiZFNxMmVSX1lQZEU4ckJWcHM0bWcwTVlBcnRSSUtOYjNoTnhsV1V5LUVjNmlOX0tnMXA0TE1CTDBaR3UxbHNfOWU1Z2tUejh1UFdn?oc=5",
-      "source": "報新聞 Mega News",
-      "date": "2026/12/18 10:50",
-      "ts": 1797562246,
-      "is_new": false
+      "title": "名古屋城本丸御殿上洛殿障壁畫工事至2027/3/19，御殿照常開放、部分房間有鷹架",
+      "link": "https://www.nagoyajo.city.nagoya.jp/topics/2026/10/20261019_4938.html",
+      "source": "名古屋城官方",
+      "date": "2026/12/22 查證",
+      "ts": 1797928015,
+      "is_new": true
     },
     {
-      "title": "和歌山冬季蔬菜12月18日起吃得到 銀座、名古屋、枚方4店推特別菜單 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxOWVVqVE9VY2wwY1Atb05WdTFrMXhfdFdkZk43VHJvdlIxcG1ReEpHOGhZTnVVa25ENjJneHNvam4tSksxMGpDWm11T0tGZmtNS0Mwd0tyU1d4UENIZHRVdVBjR2ppZEllUFFxVmhaaENHZENaYmJXX0FraFNNbVQ1UFNlNVExbmNoYmlfTjJ3ZjBFLUVJa3pIbkNKUGw3M0NHUlFxMjdLeWpNUmQyOUtmd2ZScHlhZ2RTVDhzQzc1LW1HVEd6MzkyUFJIdFhVVUhVMGxocl9NS283X2NsbGhxY0RsZ1NHYXRLT0ZzdDlnb0ZBZ2czQmZEMXpYdDRXdmNSSkNtMHJVUHFQRkxMUkNHejllbDhNSUJqM0Z5VW5WUi0zbDlHOFgwdHo1RnBEdWJ5QUZUbFJpTFNtejJ3bjYwcEtScVVNUGVEUExIc19zOG9oc0FOczRuc2JlVXRxQ0Vw?oc=5",
-      "source": "報新聞 Mega News",
-      "date": "2026/12/17 10:53",
-      "ts": 1797476023,
-      "is_new": false
+      "title": "白川鄉2027年點燈只有1月四晚，2/13白川鄉是白天雪景、沒有點燈",
+      "link": "https://tour-conductor.com/ja/gifu/shirakawa-go/light-up-2027",
+      "source": "白川鄉觀光協會公告整理",
+      "date": "2026/12/22 查證",
+      "ts": 1797928014,
+      "is_new": true
     },
     {
-      "title": "名古屋中部電力MIRAI TOWER元旦清晨開放展望台 看2027年第一道日出 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa2RVNEhGc3JkSHdmOW93TTdvek0yTDZTSlp5YlZZVUVJcXEtZjFQRWJocXFLYkEwYllEb3hmTzk4dlFDV00zLW5yNHg4MzhodEgwdDd3UGRFVEJhRU4xTWxWOUlLTTNSaWhHYUZwMEkwbDZkLUJOS052RV9yRDNnYTV5elp4ZkdxQ29F?oc=5",
-      "source": "PChome Online 新聞",
-      "date": "2026/12/12 16:00",
-      "ts": 1797062400,
-      "is_new": false
-    },
-    {
-      "title": "犬山城，日本現存最古老的天守！國寶五城唯一能走出外廊繞一圈，門票漲到1,000 日圓要注意喲 - 輕旅行",
-      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9pNW1sTW4wcVlwMlkxTWpLNEFZSnIwaW5uay1QYkRCU2hfcVFtQTBBQ0NublhJNlZRZGpmeHV3dmZYcXM1Um1r?oc=5",
-      "source": "輕旅行",
-      "date": "2026/12/07 16:00",
-      "ts": 1796630400,
-      "is_new": false
-    },
-    {
-      "title": "名古屋大須商店街12月15日開運日遊行 矢場とん、壽賀喜屋吉祥物齊聚撒糖果 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DRGdfaGttZFdPMkZlU3VaNHRfZVQ1UXRxeHVxSGxreDZtRi1pOXRRV1FrYzJjU0tpWXBJVC1LaWZaTmpTQnFyLWFCMU5iaHMweEE?oc=5",
-      "source": "蕃新聞",
-      "date": "2026/12/04 16:00",
-      "ts": 1796371200,
-      "is_new": false
-    },
-    {
-      "title": "「Shigure Ui」展將於中部電力MIRAI TOWER自12月12日起舉辦! – Collabo Cafe - コラボカフェ",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOa2luNENocUFSMi1iMWdQUzliVHlPU0NoMjVFZHJ2MGVFSUFicS14ZHZnOTh3SEw0ckJYVHBocG1YT2xmZEtyWVZmQWVFVVFUZkZEZFE0QklMYVFVYU1idHhlaHZnVTFJYkhkT3lERVU3LXdETm1fUDlpUVdiTDEtc2xkaHlCNGw3ODFKS2EtUlh4S0ZSNmc?oc=5",
-      "source": "コラボカフェ",
-      "date": "2026/11/21 16:00",
-      "ts": 1795248000,
-      "is_new": false
-    },
-    {
-      "title": "2026日本100名城東海地區｜名古屋城、犬山城、岡崎城、岐阜城 - Funliday",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA3OWphMjVCV0VFY21CMDVUSGlRUzNCV3FqMGlHOHF5VG4zMmt5a0M4Y182Ny1rWlo5amtoTEVNbGw1aDZUSDJuZ1dTNGE4YVFrWXp6VHR5enFkcXVEQ2pYR2RNVU0?oc=5",
-      "source": "Funliday",
-      "date": "2026/11/17 16:00",
-      "ts": 1794902400,
-      "is_new": false
+      "title": "三井 OUTLET PARK 岡崎 BRUNO／TRAVEL SHOP MILESTO 2027/1/28閉店；2月休館公告尚未公布",
+      "link": "https://mitsui-shopping-park.com/mop/okazaki/openclose/3724094.html",
+      "source": "三井 OUTLET PARK 岡崎官方",
+      "date": "2026/12/22 查證",
+      "ts": 1797928013,
+      "is_new": true
     },
     {
       "title": "【名古屋聖誕節】2026冬季點燈13大景點推薦！市區耶誕樹/郊區燈光秀 - 吃貨瑪莉",
@@ -121,51 +89,11 @@
       "is_new": false
     },
     {
-      "title": "「洋流」飄日本！名古屋商店街擺放沈伯洋文宣 「一巧合」好吸睛 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1VbmZpM0FkaUhKQUtMcmFtVThFWTZOdS04T3FNODJHbC1LM2o2Mm8tamRIRkJxSUJ0bEVPb2ZEOGVTRTc5blE0WHE3YlpjTVluY1ZyNkp0S3M2S0RvOHVsTXZTQjh4Z3B6a1HSAW9BVV95cUxPQjQteHFnZGpYLWRnb2pFeEY4aEswZlBZd3pZdXBsWF9XUDRqMjZEZVZpNnpNYkM5My05dERSWkp5S3cwb0xVZ19WSmY4Z2FObDJLbGFSdHhLV0pIbmJJWkd6OXF1cFU3dWctYzF2Nk0?oc=5",
-      "source": "自由時報",
-      "date": "2026/11/13 16:00",
-      "ts": 1794556800,
-      "is_new": false
-    },
-    {
       "title": "名古屋MIRAI TOWER冬季燈飾11/16起 90公尺展望台變身香檳金星空 - 報新聞 Mega News",
       "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxNNUFQdlJCWTNjTVZrOFRlajBGNmdkNUlPLUtuT0poVEhCb2hMZUJlMTBlWGo3R1o3MXhXOWZkSS16U3pvb3g4VXVNVHdwdkdzaW0zY3hzUko3T1FJTlVPREUwRk1EY3YyY2FaZUNuMXlYRFRJc3pGTU1yVjRjWFIzcjBMSUJKMFpVWUh1U2NXalBZWEFhM0k4ZlI0SEdxMkpxVUx4Y2N1ZWY3WTdyZFdvNkdRMHFTNHdpem90T1NramM3bE1QNDljSEREZ3hMY3BHeXhvNE9TamQ1eXRjall4NFJsMm9nUmRNa193LUtHeEdLVnh4ZjByMlBmaDgwRFBFTm9zQWZqLXYwbUIwWnUycG9LaDdMZlJwNjVCWHU2SFpfd1FpV0dhSmUxVDUyMXFiemFFNVJUcEJvNFNnemJFQXQ1emNnelJVQlV5SVJJLTJOM1dfOENIT3VjZmdwYk9tXzRiU0o0Zw?oc=5",
       "source": "報新聞 Mega News",
       "date": "2026/11/07 16:00",
       "ts": 1794038400,
-      "is_new": false
-    },
-    {
-      "title": "日本連假飄起台灣味「台灣˙台中夜市in名古屋」活動成果豐碩 - 臺中觀光旅遊網",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAyRGdsT3lUVVVPMDl1d055aFc3VHloVW9mZXpya3dmMndxM3NIQUpGalI3cFA2UUxCem1hUmk0djZhMnlhQ0xFX29Nb0pnRTMtN2pUS1J0TUlVUVVHWGNaWG1zWTNfOEFzUjFv?oc=5",
-      "source": "臺中觀光旅遊網",
-      "date": "2026/11/05 16:00",
-      "ts": 1793865600,
-      "is_new": false
-    },
-    {
-      "title": "《我的英雄學院》10週年快閃活動將於池袋、名古屋於11月7日起舉辦! – Collabo Cafe - コラボカフェ",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYUxUNnBmNDhmSWNMTEdNQlkxMEczdDNpUjg2ZENMbjdnWk1lYlEzLWFpUGpySVhLNjUzSzVsenNTajFlcE1wdk1hMTRuSjJpZWhTOXJYRnZnbXBtRnQ3b2ZNdjRqUFJuQnhRVUFxN3FmNlp1SURFR0ROckRDbDdoVDJtZ1FtZFZhb2ZrX243X1FndWgyck1QbENuSjEyRUpBM1c0?oc=5",
-      "source": "コラボカフェ",
-      "date": "2026/10/29 15:00",
-      "ts": 1793257200,
-      "is_new": false
-    },
-    {
-      "title": "名古屋久屋大通公園「Hisaya Halloween」10月24、25日 天燈、草地電影與萬聖節集點 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxQYmVNQ0M4VUhjQjhVNU8xeHlFNVhQQU5nSGpRRHc2T0lrRmd0YmRWZnVrMnZ3MjJ0bF8zTnhORWhsSlcxeEwxXzBqWHVDNW5DZHRwTG9CNnRnalpTNlJmUnF0YThsdE5NbFVxamU5bkVfNXBoVkxaOF9wMUV0ZGNsS2RzeGJndXdxTURTNDktQlJZZUlRaV9ZYUdxTElnVTU3d1dFQWQxMk1VU1VrT2NzTm92OGFONFdtUkluN2dBNEVIRWFXZ2M1OS1TYnRNOXUxenNGLWZqUVRPdENRNEk2dE5KcG4zSmc3MkNaNGl4dXRZZW1HdUJkTWF2Z19HNUNCOTZtREFiMHBuc21YR0ozQ0NMWjh5QlJUNjBCRXNCVnM5dzB4bmNMN3I4eFQwMnVUTk1wUXBlVU1mckplbnNRMlhpVHJxTWFNZU9TRHJRQ05sWWlRSE9XNlUxMzI3LUNN?oc=5",
-      "source": "報新聞 Mega News",
-      "date": "2026/10/23 15:00",
-      "ts": 1792738800,
-      "is_new": false
-    },
-    {
-      "title": "影音／日本地標驚傳火警！名古屋電視塔濃煙狂竄 30人急疏散 - TVBS新聞",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15ejlEMldSeHFUMmtMcTJBeTYwaEZnd1JwRUplV3lHUThfdEhlRERmSHBnUGp6NFJPZ0I4MmxJZzVONW01ejJFTkZWMFVkWU0?oc=5",
-      "source": "TVBS新聞",
-      "date": "2026/09/26 15:00",
-      "ts": 1790406000,
       "is_new": false
     }
   ],
@@ -529,7 +457,7 @@
           "note": "東館3F，10:00–21:00，榮站直結，2/12或2/16順路逛。",
           "map": "リラックマストア 名古屋パルコ",
           "link": "https://www.parco.co.jp/",
-          "more": "2025/4/25開幕，名古屋喫茶店主題限定商品；與角落生物專賣店同區。免稅尚未查證（高島屋店有標TAXFREE），結帳前先問；每月有滿¥4,400贈品活動，出發前看San-X官方部落格確認2月贈品。"
+          "more": "2025/4/25開幕，名古屋喫茶店主題限定商品；與角落生物專賣店同區。免稅尚未查證（高島屋店有標TAXFREE），結帳前先問。2027年1月滿¥4,400贈品是十二生肖堆疊馬克杯（送完為止），2月贈品尚未公布，出發前看San-X官方部落格確認。"
         }
       ]
     },
@@ -575,7 +503,7 @@
           "note": "2/15下午行程：約180店，店舖10:00–20:00、美食街到21:00；名鐵本宿站步行13分鐘或免費接駁。",
           "map": "三井アウトレットパーク 岡崎",
           "link": "https://mitsui-shopping-park.com/mop/okazaki/",
-          "more": "2025/11/4開幕。2/15營業待確認：官方不定休、2027年2月行事曆未公布，1月查官網。冬季大檔只到1/17，2月多為各店出清＋免稅；三井App先下載登錄岡崎收券，到場先問案內所訪日客優惠。免稅同店同日未稅¥5,000以上、先付含稅價、離境確認後退稅。三人來回車資¥5,880。"
+          "more": "2025/11/4開幕。2/15營業待確認：官方不定休、2026/12/22查官網尚無2027年2月休館公告，1月再查。BRUNO／TRAVEL SHOP MILESTO已公告2027/1/28閉店，2月去看不到這家。冬季大檔只到1/17，2月多為各店出清＋免稅；三井App先下載登錄岡崎收券，到場先問案內所訪日客優惠。免稅同店同日未稅¥5,000以上、先付含稅價、離境確認後退稅。三人來回車資¥5,880。"
         }
       ]
     }
