@@ -222,7 +222,8 @@ a{color:#1d4ed8;}
     function renderCountdown(){
       const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00'), now=new Date();
       const el=document.getElementById('countdown');
-      if(now<start){el.textContent='距離出發還有 '+Math.ceil((start-now)/86400000)+' 天';}
+      function tick(){const n=new Date();if(n<start){let diff=start-n;const dd=Math.floor(diff/86400000);diff%=86400000;const hh=Math.floor(diff/3600000);diff%=3600000;const mm=Math.floor(diff/60000);const ss=Math.floor(diff%60000/1000);el.textContent='距離出發還有 '+dd+' 天 '+String(hh).padStart(2,'0')+' 時 '+String(mm).padStart(2,'0')+' 分 '+String(ss).padStart(2,'0')+' 秒';}else if(n<end){el.textContent='旅程進行中 Day '+(Math.floor((n-start)/86400000)+1);}else{el.textContent='旅程已結束，お疲れ様でした';}}
+      tick();setInterval(tick,1000);if(false){}
       else if(now<=end){el.textContent='旅程進行中，今天是 Day '+(Math.floor((now-new Date('2027-02-12T00:00:00+08:00'))/86400000)+1);}
       else{el.textContent='旅程已結束，謝謝收看';}
     }
