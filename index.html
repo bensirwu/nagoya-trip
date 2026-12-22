@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 名古屋旅遊情報站</title>
+  <style>
+    :root { --primary: #2d5a4c; --bg: #f6f4ef; --card: #ffffff; --text: #2c2c2c; --muted: #666; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+    header { background: var(--primary); color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    header p { font-size: 0.85rem; opacity: 0.9; }
+    .tabs { display: flex; justify-content: center; gap: 8px; padding: 12px 16px; background: #fff; position: sticky; top: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06); z-index: 10; }
+    .tab-btn { border: none; background: #eee; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; font-weight: 600; color: #444; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .container { max-width: 800px; margin: 16px auto; padding: 0 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .card h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; border-left: 4px solid var(--primary); padding-left: 8px; }
+    .alert-item { background: #fff8e6; border-left: 4px solid #e6a23c; padding: 10px 12px; margin-bottom: 8px; border-radius: 6px; font-size: 0.9rem; }
+    .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 10px; }
+    .weather-day { background: #f0f5f3; padding: 10px; border-radius: 8px; text-align: center; font-size: 0.85rem; }
+    .news-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+    .news-item:last-child { border-bottom: none; }
+    .news-item a { color: #1a56db; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .news-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .day-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    ul { padding-left: 20px; font-size: 0.92rem; }
+    li { margin-bottom: 4px; }
+    .tag { display: inline-block; background: #e6f0ec; color: var(--primary); font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; margin-bottom: 4px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="trip-title">名古屋旅遊情報站</h1>
+    <p id="trip-dates">載入中...</p>
+    <p id="updated-at" style="margin-top:4px; font-size:0.75rem; opacity:0.8;"></p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('latest', this)">最新動態＆天氣</button>
+    <button class="tab-btn" onclick="showTab('itinerary', this)">預定行程</button>
+    <button class="tab-btn" onclick="showTab('recs', this)">網路必推</button>
+  </div>
+
+  <div class="container">
+    <div id="latest" class="section active">
+      <div class="card">
+        <h2>名古屋近期天氣預報</h2>
+        <div id="weather-box">載入中...</div>
+      </div>
+      <div class="card">
+        <h2>行前重點提醒（設施與活動）</h2>
+        <div id="alerts-box"></div>
+      </div>
+      <div class="card">
+        <h2>名古屋最新旅遊動態（每日自動更新）</h2>
+        <div id="news-box">載入中...</div>
+      </div>
+    </div>
+
+    <div id="itinerary" class="section">
+      <div class="card">
+        <h2>航班與住宿資訊</h2>
+        <div id="flight-hotel-box" style="font-size:0.92rem;"></div>
+      </div>
+      <div id="itinerary-box"></div>
+    </div>
+
+    <div id="recs" class="section">
+      <div id="recs-box"></div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    fetch('data.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('trip-title').textContent = data.trip_info.title;
+        document.getElementById('trip-dates').textContent = data.trip_info.dates;
+        document.getElementById('updated-at').textContent = '資料最後更新：' + data.updated_at;
+
+        let wHtml = `<p style="font-size:1.1rem;font-weight:700;">目前氣溫：${data.weather.temp}°C（${data.weather.desc}）</p><div class="weather-grid">`;
+        (data.weather.daily || []).forEach(d => {
+          wHtml += `<div class="weather-day"><div><strong>${d.date}</strong></div><div>${d.min}° ~ ${d.max}°C</div><div>降雨 ${d.rain}%</div></div>`;
+        });
+        wHtml += '</div>';
+        document.getElementById('weather-box').innerHTML = wHtml;
+
+        document.getElementById('alerts-box').innerHTML = data.alerts.map(a => `<div class="alert-item">${a}</div>`).join('');
+
+        if (data.news && data.news.length > 0) {
+          document.getElementById('news-box').innerHTML = data.news.map(n =>
+            `<div class="news-item"><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a><div class="news-meta">${n.date}</div></div>`
+          ).join('');
+        } else {
+          document.getElementById('news-box').innerHTML = '<p style="color:#666;font-size:0.9rem;">尚未執行自動抓取，請至 GitHub Actions 手動觸發一次或等待每日排程。</p>';
+        }
+
+        document.getElementById('flight-hotel-box').innerHTML = `
+          <p><strong>去程：</strong>${data.trip_info.flight_out}</p>
+          <p><strong>回程：</strong>${data.trip_info.flight_in}</p>
+          <p><strong>住宿：</strong>${data.trip_info.hotel}</p>
+        `;
+
+        document.getElementById('itinerary-box').innerHTML = data.itinerary.map(d => `
+          <div class="card">
+            <div class="day-title">${d.day}｜${d.title}</div>
+            <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+
+        document.getElementById('recs-box').innerHTML = data.recommendations.map(r => `
+          <div class="card">
+            <span class="tag">${r.category}</span>
+            <h3 style="font-size:1rem;margin-bottom:4px;">${r.name}</h3>
+            <p style="font-size:0.9rem;color:#555;">${r.note}</p>
+          </div>
+        `).join('');
+      });
+  </script>
+</body>
+</html>
