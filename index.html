@@ -219,7 +219,8 @@ header{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important;
               ${r.photo?`<img class="rec-photo" src="${r.photo}" alt="${r.name}" loading="lazy" style="height:140px;">`:''}
               <strong>${r.name}</strong>
               <p style="font-size:0.9rem;color:#555;">${r.note}</p>
-              ${r.map?`<a class="map-link" href="${mapUrl(r.map)}" target="_blank" rel="noopener">在 Google Maps 開啟導航 →</a>`:''}
+              ${r.more?`<details style="margin-top:6px;"><summary style="cursor:pointer;color:#db2777;font-weight:700;">看更多</summary><p style="font-size:0.9rem;color:#555;margin-top:6px;">${r.more}</p></details>`:''}
+              ${r.link?`<a class="map-link" href="${r.link}" target="_blank" rel="noopener">官方網站 →</a> `:''}${r.map?`<a class="map-link" href="${mapUrl(r.map)}" target="_blank" rel="noopener">在 Google Maps 開啟導航 →</a>`:''}
             </div>`).join('')}</div>`).join('');
         }
         const todayIdx = Math.floor((new Date()-new Date('2027-02-12T00:00:00+08:00'))/86400000);
