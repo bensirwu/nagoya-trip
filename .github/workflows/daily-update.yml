@@ -2,7 +2,7 @@ name: Daily Nagoya Info Update
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 每天台灣時間早上 08:00 自動執行
+    - cron: '0 * * * *' # 每小時整點自動執行一次
   workflow_dispatch:     # 允許手動點擊按鈕立即更新
 
 permissions:
