@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:38 (台灣時間)",
+  "updated_at": "2026-12-23 14:39 (台灣時間)",
   "weather": {
     "temp": 12.5,
     "desc": "晴朗",
@@ -87,6 +87,22 @@
       "date": "2026/12/22 查證",
       "ts": 1797928015,
       "is_new": true
+    },
+    {
+      "title": "SNOOPY CHAYA 飛驒高山 聯動活動一覽 – Collabo Cafe - コラボカフェ",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeEU0XzhXdFlmc1RJSE5QSXhDNEJ5b2NwMFg1S1dGU0NzdWdBNzhlQm0zMWdlRTVhajZzRDhBdk9oUG9EenFmdzA2UEUtaTdYd3pCaDljVWx1M3RxMXo5Z3ZHVlhiVjhCeUtfVlhHcnMxSUpUSlhNZlZzVzAxdmFzUkFCOWwyNmFyWlFhanZMNWFIWWlBRGpTekpn?oc=5",
+      "source": "コラボカフェ",
+      "date": "2026/12/17 21:02",
+      "ts": 1797512530,
+      "is_new": false
+    },
+    {
+      "title": "飛驒高山冬季鰤魚祭 「第26回鰤魚街道祭」12月13日道之驛登場 - 報新聞 Mega News",
+      "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxOUU8tLWJqWVNjdmRXbHR5cnVGX2xhUms5SGI4TTJmNWUwQ1FKeHQzLTNTdlhJa2Z3Q2hwRlFnQVFSczE1LVJnLWpjVDJmdW1jS04yTklKNlMxNzJxeTU1SkROU0pwMFBnQ01ncW53V1MwQU11WmJTbHJxZ0VPa3FMc3pPZHhudzlMZWNsLThwWWpDWUZueWJGTGM4ZWdOSEpQUXBqMk5xSkw4YXJfN1g4eXNOMms0R1ZXQU0tOE84cDVQX3lETjdFR1NRQV9RYW5PNGYxUUFHNlM3TWd6LXV1UzV1RE53Z3VDTXM0Uk1jcW56ZUcwbGVXTndnektxc2Z3MlVYcmIxRWxGblM0N2FfbWNmVVJJeEVqZ292N1JEaDNpVDhBUzdVXzJ2NnhJVTlfdDJkVkVBa0RyMDJ3WjR2RzlSdFZuckNkZFNkU0h2UDV6UnlRX0Z4bHBXdTRlaHVTMGpJ?oc=5",
+      "source": "報新聞 Mega News",
+      "date": "2026/12/08 11:53",
+      "ts": 1796702035,
+      "is_new": false
     }
   ],
   "trip_info": {
