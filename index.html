@@ -127,6 +127,17 @@ a{color:#1d4ed8;}
 .rec-photo:hover{transform:scale(1.015);box-shadow:0 8px 20px rgba(90,60,30,.18);}
 @media (prefers-reduced-motion: reduce){#snow{display:none!important;}*{transition:none!important;animation:none!important;}}
 </style>
+
+<style>
+/* 2026-12-23 polish: pill 'see more', softer alerts, weather gradient */
+details>summary{list-style:none;display:inline-block;background:#fffaf0;border:1.5px solid #d6c7a8;border-radius:999px;padding:3px 14px;transition:background .15s,transform .15s;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:hover{background:#fde68a;transform:translateY(-1px);}
+details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c3a;}
+.alert-item{border-radius:10px!important;box-shadow:0 3px 10px rgba(230,162,60,.18);line-height:1.65;}
+.weather-day{background:linear-gradient(180deg,#eff6ff,#fffaf0)!important;border:1px solid #dbeafe;}
+.news-meta{display:inline-block;background:rgba(255,250,240,.85);border:1px solid #e3d5b8;border-radius:999px;padding:1px 10px;}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow"),x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();</script>
   <header>
