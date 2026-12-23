@@ -172,6 +172,7 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
 
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('latest', this)">最新動態＆天氣</button>
+    <button class="tab-btn" onclick="showTab('localnews', this)">當地新聞</button>
     <button class="tab-btn" onclick="showTab('family', this)">家人喜愛</button>
     <button class="tab-btn" onclick="showTab('itinerary', this)">預定行程</button>
     <button class="tab-btn" onclick="showTab('recs', this)">網路必推</button>
@@ -195,6 +196,14 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
           <button class="mark-all-btn" onclick="markAllRead()">全部標為已讀</button>
         </div>
         <div id="news-box">載入中...</div>
+      </div>
+    </div>
+
+    <div id="localnews" class="section">
+      <div class="card">
+        <div class="card-header"><h2>名古屋當地新聞（各報）</h2></div>
+        <p style="font-size:0.85rem;color:#666;">中日新聞、朝日新聞、毎日新聞、読売新聞、CBC、東海テレビ等當地媒體，每 6 小時更新，保留最近約 15 條。摘要為繁體中文，點標題看原文。</p>
+        <div id="localnews-box">載入中...</div>
       </div>
     </div>
 
@@ -307,6 +316,14 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
 
         currentNews = data.news || [];
         renderNews();
+        const lnBox=document.getElementById('localnews-box');
+        const ln=data.local_news||[];
+        lnBox.innerHTML = ln.length ? ln.map(n=>`
+          <div class="news-item">
+            <a href="${n.link}" target="_blank" rel="noopener">${n.title}</a>
+            <p style="font-size:0.9rem;color:#555;margin:4px 0;">${n.summary||''}</p>
+            <div class="news-meta">${n.source}・${n.date}</div>
+          </div>`).join('') : '<p style="color:#666;font-size:0.9rem;">尚無當地新聞，下一場更新補上。</p>';
 
         document.getElementById('flight-hotel-box').innerHTML = `
           <p><strong>去程：</strong>${data.trip_info.flight_out}</p>
