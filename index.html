@@ -180,6 +180,13 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
 #localnews .news-item p{line-height:1.7;}
 @media(max-width:520px){#localnews .news-item{padding:11px 12px!important;border-radius:10px;}}
 </style>
+<style>
+/* 2026-12-24 polish 3b: tab section fade-in + day title accent (travel-site style) */
+.section.active{animation:sectionFade .35s ease both;}
+@keyframes sectionFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.day-title{display:inline-block;border-bottom:3px solid #d4a017;padding-bottom:2px;}
+@media (prefers-reduced-motion: reduce){.section.active{animation:none;}}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
