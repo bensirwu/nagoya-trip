@@ -200,6 +200,26 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
 .news-item a:focus-visible{outline:3px solid #b91c3a;outline-offset:2px;border-radius:4px;}
 @media (prefers-reduced-motion: reduce){#localnews .news-item{transition:none;}#localnews .news-item:hover{transform:none;}}
 </style>
+
+<style>
+/* 2026-12-25 meeting immediate fixes: readability */
+body{font-size:17px;}
+.section::before{opacity:.20!important;}
+.card{background:rgba(255,252,245,.94)!important;box-shadow:0 6px 18px rgba(90,60,30,.12)!important;}
+.card p,.card li{font-size:.98rem;line-height:1.75;text-shadow:none!important;}
+.news-meta{font-size:.85rem!important;}
+#updated-at{display:inline-block;background:rgba(255,250,240,.18);border:1px solid rgba(255,250,240,.5);border-radius:999px;padding:3px 14px;font-size:.85rem!important;opacity:1!important;}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.filter-btn{border:1.5px solid #d6c7a8;background:#fffaf0;color:#5b4636;border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:700;cursor:pointer;min-height:42px;}
+.filter-btn.active{background:#b91c3a;color:#fff;border-color:#b91c3a;}
+.search-input{width:100%;padding:12px 16px;border:1.5px solid #d6c7a8;border-radius:999px;font-size:1rem;background:#fff;margin-bottom:10px;}
+.news-tag{display:inline-block;background:#1e3a5f;color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:6px;}
+.emergency-card{border:2px solid #b91c3a!important;background:#fff7f7!important;}
+.emergency-card .big{font-size:1.25rem;font-weight:800;color:#7f1d2d;line-height:1.6;}
+.jp-phrase{background:#fff;border:1px solid #e3d5b8;border-radius:10px;padding:10px 14px;margin:8px 0;}
+.jp-phrase .jp{font-size:1.1rem;font-weight:700;}
+.climate-box{background:linear-gradient(180deg,#eff6ff,#fffaf0);border:1px solid #dbeafe;border-radius:12px;padding:14px;margin-bottom:12px;}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
@@ -216,6 +236,7 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
     <button class="tab-btn" onclick="showTab('family', this)">家人喜愛</button>
     <button class="tab-btn" onclick="showTab('itinerary', this)">預定行程</button>
     <button class="tab-btn" onclick="showTab('recs', this)">網路必推</button>
+    <button class="tab-btn" onclick="showTab('emergency', this)">🆘 現場急用</button>
     <button class="tab-btn" onclick="showTab('ready', this)">行前準備</button>
     <button class="tab-btn" onclick="showTab('prep', this)">預算＆清單</button>
   </div>
@@ -235,7 +256,7 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
           <h2>名古屋最新動態（每小時更新）</h2>
           <button class="mark-all-btn" onclick="markAllRead()">全部標為已讀</button>
         </div>
-        <div id="news-box">載入中...</div>
+        <div id="news-filters" class="filter-bar"></div><div id="news-box">載入中...</div>
       </div>
     </div>
 
@@ -265,7 +286,39 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
     </div>
 
     <div id="recs" class="section">
+      <div class="card"><div class="card-header"><h2>網路必推（搜尋與篩選）</h2></div>
+      <input id="rec-search" class="search-input" type="search" placeholder="搜尋店名或關鍵字，例如：鰻魚、拉拉熊、藥妝">
+      <div id="rec-filters" class="filter-bar"></div><div id="rec-count" style="color:#666;font-size:.9rem;"></div></div>
       <div id="recs-box"></div>
+    </div>
+    
+    <div id="emergency" class="section">
+      <div class="card emergency-card">
+        <div class="card-header"><h2>🆘 現場急用卡（截圖存手機）</h2></div>
+        <p class="big">警察 110　救護車・消防 119</p>
+        <p>台北駐大阪經濟文化辦事處（轄愛知縣）急難救助：<strong>090-8794-4568</strong>（日本境內直撥，僅重大急難）；辦公室 06-6227-8623。外交部急難救助專線 0800-085-095。</p>
+        <p style="margin-top:10px;"><strong>給計程車司機看的飯店地址：</strong></p>
+        <div class="jp-phrase"><div class="jp">ホテルビスタ名古屋［錦］までお願いします。</div>
+        <div>〒460-0003 愛知県名古屋市中区錦3-3-15　Tel.052-951-8333</div>
+        <div style="color:#666;">中文音譯：厚特魯・比斯塔・納勾呀・尼西奇 馬爹 歐捏該西馬斯（請載我到 Hotel Vista 名古屋錦）</div></div>
+        <p><strong>求助日文句（照唸或給對方看）：</strong></p>
+        <div class="jp-phrase"><div class="jp">すみません、助けてください。</div><div>蘇咪媽線、塔蘇給爹 庫搭賽（不好意思，請幫幫我）</div></div>
+        <div class="jp-phrase"><div class="jp">道に迷いました。ここはどこですか。</div><div>咪奇尼 馬唷伊媽西塔。摳摳哇 抖摳爹蘇嘎（我迷路了，這裡是哪裡？）</div></div>
+        <div class="jp-phrase"><div class="jp">具合が悪いです。病院に行きたいです。</div><div>估哎嘎 瓦魯伊爹蘇。ㄅㄧㄡˋ因尼 伊奇泰爹蘇（我身體不舒服，想去醫院）</div></div>
+        <div class="jp-phrase"><div class="jp">アレルギーがあります。</div><div>阿雷魯吉嘎 阿里媽蘇（我有過敏）</div></div>
+        <div class="jp-phrase"><div class="jp">免税できますか。</div><div>面稅 爹奇媽蘇嘎（可以免稅嗎？）</div></div>
+        <div class="jp-phrase"><div class="jp">荷物を預けられますか。</div><div>尼摩次喔 阿祖給拉雷媽蘇嘎（可以寄放行李嗎？）</div></div>
+        <div class="jp-phrase"><div class="jp">台湾人です。中国語が話せる人はいますか。</div><div>泰灣金爹蘇。秋勾估勾嘎 哈那塞魯 嘿偷哇 伊媽蘇嘎（我是台灣人，有會說中文的人嗎？）</div></div>
+        <p style="margin-top:10px;"><strong>2/16 退稅步驟（中部機場第一航廈）：</strong></p>
+        <ul>
+          <li>先不要託運！帶護照＋免稅品到 3F 報到櫃台前退稅 kiosk 掃描確認</li>
+          <li>綠燈＝完成，紅燈＝到海關櫃台查驗免稅品</li>
+          <li>一件免稅品拿不出來，整張收據可能不退</li>
+          <li>確認完再託運行李、過護照查驗（過了不能回頭）</li>
+          <li>退稅多退回原付款卡，現金退稅只限部分店家</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>夜間安全：</strong>榮／錦晚上走大路與明亮處、貴重物品貼身、現金別帶太多、不跟拉客走。</p>
+      </div>
     </div>
     <div id="ready" class="section"><div id="ready-box"></div>
       <div class="card"><div class="card-header"><h2>行前清單（勾選會存在這支手機）</h2></div><div id="checklist-box"></div></div></div>
@@ -306,26 +359,22 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
       renderNews();
     }
 
+    let newsFilter='全部';
+    function newsTag(n){const t=n.title||'';if(/搶劫|治安|竊|詐騙|安全/.test(t))return'治安';if(/地鐵|名鐵|巴士|機場|航班|交通|μ-SKY/.test(t))return'交通';if(/祭|活動|點燈|燈飾|展|巡遊|開幕|閉館|休館|特賣/.test(t))return'活動';return'店家';}
     function renderNews() {
       const box = document.getElementById('news-box');
-      if (!currentNews || currentNews.length === 0) {
-        box.innerHTML = '<p style="color:#666;font-size:0.9rem;">尚未執行自動抓取，請至 GitHub Actions 手動觸發一次或等待整點排程。</p>';
-        return;
-      }
+      if (!currentNews || currentNews.length === 0) { box.innerHTML = '<p style="color:#666;">尚無最新動態。</p>'; return; }
+      const tags=['全部','治安','活動','店家','交通'];
+      document.getElementById('news-filters').innerHTML=tags.map(t=>`<button class="filter-btn ${t===newsFilter?'active':''}" onclick="newsFilter='${t}';renderNews()">${t}</button>`).join('');
       const readSet = getReadLinks();
-      box.innerHTML = currentNews.map((n, idx) => {
+      const list=currentNews.map((n,idx)=>[n,idx]).filter(([n])=>newsFilter==='全部'||newsTag(n)===newsFilter);
+      box.innerHTML = list.length ? list.map(([n, idx]) => {
         const isRead = readSet.has(n.link);
         const newBadge = n.is_new ? '<span class="badge badge-new">新消息</span>' : '';
         const unreadBadge = !isRead ? '<span class="badge badge-unread">未讀</span>' : '';
         const sourceText = n.source ? `${n.source}・` : '';
-        return `
-          <div class="news-item ${isRead ? 'is-read' : ''}">
-            <a href="${n.link}" target="_blank" rel="noopener" onclick="markRead(${idx})">${n.title}</a>
-            ${newBadge}${unreadBadge}
-            <div class="news-meta">${sourceText}${n.date}</div>
-          </div>
-        `;
-      }).join('');
+        return `<div class="news-item ${isRead ? 'is-read' : ''}"><span class="news-tag">${newsTag(n)}</span><a href="${n.link}" target="_blank" rel="noopener" onclick="markRead(${idx})">${n.title}</a>${newBadge}${unreadBadge}<div class="news-meta">${sourceText}${n.date}</div></div>`;
+      }).join('') : '<p style="color:#666;">這個標籤目前沒有消息。</p>';
     }
 
     function showTab(id, btn) {
@@ -340,9 +389,11 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
 
     function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' 名古屋');}
     function renderCountdown(){
-      const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00'), now=new Date();
+      const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00');
       const el=document.getElementById('countdown');
-      function tick(){const n=new Date();if(n<start){let diff=start-n;const dd=Math.floor(diff/86400000);diff%=86400000;const hh=Math.floor(diff/3600000);diff%=3600000;const mm=Math.floor(diff/60000);const ss=Math.floor(diff%60000/1000);el.textContent='距離出發還有 '+dd+' 天 '+String(hh).padStart(2,'0')+' 時 '+String(mm).padStart(2,'0')+' 分 '+String(ss).padStart(2,'0')+' 秒';}else if(n<end){el.textContent='旅程進行中 Day '+(Math.floor((n-start)/86400000)+1);}else{el.textContent='旅程已結束，お疲れ様でした';}}
+      const events=[['2027-02-12T12:00:00+08:00','CX530桃園起飛'],['2027-02-12T15:35:00+09:00','抵達名古屋機場'],['2027-02-12T17:20:00+09:00','榮站出發去Workman巨蛋前'],['2027-02-13T07:45:00+09:00','出門去白川鄉集合'],['2027-02-13T08:15:00+09:00','名古屋站太閣通口MINISTOP集合'],['2027-02-14T11:30:00+09:00','蓬萊軒熱田本店登記'],['2027-02-15T09:00:00+09:00','名古屋城'],['2027-02-15T12:30:00+09:00','しら河名駅店午餐已訂位'],['2027-02-16T12:10:00+09:00','Oasis21機場巴士'],['2027-02-16T16:40:00+09:00','CX531名古屋起飛']].map(e=>[new Date(e[0]),e[1]]);
+      function fmt(diff){const dd=Math.floor(diff/86400000);diff%=86400000;const hh=Math.floor(diff/3600000);diff%=3600000;const mm=Math.floor(diff/60000);const ss=Math.floor(diff%60000/1000);return (dd?dd+' 天 ':'')+String(hh).padStart(2,'0')+' 時 '+String(mm).padStart(2,'0')+' 分 '+String(ss).padStart(2,'0')+' 秒';}
+      function tick(){const n=new Date();if(n<start){el.textContent='距離出發還有 '+fmt(start-n);}else if(n<end){const next=events.find(e=>e[0]>n);const day=Math.min(5,Math.floor((n-new Date('2027-02-12T00:00:00+08:00'))/86400000)+1);el.textContent='旅程進行中 Day '+day+(next?'｜下一站：'+next[1]+'（還有 '+fmt(next[0]-n)+'）':'');}else{el.textContent='旅程已結束，お疲れ様でした';}}
       tick();setInterval(tick,1000);
     }
     renderCountdown();
@@ -353,10 +404,10 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
         document.getElementById('trip-dates').textContent = data.trip_info.dates;
         document.getElementById('updated-at').textContent = '資料最後更新：' + data.updated_at;
 
-        let wHtml = `<p style="font-size:1.1rem;font-weight:700;">目前氣溫：${data.weather.temp}°C（${data.weather.desc}）</p><div class="weather-grid">`;
-        (data.weather.daily || []).forEach(d => {
-          wHtml += `<div class="weather-day"><div><strong>${d.date}</strong></div><div>${d.min}° ~ ${d.max}°C</div><div>降雨 ${d.rain}%</div></div>`;
-        });
+        const forecastMode = new Date() >= new Date('2027-02-02T00:00:00+08:00');
+        let wHtml = `<div class="climate-box"><p style="font-size:1.05rem;font-weight:700;">2月中旬名古屋氣候平均：白天約10°C、清晨約1°C</p><p>穿衣：發熱衣＋毛衣＋防風厚外套、圍巾手套；白川鄉約-5～4°C，防水防滑靴＋暖暖包。${forecastMode?'（已進入出發前10天，下方為即時預報）':'（2/2起下方自動切換為行程即時預報）'}</p></div>`;
+        wHtml += `<p style="font-size:1.1rem;font-weight:700;">名古屋目前氣溫：${data.weather.temp}°C（${data.weather.desc}）</p><div class="weather-grid">`;
+        (data.weather.daily || []).forEach(d => { wHtml += `<div class="weather-day"><div><strong>${d.date}</strong></div><div>${d.min}° ~ ${d.max}°C</div><div>降雨 ${d.rain}%</div></div>`; });
         wHtml += '</div>';
         document.getElementById('weather-box').innerHTML = wHtml;
 
@@ -409,16 +460,26 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
           </div>
         `).join('');
 
-        document.getElementById('recs-box').innerHTML = data.recommendations.map(r => `
+        let recFilter='全部';
+        const recCats=['全部',...new Set(data.recommendations.map(r=>r.category))];
+        function renderRecs(){
+          document.getElementById('rec-filters').innerHTML=recCats.map(c=>`<button class="filter-btn ${c===recFilter?'active':''}" data-cat="${c}">${c}</button>`).join('');
+          document.querySelectorAll('#rec-filters .filter-btn').forEach(b=>b.addEventListener('click',()=>{recFilter=b.dataset.cat;renderRecs();}));
+          const q=(document.getElementById('rec-search').value||'').trim().toLowerCase();
+          const list=data.recommendations.filter(r=>(recFilter==='全部'||r.category===recFilter)&&(!q||(r.name+' '+r.note+' '+r.category).toLowerCase().includes(q)));
+          document.getElementById('rec-count').textContent='共 '+list.length+' 則';
+          document.getElementById('recs-box').innerHTML = list.length ? list.map(r => `
           <div class="card">
             ${r.photo?`<img class="rec-photo" src="${r.photo}" alt="${r.name}" loading="lazy">`:''}
             <span class="tag">${r.category}</span>
-            <h3 style="font-size:1rem;margin-bottom:4px;">${r.name}</h3>
-            <p style="font-size:0.9rem;color:#555;">${r.note}</p>
+            <h3 style="font-size:1.05rem;margin-bottom:4px;">${r.name}</h3>
+            <p style="color:#444;">${r.note}</p>
             ${r.map?`<a class="map-link" href="${mapUrl(r.map)}" target="_blank" rel="noopener">在 Google Maps 開啟導航 →</a>`:''}
-            ${r.photo_credit?`<div style="font-size:0.7rem;color:#999;margin-top:4px;">照片：Wikimedia Commons（${r.photo_credit}）</div>`:''}
-          </div>
-        `).join('');
+            ${r.photo_credit?`<div style="font-size:0.8rem;color:#888;margin-top:4px;">照片：Wikimedia Commons（${r.photo_credit}）</div>`:''}
+          </div>`).join('') : '<div class="card"><p>找不到符合的推薦，換個關鍵字試試。</p></div>';
+        }
+        document.getElementById('rec-search').addEventListener('input',renderRecs);
+        renderRecs();
 
         if(data.preparation){
           document.getElementById('ready-box').innerHTML=data.preparation.map(g=>`
@@ -434,6 +495,13 @@ details>summary{min-height:36px;line-height:36px;cursor:pointer;}
           const box=document.getElementById('checklist-box');
           box.innerHTML=data.checklist.map((c,i)=>`<div class="check-item ${done[i]?'done':''}"><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><label for="ck${i}">${c}</label></div>`).join('');
           data.checklist.forEach((c,i)=>{document.getElementById('ck'+i).addEventListener('change',e=>{done[i]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(done));e.target.parentElement.classList.toggle('done',e.target.checked);});});
+        }
+        const nowD=new Date();
+        if(nowD>=new Date('2027-02-12T00:00:00+09:00')&&nowD<=new Date('2027-02-16T23:59:59+09:00')){
+          const idx=Math.min(4,Math.max(0,Math.floor((nowD-new Date('2027-02-12T00:00:00+09:00'))/86400000)));
+          const btn=[...document.querySelectorAll('.tab-btn')].find(b=>b.textContent.includes('預定行程'));
+          if(btn)showTab('itinerary',btn);
+          setTimeout(()=>{const el=document.getElementById('day-'+idx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},400);
         }
       })
       .catch(()=>{document.getElementById('weather-box').innerHTML='<p style="color:#b91c3a;">資料載入失敗，請重新整理；若持續失敗，可能是 data.json 更新中，稍後再試。</p>';});
