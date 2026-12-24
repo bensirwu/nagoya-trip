@@ -173,6 +173,7 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('latest', this)">最新動態＆天氣</button>
     <button class="tab-btn" onclick="showTab('localnews', this)">當地新聞</button>
+    <button class="tab-btn" onclick="showTab('netizen', this)">網友介紹</button>
     <button class="tab-btn" onclick="showTab('family', this)">家人喜愛</button>
     <button class="tab-btn" onclick="showTab('itinerary', this)">預定行程</button>
     <button class="tab-btn" onclick="showTab('recs', this)">網路必推</button>
@@ -204,6 +205,14 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
         <div class="card-header"><h2>名古屋當地新聞（各報）</h2></div>
         <p style="font-size:0.85rem;color:#666;">中日新聞、朝日新聞、毎日新聞、読売新聞、CBC、東海テレビ等當地媒體，每 6 小時更新，保留最近約 15 條。摘要為繁體中文，點標題看原文。</p>
         <div id="localnews-box">載入中...</div>
+      </div>
+    </div>
+
+    <div id="netizen" class="section">
+      <div class="card">
+        <div class="card-header"><h2>網友介紹名古屋（精選10則）</h2></div>
+        <p style="font-size:0.85rem;color:#666;">精選現行最新最熱門的名古屋介紹與遊記，來源含 PTT、Dcard、部落格、YouTube，每 6 小時檢查是否有更新熱門內容。點標題看原文，「看更多」展開重點整理。</p>
+        <div id="netizen-box">載入中...</div>
       </div>
     </div>
 
@@ -324,6 +333,16 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
             <p style="font-size:0.9rem;color:#555;margin:4px 0;">${n.summary||''}</p>
             <div class="news-meta">${n.source}・${n.date}</div>
           </div>`).join('') : '<p style="color:#666;font-size:0.9rem;">尚無當地新聞，下一場更新補上。</p>';
+
+        const nzBox=document.getElementById('netizen-box');
+        const nz=data.netizen_reviews||[];
+        nzBox.innerHTML = nz.length ? nz.map(n=>`
+          <div class="news-item">
+            <a href="${n.link}" target="_blank" rel="noopener">${n.title}</a>
+            <p style="font-size:0.9rem;color:#555;margin:4px 0;">${n.summary||''}</p>
+            <div class="news-meta">${n.source}・${n.date}</div>
+            ${n.more?`<details style="margin-top:6px;"><summary style="cursor:pointer;color:#db2777;font-weight:700;">看更多</summary><p style="font-size:0.9rem;color:#555;margin-top:6px;">${n.more}</p></details>`:''}
+          </div>`).join('') : '<p style="color:#666;font-size:0.9rem;">尚無網友介紹，下一場更新補上。</p>';
 
         document.getElementById('flight-hotel-box').innerHTML = `
           <p><strong>去程：</strong>${data.trip_info.flight_out}</p>
