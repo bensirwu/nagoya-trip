@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 名古屋旅遊情報站</title>
+  <meta name="description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞">
+  <meta name="theme-color" content="#7f1d2d">
   <style>
     :root { --primary: #2d5a4c; --bg: #f6f4ef; --card: #ffffff; --text: #2c2c2c; --muted: #666; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
@@ -161,8 +163,17 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
 .section li{line-height:1.75;}
 @media(max-width:520px){.news-item:first-child{border-left-width:3px;}.card{padding:14px!important;}}
 </style>
+<style>
+/* 2026-12-24 review: watermarks for new tabs + touch targets + mobile header */
+#localnews::before{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Burg_Nagoya_Mai_2026.jpg?width=1200');}
+#netizen::before{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Osu_Kannon_main_hall_2025-02_ac_(1).jpg?width=1200');}
+.tab-btn{min-height:44px;padding:10px 16px;}
+details>summary{min-height:36px;line-height:36px;cursor:pointer;}
+.map-link{min-height:40px;line-height:28px;}
+@media(max-width:520px){header::after{font-size:1.4rem;right:8px;}header h1{font-size:1.3rem;padding:0 28px;}.section{padding:12px 4px 24px;}}
+</style>
 </head>
-<body><canvas id="snow"></canvas><script>const c=document.getElementById("snow"),x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();</script>
+<body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
     <h1 id="trip-title">名古屋旅遊情報站</h1>
     <p id="trip-dates">載入中...</p>
@@ -294,6 +305,8 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
+      btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+      window.scrollTo({top:0,behavior:'smooth'});
     }
 
 
@@ -302,9 +315,7 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
       const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00'), now=new Date();
       const el=document.getElementById('countdown');
       function tick(){const n=new Date();if(n<start){let diff=start-n;const dd=Math.floor(diff/86400000);diff%=86400000;const hh=Math.floor(diff/3600000);diff%=3600000;const mm=Math.floor(diff/60000);const ss=Math.floor(diff%60000/1000);el.textContent='距離出發還有 '+dd+' 天 '+String(hh).padStart(2,'0')+' 時 '+String(mm).padStart(2,'0')+' 分 '+String(ss).padStart(2,'0')+' 秒';}else if(n<end){el.textContent='旅程進行中 Day '+(Math.floor((n-start)/86400000)+1);}else{el.textContent='旅程已結束，お疲れ様でした';}}
-      tick();setInterval(tick,1000);if(false){}
-      else if(now<=end){el.textContent='旅程進行中，今天是 Day '+(Math.floor((now-new Date('2027-02-12T00:00:00+08:00'))/86400000)+1);}
-      else{el.textContent='旅程已結束，謝謝收看';}
+      tick();setInterval(tick,1000);
     }
     renderCountdown();
     fetch('data.json?t=' + Date.now())
@@ -396,7 +407,8 @@ details[open]>summary{background:#b91c3a;color:#fff!important;border-color:#b91c
           box.innerHTML=data.checklist.map((c,i)=>`<div class="check-item ${done[i]?'done':''}"><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><label for="ck${i}">${c}</label></div>`).join('');
           data.checklist.forEach((c,i)=>{document.getElementById('ck'+i).addEventListener('change',e=>{done[i]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(done));e.target.parentElement.classList.toggle('done',e.target.checked);});});
         }
-      });
+      })
+      .catch(()=>{document.getElementById('weather-box').innerHTML='<p style="color:#b91c3a;">資料載入失敗，請重新整理；若持續失敗，可能是 data.json 更新中，稍後再試。</p>';});
   </script>
   <footer style="text-align:center;padding:20px 16px;color:#888;font-size:0.8rem;">
     <div>網站造訪人次</div>
