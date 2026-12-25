@@ -287,7 +287,7 @@ body{font-size:17px;}
 #ukiyoe-play{position:absolute;inset:0;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:100%;border:0;background:rgba(24,32,48,.18);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 #ukiyoe-play span{display:inline-block;background:rgba(185,28,58,.92);border-radius:999px;padding:12px 26px;min-height:48px}
 #ukiyoe-play:focus-visible{outline:3px solid #b91c3a;outline-offset:-3px}
-#ukiyoe-mute{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:rgba(24,32,48,.55);color:#fff;font-size:1rem;padding:8px 14px;cursor:pointer;display:none}
+#ukiyoe-mute{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:rgba(24,32,48,.55);color:#fff;font-size:1rem;padding:8px 14px;cursor:pointer;display:block}
 #ukiyoe-bar{height:6px;background:#e7dcc4;border-radius:99px;margin-top:10px;overflow:hidden}
 #ukiyoe-prog{height:100%;width:0;background:#b91c3a;transition:width .2s linear}
 #ukiyoe-film p{font-size:.85rem;color:#6b5a48;margin:8px 4px 2px}
@@ -444,6 +444,7 @@ function step(now){
 function musicSeason(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();if(m===12&&d<=26)return'christmas';if((m===12&&d>=27)||(m===1&&d<=5))return'newyear';return'normal'}
 function musicLabel(){var q=musicSeason();return q==='christmas'?'🎄 聖誕音樂':q==='newyear'?'🎍 新年音樂':'🔊 音樂'}
 var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null;
+if(muteBtn)muteBtn.textContent=musicLabel();/* v5: show season before play, e.g. 12/25 = christmas */
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
 function tone(t0,midi,vol,dur,type,slide){var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
  o.type=type||'sine';o.frequency.setValueAtTime(mf(midi)*(slide||1),t0);
@@ -485,22 +486,22 @@ function startMusic(){try{
  };
  var MEL=SONGS[SEASON].mel,CH=SONGS[SEASON].ch;
  MEL.forEach(function(n){var tt=T+n[0]*2+n[1]*B+.02;lead(tt,n[2],n[3]*B*.96);
-  if(SEASON==='christmas')tone(tt,n[2]+24,.045,.6,'sine');
+  if(SEASON==='christmas'){tone(tt,n[2],.22,n[3]*B*.96,'sine');tone(tt,n[2]+12,.14,.7,'sine');tone(tt,n[2]+24,.08,.6,'sine')}
   if(SEASON==='newyear')koto(tt,n[2]+12)});
  var PEN=[72,74,76,79,81,84,81,79];
  CH.forEach(function(c,bar){var t0=T+bar*2,last=bar===9;pad(t0,c[1]);
   [[0,.11],[1.5,.085],[3,.10]].forEach(function(s){if(last&&s[0]>0)return;
    c[1].forEach(function(m){piano(t0+s[0]*B,m+12,s[1])})});
   for(var e=0;e<8;e++){if(last&&e>=4)break;
-   bassN(t0+e*.25,e%4===2?c[0]+12:c[0],e%2===0?.26:.17)}
+   bassN(t0+e*.25,e%4===2?c[0]+12:c[0],SEASON==='christmas'?(e%2===0?.13:.07):(e%2===0?.26:.17))}
   if(SEASON==='newyear'&&(bar===0||bar===4||bar===8)){tone(t0,48,.30,1.8,'sine');tone(t0,55,.12,1.4,'sine');tone(t0,60,.06,1,'sine')}
   if(!last){for(var bt=0;bt<4;bt++){if(SEASON==='newyear'&&bt%2===1)continue;kick(t0+bt*B)}
-   if(SEASON!=='newyear')[1,3].forEach(function(bt){noise(t0+bt*B,.16,.18,1800);noise(t0+bt*B,.07,.14,1200)});
-   for(var h=0;h<8;h++)noise(t0+h*.25,SEASON==='christmas'?(h%2===0?.09:.06):(h%2===0?.035:.025),SEASON==='christmas'?.12:(h===7?.14:.05),SEASON==='christmas'?10000:8000,'highpass')}
+   if(SEASON!=='newyear')[1,3].forEach(function(bt){noise(t0+bt*B,SEASON==='christmas'?.05:.16,.18,1800);noise(t0+bt*B,SEASON==='christmas'?.03:.07,.14,1200)});
+   for(var h=0;h<8;h++)noise(t0+h*.25,SEASON==='christmas'?(h%2===0?.14:.09):(h%2===0?.035:.025),SEASON==='christmas'?.12:(h===7?.14:.05),SEASON==='christmas'?10000:8000,'highpass')}
   else{kick(t0);if(SEASON!=='newyear')noise(t0+B,.07,.14,1200);
    if(SEASON==='christmas')for(var h2=0;h2<4;h2++)noise(t0+h2*.25,.08,.12,10000,'highpass')}
   var steps=last?4:8;
-  for(var k=0;k<steps;k++)koto(t0+k*.25+.02,PEN[(bar*3+k)%8])});
+  if(SEASON!=='christmas')for(var k=0;k<steps;k++)koto(t0+k*.25+.02,PEN[(bar*3+k)%8])});
  koto(T+19,84);piano(T+19,72,.13);piano(T+19,76,.10);piano(T+19,79,.10);
 }catch(e){}}
 if(muteBtn)muteBtn.addEventListener('click',function(ev){ev.stopPropagation();
@@ -888,7 +889,7 @@ html{scroll-behavior:smooth;}
 /* Offline PWA: register service worker (stale-while-revalidate in sw.js) */
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});
   });
 }
 </script>
