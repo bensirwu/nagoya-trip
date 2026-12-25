@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#7f1d2d"/>
+  <rect x="56" y="56" width="400" height="400" rx="72" fill="#fffaf0"/>
+  <!-- 名古屋城天守簡化圖形 -->
+  <g fill="#2d5a4c">
+    <path d="M256 96 L356 176 L324 176 L324 208 L188 208 L188 176 L156 176 Z"/>
+    <rect x="204" y="208" width="104" height="44"/>
+    <path d="M256 236 L372 316 L332 316 L332 348 L180 348 L180 316 L140 316 Z"/>
+    <rect x="196" y="348" width="120" height="52"/>
+  </g>
+  <g fill="#b91c3a">
+    <circle cx="256" cy="84" r="14"/>
+  </g>
+  <g fill="#fffaf0">
+    <rect x="238" y="364" width="36" height="36" rx="4"/>
+  </g>
+  <text x="256" y="448" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="44" font-weight="700" fill="#7f1d2d">名古屋</text>
+</svg>

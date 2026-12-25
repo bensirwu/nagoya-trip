@@ -7,6 +7,28 @@
   <title>2027 名古屋旅遊情報站</title>
   <meta name="description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞">
   <meta name="theme-color" content="#7f1d2d">
+  <link rel="canonical" href="https://bensirwu.github.io/nagoya-trip/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="名古屋行程">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2027 名古屋旅遊情報站">
+  <meta property="og:title" content="2027 名古屋旅遊情報站｜家人3人五天四夜">
+  <meta property="og:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞，離線也能看。">
+  <meta property="og:url" content="https://bensirwu.github.io/nagoya-trip/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Burg_Nagoya_Mai_2026.jpg?width=1200">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:alt" content="名古屋城">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 名古屋旅遊情報站｜家人3人五天四夜">
+  <meta name="twitter:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞，離線也能看。">
+  <meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Burg_Nagoya_Mai_2026.jpg?width=1200">
+  <meta name="twitter:image:alt" content="名古屋城">
   <style>
     :root { --primary: #2d5a4c; --bg: #f6f4ef; --card: #ffffff; --text: #2c2c2c; --muted: #666; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
@@ -219,6 +241,23 @@ body{font-size:17px;}
 .jp-phrase{background:#fff;border:1px solid #e3d5b8;border-radius:10px;padding:10px 14px;margin:8px 0;}
 .jp-phrase .jp{font-size:1.1rem;font-weight:700;}
 .climate-box{background:linear-gradient(180deg,#eff6ff,#fffaf0);border:1px solid #dbeafe;border-radius:12px;padding:14px;margin-bottom:12px;}
+</style>
+
+<style>
+/* 2026-12-25 PWA + QR share */
+#share-box{max-width:800px;margin:8px auto 0;padding:0 16px;}
+.share-card{background:rgba(255,252,245,.96);border:1px solid #e3d5b8;border-radius:14px;padding:18px 16px;text-align:center;box-shadow:0 6px 18px rgba(90,60,30,.10);}
+.share-card h2{font-size:1.05rem;color:#7f1d2d;margin-bottom:6px;}
+.share-card p{font-size:.9rem;color:#555;margin-bottom:12px;}
+#share-qr{display:flex;justify-content:center;margin:6px auto 12px;}
+#share-qr svg{width:196px;height:196px;background:#fff;border:1px solid #e3d5b8;border-radius:10px;padding:8px;}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.share-btn{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid #b91c3a;background:#b91c3a;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;}
+.share-btn.secondary{background:#fffaf0;color:#7f1d2d;}
+.share-btn:focus-visible{outline:3px solid #b91c3a;outline-offset:2px;}
+#share-url{margin-top:12px;font-size:.85rem;color:#666;word-break:break-all;}
+#share-msg{margin-top:8px;font-size:.88rem;color:#2d5a4c;min-height:1.3em;font-weight:700;}
+#offline-note{margin-top:4px;font-size:.82rem;color:#888;}
 </style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
@@ -506,6 +545,21 @@ body{font-size:17px;}
       })
       .catch(()=>{document.getElementById('weather-box').innerHTML='<p style="color:#b91c3a;">資料載入失敗，請重新整理；若持續失敗，可能是 data.json 更新中，稍後再試。</p>';});
   </script>
+
+  <section id="share-box" aria-label="分享這個行程網站">
+    <div class="share-card">
+      <h2>📲 分享給家人</h2>
+      <p>掃 QR code，或按分享／複製連結傳給家人。</p>
+      <div id="share-qr" role="img" aria-label="名古屋行程網站 QR code"></div>
+      <div class="share-btns">
+        <button class="share-btn" type="button" id="share-native">分享連結</button>
+        <button class="share-btn secondary" type="button" id="share-copy">複製連結</button>
+      </div>
+      <div id="share-url">https://bensirwu.github.io/nagoya-trip/</div>
+      <div id="share-msg" aria-live="polite"></div>
+      <div id="offline-note">第一次開啟後會自動快取，之後沒網路也能看行程。</div>
+    </div>
+  </section>
   <footer style="text-align:center;padding:20px 16px;color:#888;font-size:0.8rem;">
     <div>網站造訪人次</div>
     <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;">
@@ -520,5 +574,47 @@ html{scroll-behavior:smooth;}
 </style>
 <button id="to-top" type="button" aria-label="回到頂部">↑</button>
 <script>(function(){var b=document.getElementById('to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
+
+<script>
+/* 2026-12-25 QR share (zero dependency): QR matrix for the fixed site URL,
+   pre-generated locally and embedded as hex rows (29x29, error correction M);
+   rendered to inline SVG here. No external library or CDN. */
+(function(){
+  var URL='https://bensirwu.github.io/nagoya-trip/';
+  var N=29, ROWS='fea4bbf8,82a20208,ba479ae8,baefeae8,ba2992e8,8234f208,feaaabf8,00f2c800,b7086258,c5acff88,f61ccab0,952e3e08,9ed04960,45331638,9fc47ab8,a5c90710,f7a21dd0,58994d70,aea7c9a0,114e7620,57d77fe0,00a8e8f8,fefabad0,82ff08d0,ba604fa0,bac9c5c8,bad80d28,82008850,fef22d10'.split(',');
+  var d='';
+  ROWS.forEach(function(hex,y){
+    var bits=parseInt(hex,16).toString(2).padStart(32,'0').slice(0,N);
+    for(var x=0;x<N;x++){ if(bits[x]==='1') d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z'; }
+  });
+  var box=document.getElementById('share-qr');
+  if(box) box.innerHTML='<svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="37" height="37" fill="#fff"/><path d="'+d+'" fill="#2c2c2c"/></svg>';
+  var msg=document.getElementById('share-msg');
+  function note(t){ if(msg) msg.textContent=t; }
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(URL).then(function(){note('連結已複製 ✅');},function(){note(URL);});
+    }else{
+      var ta=document.createElement('textarea');ta.value=URL;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');note('連結已複製 ✅');}catch(e){note(URL);}
+      ta.remove();
+    }
+  }
+  var copyBtn=document.getElementById('share-copy');
+  if(copyBtn) copyBtn.addEventListener('click',copy);
+  var shareBtn=document.getElementById('share-native');
+  if(shareBtn) shareBtn.addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'2027 名古屋旅遊情報站',text:'家人3人名古屋五天四夜行程',url:URL}).catch(function(){});
+    }else{ copy(); }
+  });
+})();
+/* Offline PWA: register service worker (stale-while-revalidate in sw.js) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
 </body>
 </html>
