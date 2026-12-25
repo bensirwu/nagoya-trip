@@ -306,7 +306,7 @@ body{font-size:17px;}
 <script>
 (function(){
 var cv=document.getElementById('ukiyoe-canvas');if(!cv)return;
-var x=cv.getContext('2d'),W=960,H=540,btn=document.getElementById('ukiyoe-play'),prog=document.getElementById('ukiyoe-prog');
+var x=cv.getContext('2d');if(x&&!x.roundRect){x.roundRect=function(a,b,w,h){this.rect(a,b,w,h)}},W=960,H=540,btn=document.getElementById('ukiyoe-play'),prog=document.getElementById('ukiyoe-prog');
 var VERM='#c73e2e',GOLD='#d4a020',INK='#262228',DEEP='#12304a';
 function R(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648}}
 function sky(a,b){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)}
@@ -430,7 +430,7 @@ function draw(t){
  x.strokeStyle='#5a3c28';x.lineWidth=4;x.strokeRect(10,10,W-20,H-20);
  x.strokeStyle='#966e46';x.lineWidth=2;x.strokeRect(20,20,W-40,H-40);
 }
-draw(2.6); /* poster */
+try{draw(2.6)}catch(e){x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.fillStyle='#963028';x.font='bold 54px serif';x.textAlign='center';x.fillText('名古屋浮世繪',W/2,H/2)} window.addEventListener('load',function(){if(!playing){try{draw(2.6)}catch(e){}}});
 var playing=false,start=0;
 function step(now){
  if(!playing)return;
