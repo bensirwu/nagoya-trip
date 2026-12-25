@@ -267,6 +267,174 @@ body{font-size:17px;}
     <p id="countdown" class="countdown"></p>
     <p id="updated-at" style="margin-top:4px; font-size:0.75rem; opacity:0.8;"></p>
   </header>
+<!-- 名古屋浮世繪20秒短片（canvas程式繪製，概念參考lemo-opuscar Ukiyo-e；點擊才播放，離線可看） -->
+<style>
+#ukiyoe-film{max-width:760px;margin:14px auto 4px;padding:0 14px}
+#ukiyoe-film .film-card{background:#fffaf0;border:2px solid #d6c7a8;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(90,60,40,.12)}
+#ukiyoe-film h2{font-size:1.05rem;color:#7f1d2d;margin:2px 4px 10px}
+#ukiyoe-wrap{position:relative;border-radius:10px;overflow:hidden;background:#f3e9d2}
+#ukiyoe-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#ukiyoe-play{position:absolute;inset:0;width:100%;border:0;background:rgba(24,32,48,.18);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#ukiyoe-play span{display:inline-block;background:rgba(185,28,58,.92);border-radius:999px;padding:12px 26px;min-height:48px}
+#ukiyoe-play:focus-visible{outline:3px solid #b91c3a;outline-offset:-3px}
+#ukiyoe-bar{height:6px;background:#e7dcc4;border-radius:99px;margin-top:10px;overflow:hidden}
+#ukiyoe-prog{height:100%;width:0;background:#b91c3a;transition:width .2s linear}
+#ukiyoe-film p{font-size:.85rem;color:#6b5a48;margin:8px 4px 2px}
+</style>
+<section id="ukiyoe-film" aria-label="名古屋浮世繪短片">
+ <div class="film-card">
+  <h2>🎬 名古屋浮世繪・20秒</h2>
+  <div id="ukiyoe-wrap">
+   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：名古屋城、榮、白川鄉、鰻魚飯"></canvas>
+   <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
+  </div>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div>
+  <p>名古屋城 → 榮 → 白川鄉 → 鰻魚飯，程式逐格繪製，離線也能播。</p>
+ </div>
+</section>
+<script>
+(function(){
+var cv=document.getElementById('ukiyoe-canvas');if(!cv)return;
+var x=cv.getContext('2d'),W=960,H=540,btn=document.getElementById('ukiyoe-play'),prog=document.getElementById('ukiyoe-prog');
+var VERM='#c73e2e',GOLD='#d4a020',INK='#262228',DEEP='#12304a';
+function R(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function sky(a,b){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)}
+function ell(cx,cy,rx,ry,c){x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.29);x.fill()}
+function poly(p,c){x.fillStyle=c;x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.closePath();x.fill()}
+function line(a,b,c,w){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function sun(cx,cy,r,c){ell(cx,cy,r,r,c||VERM)}
+function clouds(t,c,seed){var r=R(seed);for(var i=0;i<5;i++){var bx=(r()*W+t*(8+i*3))%(W+260)-130,by=40+r()*150,s=.7+r()*.7;
+ ell(bx,by,90*s,16*s,c);ell(bx+50*s,by-10*s,70*s,14*s,c);ell(bx-55*s,by-6*s,60*s,12*s,c)}}
+function waves(t,y0){var cols=['#1d4e6b','#2f7f7f','#5aa0a0'];
+ for(var row=0;row<3;row++){var y=y0+row*24;x.strokeStyle=cols[row];
+  for(var px=-40;px<W+40;px+=56){var ox=px+Math.sin(t*1.4+row)*10;
+   x.lineWidth=5;x.beginPath();x.arc(ox+28,y+20,28,Math.PI,0);x.stroke();
+   x.lineWidth=3;x.beginPath();x.arc(ox+28,y+20,18,Math.PI,0);x.stroke()}}}
+function snow(t,n,seed){var r=R(seed);x.fillStyle='rgba(255,255,255,.95)';
+ for(var i=0;i<n;i++){var px=(r()*W+Math.sin(t+r()*6)*18)%W,py=(r()*H+t*(28+r()*32))%H,rr=1.4+r()*2;
+  x.beginPath();x.arc(px,py,rr,0,6.29);x.fill()}}
+function pine(px,py,s){line([px,py],[px+14*s,py-70*s],'#3c2a1e',7*s);
+ [[-38,-78,52],[28,-96,58],[0,-122,46]].forEach(function(o){
+  ell(px+o[0]*s,py+o[1]*s,o[2]*s,16*s,'#22543e');ell(px+o[0]*s,py+(o[1]-6)*s,o[2]*s,12*s,'#f0f4ee')})}
+function roof(cx,y,w,h){poly([[cx-w/2,y],[cx-w/2+26,y-h],[cx+w/2-26,y-h],[cx+w/2,y],[cx+w/2-14,y+8],[cx-w/2+14,y+8]],'#203a4a');
+ line([cx-w/2,y],[cx-w/2-16,y-14],'#203a4a',7);line([cx+w/2,y],[cx+w/2+16,y-14],'#203a4a',7)}
+function castle(t){sky('#a8cddc','#f3e9d2');sun(770,110,58);clouds(t,'#faf4e4',2);
+ poly([[0,470],[240,360],[520,440],[760,350],[W,430],[W,H],[0,H]],'#60826e');
+ poly([[0,500],[300,420],[640,490],[W,430],[W,H],[0,H]],'#466958');
+ var cx=430+Math.sin(t*.5)*4;
+ poly([[cx-170,470],[cx-120,380],[cx+120,380],[cx+170,470]],'#787872');
+ [[300,382,74],[252,312,66],[204,248,58],[150,192,50]].forEach(function(o){
+  x.fillStyle='#f8f4e8';x.fillRect(cx-o[0]/2,o[1]-o[2],o[0],o[2]);
+  x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(cx-o[0]/2,o[1]-o[2],o[0],o[2]);
+  x.fillStyle=DEEP;for(var wx=cx-o[0]/2+22;wx<cx+o[0]/2-10;wx+=42)x.fillRect(wx,o[1]-o[2]+16,18,o[2]-30);
+  roof(cx,o[1]-o[2]+4,o[0]+56,30)});
+ x.fillStyle='#f8f4e8';x.fillRect(cx-34,96,68,46);x.strokeStyle=INK;x.strokeRect(cx-34,96,68,46);roof(cx,100,128,34);
+ [-46,46].forEach(function(s){ell(cx+s,66,10,14,GOLD);poly([[cx+s,44],[cx+s-12,66],[cx+s+12,66]],GOLD)});
+ pine(120,480,1.15);pine(820,490,1.3);pine(700,470,.8);waves(t,492);snow(t,55,3)}
+function sakae(t){sky('#343a69','#e89669');sun(150,120,46,'#f0aa5a');clouds(t,'#f5cdb4',5);
+ var r=R(9);
+ for(var i=0;i<11;i++){var bx=i*92-10,h=120+r()*140;
+  x.fillStyle=['#263050','#343c60','#2c3658'][i%3];x.fillRect(bx,470-h,78,h);
+  for(var wy=478-h;wy<455;wy+=24)for(var wx=bx+10;wx<bx+66;wx+=20)
+   if(r()>.45){x.fillStyle='rgb(255,'+(200+Math.floor(55*Math.sin(t*3+wx+wy)))+',130)';x.fillRect(wx,wy,11,13)}}
+ var cx=480,base=478,top=120;
+ [-1,1].forEach(function(s){line([cx+s*62,base],[cx+s*16,top+70],'#e1e1e6',6);line([cx+s*30,base],[cx+s*8,top+70],'#c8cdd7',4)});
+ for(i=0;i<9;i++){var y=base-i*36,w=62-i*5.4;line([cx-w,y],[cx+w,y],'#d7dae4',4);
+  line([cx-w,y],[cx+w,y-36],'#b4bcc9',2);line([cx+w,y],[cx-w,y-36],'#b4bcc9',2)}
+ x.fillStyle=VERM;x.fillRect(cx-52,top+38,104,38);line([cx,top+38],[cx,top-28],'#e6e6eb',5);
+ ell(cx,top-31,7,7,Math.floor(t*2)%2?'#ff503c':'#ffc8a0');
+ var fx=800,fy=300,fr=105;x.strokeStyle='#f0dcc8';x.lineWidth=5;
+ x.beginPath();x.arc(fx,fy,fr,0,6.29);x.stroke();
+ for(i=0;i<8;i++){var a=t*.35+i*Math.PI/4,px=fx+fr*Math.cos(a),py=fy+fr*Math.sin(a);
+  line([fx,fy],[px,py],'#dccdbd',3);ell(px,py+1,13,11,[VERM,GOLD,'#2f7f7f','#f0f0f0'][i%4])}
+ line([fx,fy],[fx-55,478],'#dccdbd',6);line([fx,fy],[fx+55,478],'#dccdbd',6);
+ x.fillStyle='#1e243e';x.fillRect(0,470,W,H-470);
+ for(i=0;i<26;i++)ell((i*83+t*70)%W,496+(i%3)*14,11,4,'#ffd68c');
+ snow(t,45,11)}
+function gassho(px,py,s){x.fillStyle='#eee4cd';x.fillRect(px-58*s,py-58*s,116*s,58*s);
+ x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(px-58*s,py-58*s,116*s,58*s);
+ poly([[px-78*s,py-52*s],[px,py-150*s],[px+78*s,py-52*s],[px+58*s,py-40*s],[px,py-128*s],[px-58*s,py-40*s]],'#69523a');
+ poly([[px-78*s,py-52*s],[px,py-150*s],[px+78*s,py-52*s],[px+62*s,py-58*s],[px,py-136*s],[px-62*s,py-58*s]],'#faf8f2');
+ x.fillStyle='#5a3c26';x.fillRect(px-14*s,py-42*s,28*s,42*s);
+ x.fillStyle='#ffc460';x.fillRect(px-42*s,py-48*s,18*s,18*s);x.fillRect(px+24*s,py-48*s,18*s,18*s)}
+function shirakawa(t){sky('#96b9d2','#f0eee6');sun(130,96,44,'#f0c896');clouds(t,'#ffffff',13);
+ [[[0,360],[220,150],[430,360]],[[330,370],[590,120],[850,370]],[[650,380],[860,190],[W,330],[W,380]]].forEach(function(p,i){
+  poly(p,i%2?'#5c7e9b':'#6e8ca5');var cx=p[1][0],cy=p[1][1];
+  poly([[cx-52,cy+58],[cx,cy],[cx+52,cy+58],[cx+24,cy+44],[cx,cy+66],[cx-24,cy+44]],'#faf8f2')});
+ x.fillStyle='#f2f4f0';x.fillRect(0,360,W,H-360);
+ poly([[0,520],[330,448],[620,500],[W,452],[W,H],[0,H]],'#78afc3');waves(t,492);
+ gassho(215,452,1.05);gassho(500,470,1.3);gassho(775,448,.95);gassho(640,430,.62);
+ [[500,275],[215,294]].forEach(function(o){for(var i=0;i<4;i++){
+  ell(o[0]+Math.sin(t*2+i)*9+i*4,o[1]-((t*22+i*17)%68),7+i*4,7+i*4,'rgba(235,235,238,.9)')}});
+ pine(80,470,.9);pine(905,478,1);snow(t,170,17)}
+function eel(t){sky('#f6e2be','#eec8a0');sun(815,105,52);
+ ell(130,485,290,155,'#96af96');ell(850,505,290,155,'#789e87');clouds(t,'#fff8e8',19);
+ x.fillStyle='#603a26';x.fillRect(0,430,W,H-430);
+ for(var i=0;i<8;i++)line([0,442+i*14],[W,442+i*14],'#4c2c1c',3);
+ var bx=480,by=392;
+ poly([[bx-255,by],[bx+255,by],[bx+225,by+78],[bx-225,by+78]],'#1c181c');
+ ell(bx,by,255,58,'#faf6eb');x.strokeStyle=GOLD;x.lineWidth=4;
+ x.beginPath();x.ellipse(bx,by,255,58,0,0,6.29);x.stroke();
+ for(i=0;i<4;i++){var y=by-38+i*25;x.fillStyle='#7a3e22';
+  x.beginPath();x.roundRect(bx-205,y,410,21,10);x.fill();
+  for(var px=bx-180;px<bx+190;px+=46)ell(px+10*Math.sin(t*2+i)+11,y+7,11,3,'#d78c50')}
+ x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=6;x.lineCap='round';
+ for(i=0;i<5;i++){var sx=bx-150+i*75;x.beginPath();
+  for(var j=0;j<6;j++){var px2=sx+16*Math.sin(t*2.4+j*.9+i),py=by-72-j*22;
+   j?x.lineTo(px2,py):x.moveTo(px2,py)}x.stroke()}
+ var lift=Math.sin(Math.min(t,4.4)/4.4*Math.PI)*26;
+ line([bx+120,by-150-lift],[bx+330,by-235-lift],'#462c1a',7);
+ line([bx+132,by-132-lift],[bx+345,by-205-lift],'#462c1a',7);
+ x.fillStyle='#7a3e22';x.beginPath();x.roundRect(bx+78,by-158-lift,100,30,12);x.fill();
+ [[150,'#d25a46'],[812,'#5a965a']].forEach(function(o){
+  ell(o[0],460,62,22,'#f8f4e8');ell(o[0],460,38,12,o[1])});
+ snow(t,26,23)}
+var SC=[[castle,'名古屋城','雪裡的名古屋城，金鯱閃閃'],[sakae,'榮','榮的夜燈，摩天輪慢慢轉'],
+[shirakawa,'白川鄉','合掌村的雪，靜靜落下'],[eel,'鰻魚飯','鰻魚飯上桌，家人3人開動']];
+function draw(t){
+ var idx=Math.min(3,Math.floor(t/5)),lt=t-idx*5;
+ SC[idx][0](lt);
+ if(lt>4.4&&idx<3){x.save();x.globalAlpha=(lt-4.4)/.6;SC[idx+1][0](0);x.restore()}
+ var title=SC[idx][1];
+ x.fillStyle=VERM;x.fillRect(884,34,48,44+title.length*40);
+ x.strokeStyle='#822018';x.lineWidth=3;x.strokeRect(884,34,48,44+title.length*40);
+ x.fillStyle='#fff6e6';x.font='bold 30px "Noto Serif TC","Songti TC",serif';
+ x.textAlign='center';x.textBaseline='middle';
+ for(var i=0;i<title.length;i++)x.fillText(title[i],908,64+i*40);
+ var a=Math.max(0,Math.min(1,lt/.7)*Math.min(1,lt>4.5?(5-lt)/.5:1));
+ if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(24,32,48,.72)';
+  x.beginPath();x.roundRect(W/2-300,H-82,600,48,22);x.fill();
+  x.fillStyle='#fff6e6';x.font='bold 27px "Noto Serif TC","Songti TC",serif';
+  x.fillText(SC[idx][2],W/2,H-58);x.restore()}
+ if(t<2.2){x.save();x.globalAlpha=t<1.6?1:(2.2-t)/.6;
+  x.font='bold 58px "Noto Serif TC","Songti TC",serif';x.fillStyle='#18304a';
+  x.strokeStyle='#faf4e4';x.lineWidth=5;x.strokeText('名古屋浮世繪',W/2,86);
+  x.fillText('名古屋浮世繪',W/2,86);
+  x.font='bold 26px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
+  x.fillText('2027.2.12 – 2.16 ・ 家人3人',W/2,140);x.restore()}
+ if(t>18.2){x.save();var a2=Math.min(1,(t-18.2)/.8);
+  x.fillStyle='rgba(243,233,210,'+(.47*a2)+')';x.fillRect(0,0,W,H);
+  x.globalAlpha=a2;x.font='bold 54px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
+  x.fillText('明年二月，名古屋見',W/2,H/2-30);x.restore()}
+ x.strokeStyle='#5a3c28';x.lineWidth=4;x.strokeRect(10,10,W-20,H-20);
+ x.strokeStyle='#966e46';x.lineWidth=2;x.strokeRect(20,20,W-40,H-40);
+}
+draw(2.6); /* poster */
+var playing=false,start=0;
+function step(now){
+ if(!playing)return;
+ var t=(now-start)/1000;
+ if(t>=20){draw(19.99);prog.style.width='100%';playing=false;
+  btn.innerHTML='<span>↻ 再播一次</span>';btn.style.display='block';return}
+ draw(t);prog.style.width=(t/20*100)+'%';requestAnimationFrame(step);
+}
+btn.addEventListener('click',function(){
+ if(playing)return;playing=true;btn.style.display='none';
+ prog.style.width='0';start=performance.now();requestAnimationFrame(step);
+});
+})();
+</script>
+
 
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('latest', this)">最新動態＆天氣</button>
