@@ -4,7 +4,7 @@
      同時背景抓新版更新快取，下次開啟就是最新。
    - data.json 帶 ?t= 快取破壞參數，統一以無參數的 key 存取。
    - 跨源請求（地圖、圖片、造訪統計）不攔截，照常走網路。 */
-const CACHE = 'nagoya-trip-v2';
+const CACHE = 'nagoya-trip-v3';
 const CORE = ['./', './index.html', './data.json', './manifest.webmanifest', './icon.svg', './og.svg'];
 
 self.addEventListener('install', (event) => {
@@ -44,8 +44,13 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => null);
+      const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+      if (isPage) {
+        const freshPage = await network;
+        if (freshPage) return freshPage;
+        if (cached) return cached;
+      }
       if (cached) {
-        // 背景更新，不擋畫面
         event.waitUntil(network);
         return cached;
       }
