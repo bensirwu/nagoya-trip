@@ -259,6 +259,16 @@ body{font-size:17px;}
 #share-msg{margin-top:8px;font-size:.88rem;color:#2d5a4c;min-height:1.3em;font-weight:700;}
 #offline-note{margin-top:4px;font-size:.82rem;color:#888;}
 </style>
+
+<style>
+/* 2026-12-25 16:23 meeting: tab scroll hint + snap (first-time / business quick scan) */
+.tabs{scroll-snap-type:x proximity;}
+.tab-btn{scroll-snap-align:start;}
+.tabs-hint{display:none;text-align:center;font-size:.82rem;color:#7f1d2d;background:rgba(255,250,240,.9);padding:4px 10px;font-weight:700;}
+@media(max-width:760px){.tabs-hint{display:block;}}
+#family .card strong{font-size:1.05rem;color:#7f1d2d;}
+.budget-row strong{font-variant-numeric:tabular-nums;color:#7f1d2d;}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
@@ -506,6 +516,7 @@ btn.addEventListener('click',function(){
     <button class="tab-btn" onclick="showTab('ready', this)">行前準備</button>
     <button class="tab-btn" onclick="showTab('prep', this)">預算＆清單</button>
   </div>
+  <div class="tabs-hint">← 分頁可左右滑，🆘 現場急用在右邊 →</div>
 
   <div class="container">
     <div id="latest" class="section active">
