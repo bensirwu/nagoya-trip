@@ -276,6 +276,11 @@ body{font-size:17px;}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b91c3a;outline-offset:2px;border-radius:6px;}
 .tab-btn[aria-pressed="true"]{box-shadow:0 2px 8px rgba(185,28,58,.28);}
 </style>
+<style>
+/* 2026-12-26 04:23 polish: external-link cue + print-friendly (meeting decision) */
+.news-item a[target="_blank"]::after{content:" ↗";font-size:.78em;color:#b91c3a;font-weight:700;}
+@media print{.tabs,.tabs-hint,#snow{display:none!important;}body{background:#fff!important;}.section{display:block!important;}.card{break-inside:avoid;box-shadow:none!important;}header{border-radius:0!important;}}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
