@@ -1012,6 +1012,9 @@ html{scroll-behavior:smooth;}
     .rec-photo{border-radius:14px!important;box-shadow:0 6px 16px rgba(90,60,30,.18);transition:transform .25s ease;}
     .rec-photo:hover{transform:scale(1.015);}
     @media (prefers-reduced-motion: reduce){.rec-photo{transition:none}.rec-photo:hover{transform:none}}
+
+/* 2026-12-27 16:23 meeting art: general card lift */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.card{transition:transform .18s ease,box-shadow .18s ease;}.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(90,60,30,.16)!important;}}
 </style>
 <button id="to-top" type="button" aria-label="回到頂部">↑</button>
 <script>(function(){var b=document.getElementById('to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
