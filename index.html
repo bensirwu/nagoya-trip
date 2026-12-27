@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 名古屋旅遊情報站</title>
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="2027/2/12–2/16 家人3人名古屋五天四夜：2/13熱田大須PARCO南館閉館特賣、2/14白川鄉合掌村、拉麵祭、家人喜愛與現場急用">
   <meta name="theme-color" content="#7f1d2d">
   <link rel="canonical" href="https://bensirwu.github.io/nagoya-trip/">
@@ -900,9 +901,10 @@ btn.addEventListener('touchend',playFilm,{passive:false});
       tick();setInterval(tick,1000);
     }
     renderCountdown();
+    var loadTimer=setTimeout(function(){['weather-box','news-box','localnews-box','netizen-box'].forEach(function(id){var el=document.getElementById(id);if(el&&el.textContent.indexOf('載入中')>=0)el.innerHTML='連線較慢，<a href="javascript:location.reload()">點此重新載入</a>';});},8000);
     fetch('data.json?t=' + Date.now())
       .then(res => res.json())
-      .then(data => {
+      .then(data => { clearTimeout(loadTimer);
         document.getElementById('trip-title').textContent = data.trip_info.title;
         document.getElementById('trip-dates').textContent = data.trip_info.dates;
         document.getElementById('updated-at').textContent = '資料最後更新：' + data.updated_at;
@@ -1029,7 +1031,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
   </section>
   <footer style="text-align:center;padding:20px 16px;color:#888;font-size:0.8rem;">
     <div>網站造訪人次</div>
-    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;">
+    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;" onerror="this.style.display='none'">
   </footer>
 <style>
 /* 2026-12-23 back-to-top button (long tabs on mobile) */
@@ -1049,6 +1051,39 @@ html{scroll-behavior:smooth;}
 /* 2026-12-27 16:23 meeting art: general card lift */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.card{transition:transform .18s ease,box-shadow .18s ease;}.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(90,60,30,.16)!important;}}
 </style>
+
+<style>
+/* 2026-12-28 Gemini建議: 日文字卡放大 */
+.jp-phrase{cursor:pointer;position:relative}
+.jp-phrase::after{content:'點我放大給對方看 🔍';display:block;font-size:.75rem;color:#b91c3a;margin-top:4px}
+#jp-overlay{display:none;position:fixed;inset:0;background:#fff;z-index:9999;padding:24px;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#jp-overlay.show{display:flex}
+#jp-overlay-text{color:#000;font-size:2.6rem;font-weight:700;line-height:1.5;word-break:break-word}
+#jp-overlay-close{margin-top:32px;font-size:1.1rem;padding:12px 32px;border:2px solid #000;background:#fff;border-radius:999px;cursor:pointer}
+</style>
+<div id="jp-overlay" role="dialog" aria-modal="true" aria-label="日文字卡放大"><div id="jp-overlay-text"></div><button id="jp-overlay-close" type="button">關閉 ✕</button></div>
+<script>
+(function(){
+ var ov=document.getElementById('jp-overlay'),tx=document.getElementById('jp-overlay-text');
+ function close(){ov.classList.remove('show');}
+ document.getElementById('jp-overlay-close').addEventListener('click',close);
+ ov.addEventListener('click',function(e){if(e.target===ov)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ document.querySelectorAll('.jp-phrase').forEach(function(el){
+   el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','放大日文字卡');
+   function open(){
+     var jp=el.querySelector('.jp');
+     var text=jp?jp.textContent.trim():'';
+     // 計程車地址卡: 附上地址電話行(第二個div)
+     var divs=el.querySelectorAll('div');
+     if(divs.length>1 && /〒|Tel/.test(divs[1].textContent)) text+='\n'+divs[1].textContent.trim();
+     tx.style.whiteSpace='pre-line';tx.textContent=text;ov.classList.add('show');
+   }
+   el.addEventListener('click',open);
+   el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+})();
+</script>
 <button id="to-top" type="button" aria-label="回到頂部">↑</button>
 <script>(function(){var b=document.getElementById('to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600);},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});})();</script>
 
