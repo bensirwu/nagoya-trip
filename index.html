@@ -338,7 +338,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 8首較新真人演唱過年／冬季歌隨機洗牌輪播（一輪播完前不重複）：Speck、J.Lang、Jeris 等，音樂隨影片30秒結束</p>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 12首真人演唱過年／冬季歌隨機洗牌輪播（一輪播完前不重複）：Speck、J.Lang、Jeris 等，音樂隨影片100秒結束</p>
  </div>
 </section>
 <script>
@@ -503,12 +503,12 @@ function day5(t){sky('#f2b183','#f7e3bd');sun(760,150,64,'#e8763c');clouds(t,'#f
  plane(300+((t*72)%560),128,.9,t);
  shopBag(640,448,1,VERM);shopBag(716,456,.86,'#2f7f7f');shopBag(788,448,.94,GOLD);
  people3(430,452,1,t);snow(t,36,41)}
-var FILM_LEN=30,SCENE_LEN=6;
-var SC=[[day1,'2/12抵達','2/12 抵達名古屋・榮燈飾・Workman買保暖'],
-[shirakawa,'2/13白川鄉','2/13 白川鄉合掌村，雪靜靜落下'],
-[day3,'2/14熱田大須','2/14 熱田神宮・大須・PARCO拉拉熊'],
-[day4,'2/15名古屋城','2/15 名古屋城・鰻魚飯・拉麵祭'],
-[day5,'2/16返台','2/16 榮最後購物・機場返台，家人3人']];
+var FILM_LEN=100,SCENE_LEN=20;
+var SC=[[day1,'2/12抵達',['2/12 抵達中部機場，家人3人出發','榮燈飾，MIRAI TOWER 夜色','Workman買保暖，明天雪地用得到','Aeon晚餐，輕鬆走不趕場']],
+[shirakawa,'2/13白川鄉',['2/13 白川鄉合掌村，雪靜靜落下','展望台看村落，屋頂積雪','飛驒高山老街，慢慢逛','回名古屋，累了就簡單吃早休息']],
+[day3,'2/14熱田大須',['2/14 熱田神宮參拜','蓬萊軒等太久就改吃別的','大須商店街，設時間上限','PARCO拉拉熊優先，南館特賣順路看']],
+[day4,'2/15名古屋城',['2/15 名古屋城本丸御殿','しら河鰻魚飯，慢慢吃','名古屋站購物可刪減','拉麵祭最後一天，18:00前到']],
+[day5,'2/16返台',['2/16 榮最後購物，買清單上的就好','回飯店拿行李，不趕場','機場退稅確認後再託運','返台，名古屋下次見，家人3人']]];
 function draw(t){
  var idx=Math.min(SC.length-1,Math.floor(t/SCENE_LEN)),lt=t-idx*SCENE_LEN;
  SC[idx][0](lt);
@@ -519,18 +519,19 @@ function draw(t){
  x.fillStyle='#fff6e6';x.font='bold 30px "Noto Serif TC","Songti TC",serif';
  x.textAlign='center';x.textBaseline='middle';
  for(var i=0;i<title.length;i++)x.fillText(title[i],908,64+i*40);
- var a=Math.max(0,Math.min(1,lt/.7)*Math.min(1,lt>SCENE_LEN-.5?(SCENE_LEN-lt)/.5:1));
+ var seg=Math.min(3,Math.floor(lt/5)),st=lt-seg*5;
+ var a=Math.max(0,Math.min(1,st/.7)*Math.min(1,st>4.5?(5-st)/.5:1));
  if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(24,32,48,.72)';
   x.beginPath();x.roundRect(W/2-360,H-82,720,48,22);x.fill();
   x.fillStyle='#fff6e6';x.font='bold 27px "Noto Serif TC","Songti TC",serif';
-  x.fillText(SC[idx][2],W/2,H-58);x.restore()}
- if(t<2.2){x.save();x.globalAlpha=t<1.6?1:(2.2-t)/.6;
+  x.fillText(SC[idx][2][seg],W/2,H-58);x.restore()}
+ if(t<4){x.save();x.globalAlpha=t<3.2?1:(4-t)/.8;
   x.font='bold 58px "Noto Serif TC","Songti TC",serif';x.fillStyle='#18304a';
   x.strokeStyle='#faf4e4';x.lineWidth=5;x.strokeText('名古屋浮世繪',W/2,86);
   x.fillText('名古屋浮世繪',W/2,86);
   x.font='bold 26px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
   x.fillText('2027.2.12 – 2.16 ・ 家人3人',W/2,140);x.restore()}
- if(t>FILM_LEN-1.8){x.save();var a2=Math.min(1,(t-(FILM_LEN-1.8))/.8);
+ if(t>FILM_LEN-3){x.save();var a2=Math.min(1,(t-(FILM_LEN-3))/1.2);
   x.fillStyle='rgba(243,233,210,'+(.47*a2)+')';x.fillRect(0,0,W,H);
   x.globalAlpha=a2;x.font='bold 54px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
   x.fillText('明年二月，名古屋見',W/2,H/2-30);x.restore()}
@@ -618,7 +619,7 @@ function startMusic(){
  scheduleMusicEnd();
  function tryNext(){
   if(!playing||token!==playToken)return;
-  if(attempts>=PICKS.length){
+  if(attempts>=PICKS.length*3){
    if(cap)cap.textContent='🎵 人聲歌曲串流暫時連不上，本次靜默播放（不播器樂）';
    return;
   }
@@ -629,6 +630,7 @@ function startMusic(){
   var started=false;
   var fail=function(){if(!started&&playing&&token===playToken)tryNext()};
   realAudio.addEventListener('error',fail);
+  realAudio.addEventListener('ended',function(){if(started&&playing&&token===playToken)tryNext()});
   var playFrom=function(){
    if(started||!playing||token!==playToken)return;
    var dur=isFinite(realAudio.duration)?realAudio.duration:0;
