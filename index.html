@@ -338,7 +338,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 較新真人演唱（隨機段落）：「Auld Lang Syne」Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0），音樂隨影片30秒結束</p>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 每次播放隨機換歌／段落（記住上次、不連續重複）：較新真人演唱「Auld Lang Syne」Jeris 2012 CC BY 3.0 為主，音樂隨影片30秒結束</p>
  </div>
 </section>
 <script>
@@ -632,6 +632,28 @@ var SONGS=[
    音檔來源 Wikimedia Commons（PD 標示；美國錄音權狀態 Commons 討論仍有疑義，故不複製上站、直接串流 Commons 檔案）。
    每次播放隨機挑一段不重複；串流失敗時自動改播下方合成日本過年歌備援。 */
 var realAudio=null,lastVerse=-1,musicTimer=null,fadeTimer=null;
+/* 隨機歌單：每次進入／播放都換，不連續重複（localStorage 記住上次，重新進站也算）。
+   較新真人歌為主：Jeris「Auld Lang Syne」2012 CC BY 3.0 共6段；
+   台灣「恭喜恭喜」1946 真人原唱 2段（台灣保護期屆滿）。 */
+var PICKS=[
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:0},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.16},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.32},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.48},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.64},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.80},
+ {song:'恭喜恭喜',by:'姚莉・姚敏 1946 真人原版',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3',frac:.10},
+ {song:'恭喜恭喜',by:'姚莉・姚敏 1946 真人原版',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3',frac:.45}
+];
+function pickRandom(){
+ var last=-1;
+ try{last=parseInt(localStorage.getItem('ukiyoeLastPick')||'-1',10)}catch(e){}
+ if(isNaN(last))last=-1;
+ var idx;
+ do{idx=Math.floor(Math.random()*PICKS.length)}while(PICKS.length>1&&idx===last);
+ try{localStorage.setItem('ukiyoeLastPick',String(idx))}catch(e){}
+ lastVerse=idx;return idx;
+}
 function stopMusic(){
  if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
  if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null}
@@ -660,8 +682,9 @@ function startMusic(){
  stopMusic();
  try{
   var cap=document.getElementById('ukiyoe-song');
-  if(!realAudio){
-   realAudio=new Audio('https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3');
+  var idx=pickRandom(),pick=PICKS[idx];
+  if(!realAudio||realAudio.dataset.url!==pick.url){
+   realAudio=new Audio(pick.url);realAudio.dataset.url=pick.url;
    realAudio.preload='auto';
    realAudio.addEventListener('error',function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
   }
@@ -669,12 +692,10 @@ function startMusic(){
   var playFrom=function(){
    if(!playing)return;
    var dur=(isFinite(realAudio.duration)&&realAudio.duration>60)?realAudio.duration:180;
-   var starts=[0,.18,.36,.54].map(function(f){return Math.max(0,Math.min(dur-FILM_LEN-2,f*dur))});
-   var idx;do{idx=Math.floor(Math.random()*starts.length)}while(starts.length>1&&idx===lastVerse);
-   lastVerse=idx;
-   try{realAudio.currentTime=starts[idx]}catch(e){}
-   if(cap)cap.textContent='🎵 較新真人演唱（隨機段落）：「Auld Lang Syne」Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0），音樂隨影片結束';
-   if(muteBtn&&!muted)muteBtn.textContent='🎵 Auld Lang Syne';
+   var at=Math.max(0,Math.min(dur-FILM_LEN-2,pick.frac*dur));
+   try{realAudio.currentTime=at}catch(e){}
+   if(cap)cap.textContent='🎵 本次隨機第'+(idx+1)+'／'+PICKS.length+'段：「'+pick.song+'」'+pick.by+'（從 '+Math.round(at)+' 秒播，音樂隨影片結束）';
+   if(muteBtn&&!muted)muteBtn.textContent='🎵 '+pick.song;
    var p=realAudio.play();
    if(p&&p.catch)p.catch(function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
    scheduleMusicEnd();
