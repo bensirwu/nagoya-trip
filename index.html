@@ -694,7 +694,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
     <button class="tab-btn" aria-pressed="false" onclick="showTab('recs', this)">網路必推</button>
     <button class="tab-btn" aria-pressed="false" onclick="showTab('emergency', this)">🆘 現場急用</button>
     <button class="tab-btn" aria-pressed="false" onclick="showTab('ready', this)">行前準備</button>
-    <button class="tab-btn" aria-pressed="false" onclick="showTab('prep', this)">預算＆清單</button>
+    <button class="tab-btn" aria-pressed="false" onclick="showTab('prep', this)">預算總覽</button>
   </div>
   <div class="tabs-hint">← 分頁可左右滑，🆘 現場急用在右邊 →</div>
   <nav class="quick-nav" aria-label="快速前往">
@@ -702,7 +702,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
     <button type="button" onclick="quickGo('family','家人喜愛')">🧸 家人喜愛</button>
     <button type="button" class="urgent" onclick="quickGo('emergency','現場急用')">🆘 現場急用</button>
     <button type="button" onclick="quickGo('latest','最新動態')">📹 天氣・攝影機</button>
-    <button type="button" id="big-text-btn" aria-pressed="false" onclick="toggleBigText()">🔠 大字模式</button>
+    <button type="button" id="big-text-btn" class="big-text-btn" aria-pressed="false" onclick="toggleBigText()">🔠 大字模式</button>
   </nav>
 
   <div class="container">
@@ -889,8 +889,8 @@ btn.addEventListener('touchend',playFilm,{passive:false});
 
 
     function quickGo(id,label){const btn=[...document.querySelectorAll('.tab-btn')].find(b=>b.textContent.includes(label));if(btn)showTab(id,btn);}
-    function toggleBigText(){const on=document.body.classList.toggle('big-text');const b=document.getElementById('big-text-btn');if(b)b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('nagoya_big_text',on?'1':'0')}catch(e){}}
-    try{if(localStorage.getItem('nagoya_big_text')==='1'){document.body.classList.add('big-text');const b=document.getElementById('big-text-btn');if(b)b.setAttribute('aria-pressed','true');}}catch(e){}
+    function toggleBigText(){const on=document.body.classList.toggle('big-text');document.querySelectorAll('.big-text-btn').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));try{localStorage.setItem('nagoya_big_text',on?'1':'0')}catch(e){}}
+    try{if(localStorage.getItem('nagoya_big_text')==='1'){document.body.classList.add('big-text');document.querySelectorAll('.big-text-btn').forEach(b=>b.setAttribute('aria-pressed','true'));}}catch(e){}
     function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' 名古屋');}
     function renderCountdown(){
       const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00');
@@ -901,13 +901,17 @@ btn.addEventListener('touchend',playFilm,{passive:false});
       tick();setInterval(tick,1000);
     }
     renderCountdown();
-    var loadTimer=setTimeout(function(){['weather-box','news-box','localnews-box','netizen-box'].forEach(function(id){var el=document.getElementById(id);if(el&&el.textContent.indexOf('載入中')>=0)el.innerHTML='連線較慢，<a href="javascript:location.reload()">點此重新載入</a>';});},8000);
-    fetch('data.json?t=' + Date.now())
-      .then(res => res.json())
-      .then(data => { clearTimeout(loadTimer);
+    function fmtUpdated(raw,lastModified){
+      var m=String(raw||'').match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})[ T](\d{1,2}):(\d{2})/);
+      if(m)return m[1]+'/'+m[2].padStart(2,'0')+'/'+m[3].padStart(2,'0')+' '+m[4].padStart(2,'0')+':'+m[5];
+      var d=lastModified?new Date(lastModified):null;
+      if(d&&!isNaN(d))return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      return raw||'';
+    }
+    function renderData(data,isOfflineCache,lastModified){
         document.getElementById('trip-title').textContent = data.trip_info.title;
         document.getElementById('trip-dates').textContent = data.trip_info.dates;
-        document.getElementById('updated-at').textContent = '資料最後更新：' + data.updated_at;
+        document.getElementById('updated-at').textContent = '資料最後更新：' + fmtUpdated(data.updated_at,lastModified) + (isOfflineCache?'（目前為離線快取資料）':'');
 
         const forecastMode = new Date() >= new Date('2027-02-02T00:00:00+08:00');
         let wHtml = `<div class="climate-box"><p style="font-size:1.05rem;font-weight:700;">2月中旬名古屋氣候平均：白天約10°C、清晨約1°C</p><p>穿衣：發熱衣＋毛衣＋防風厚外套、圍巾手套；白川鄉約-5～4°C，防水防滑靴＋暖暖包。${forecastMode?'（已進入出發前10天，下方為即時預報）':'（2/2起下方自動切換為行程即時預報）'}</p></div>`;
@@ -1011,8 +1015,23 @@ btn.addEventListener('touchend',playFilm,{passive:false});
           if(btn)showTab('itinerary',btn);
           setTimeout(()=>{const el=document.getElementById('day-'+idx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},400);
         }
-      })
-      .catch(()=>{document.getElementById('weather-box').innerHTML='<p style="color:#b91c3a;">資料載入失敗，請重新整理；若持續失敗，可能是 data.json 更新中，稍後再試。</p>';});
+    }
+    function showLoadFail(){
+      var html='<p style="color:#b91c3a;">資料載入失敗或網路較慢。</p><button type="button" onclick="location.reload()" style="border:1.5px solid #b91c3a;background:#fffaf0;color:#7f1d2d;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;min-height:44px">重新載入</button>';
+      ['weather-box','news-box','localnews-box','netizen-box'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=html;});
+      var d=document.getElementById('trip-dates');if(d&&d.textContent.indexOf('載入中')>=0)d.textContent='資料載入失敗或網路較慢';
+    }
+    (function loadData(){
+      var lastModified=null,ctrl=('AbortController' in window)?new AbortController():null;
+      var timer=setTimeout(function(){if(ctrl)ctrl.abort();},8000);
+      fetch('data.json?t=' + Date.now(), ctrl?{signal:ctrl.signal}:undefined)
+        .then(function(res){lastModified=res.headers.get('Last-Modified');if(!res.ok)throw new Error('HTTP '+res.status);return res.json();})
+        .then(function(data){clearTimeout(timer);try{localStorage.setItem('nagoya_data_cache',JSON.stringify(data));}catch(e){}renderData(data,false,lastModified);})
+        .catch(function(){clearTimeout(timer);
+          try{var cached=JSON.parse(localStorage.getItem('nagoya_data_cache')||'null');if(cached){renderData(cached,true,null);return;}}catch(e){}
+          showLoadFail();
+        });
+    })();
   </script>
 
   <section id="share-box" aria-label="分享這個行程網站">
@@ -1031,7 +1050,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
   </section>
   <footer style="text-align:center;padding:20px 16px;color:#888;font-size:0.8rem;">
     <div>網站造訪人次</div>
-    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;" onerror="this.style.display='none'">
+    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fbensirwu.github.io%2Fnagoya-trip%2F&label=%E9%80%A0%E8%A8%AA%E4%BA%BA%E6%AC%A1&labelColor=%232d5a4c&countColor=%23e6a23c&style=flat" alt="造訪人次統計" style="margin-top:6px;" onerror="this.parentElement.style.display='none'">
   </footer>
 <style>
 /* 2026-12-23 back-to-top button (long tabs on mobile) */
@@ -1124,9 +1143,27 @@ html{scroll-behavior:smooth;}
 /* Offline PWA: register service worker (stale-while-revalidate in sw.js) */
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js?v=5',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=6',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});
   });
 }
 </script>
+<style>
+/* 2026-12-28 進階: 手機底部懸浮列，釋放首屏 */
+.bottom-bar{display:none}
+@media(max-width:640px){
+ .quick-nav .urgent,.quick-nav .big-text-btn{display:none}
+ .bottom-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,252,245,.96);border-top:1.5px solid #d6c7a8;box-shadow:0 -4px 16px rgba(90,60,30,.16)}
+ .bottom-bar button{flex:1;border:1.5px solid #b91c3a;border-radius:999px;padding:12px 10px;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px;background:#fffaf0;color:#7f1d2d}
+ .bottom-bar button.urgent{background:#b91c3a;color:#fff}
+ .bottom-bar button:focus-visible{outline:3px solid #b91c3a;outline-offset:2px}
+ body{padding-bottom:82px}
+ #to-top{bottom:92px!important}
+}
+</style>
+<nav class="bottom-bar" aria-label="常用快捷">
+  <button type="button" class="urgent" onclick="quickGo('emergency','現場急用')">🆘 現場急用</button>
+  <button type="button" class="big-text-btn" aria-pressed="false" onclick="toggleBigText()">🔠 大字模式</button>
+</nav>
+<script>try{if(localStorage.getItem('nagoya_big_text')==='1')document.querySelectorAll('.big-text-btn').forEach(b=>b.setAttribute('aria-pressed','true'));}catch(e){}</script>
 </body>
 </html>
