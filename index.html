@@ -70,7 +70,13 @@
     .check-item{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #eee;font-size:0.92rem}
     .check-item input{margin-top:4px;transform:scale(1.2)}
     .check-item.done label{color:#999;text-decoration:line-through}
-  </style>
+  
+/* 2026-12-27 night meeting polish: quick-nav press feedback for family taps */
+.quick-nav button{transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+@media(hover:hover){.quick-nav button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(127,29,45,.18)}}
+.quick-nav button:active{transform:translateY(1px);box-shadow:none}
+@media(prefers-reduced-motion:reduce){.quick-nav button{transition:none}.quick-nav button:hover,.quick-nav button:active{transform:none}}
+</style>
 
 <style>
 body{background:linear-gradient(180deg,#fff7ed,#fdf2f8 40%,#eff6ff);font-family:'Hiragino Maru Gothic ProN','Microsoft JhengHei',sans-serif;}
