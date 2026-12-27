@@ -332,13 +332,13 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
 </style>
 <section id="ukiyoe-film" aria-label="名古屋浮世繪短片">
  <div class="film-card">
-  <h2>🎬 名古屋浮世繪</h2>
+  <h2>🎬 名古屋浮世繪・五天行程</h2>
   <div id="ukiyoe-wrap">
-   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：名古屋城、榮、白川鄉、鰻魚飯"></canvas>
+   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：五天行程，抵達榮燈飾、白川鄉、熱田神宮大須拉拉熊、名古屋城鰻魚飯拉麵祭、榮購物機場返台"></canvas>
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🧧 台灣過年真人原唱（隨機段落）：「恭喜恭喜」姚莉・姚敏 1946 原版</p>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 較新真人演唱（隨機段落）：「Auld Lang Syne」Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0），音樂隨影片30秒結束</p>
  </div>
 </section>
 <script>
@@ -438,21 +438,90 @@ function eel(t){sky('#f6e2be','#eec8a0');sun(815,105,52);
  [[150,'#d25a46'],[812,'#5a965a']].forEach(function(o){
   ell(o[0],460,62,22,'#f8f4e8');ell(o[0],460,38,12,o[1])});
  snow(t,26,23)}
-var SC=[[castle,'名古屋城','雪裡的名古屋城，金鯱閃閃'],[sakae,'榮','榮的夜燈，摩天輪慢慢轉'],
-[shirakawa,'白川鄉','合掌村的雪，靜靜落下'],[eel,'鰻魚飯','鰻魚飯上桌，家人3人開動']];
+
+function people3(cx,cy,s,t){var cols=[VERM,'#2f7f7f',GOLD];
+ for(var i=0;i<3;i++){var px=cx+(i-1)*44*s,py=cy+Math.sin(t*3+i*2)*3*s;
+  ell(px,py-52*s,13*s,13*s,'#f2c9a0');
+  x.fillStyle=cols[i];x.beginPath();x.roundRect(px-15*s,py-40*s,30*s,44*s,10*s);x.fill();
+  line([px-8*s,py+4*s],[px-12*s,py+34*s],INK,6*s);line([px+8*s,py+4*s],[px+14*s,py+34*s],INK,6*s);
+  line([px+14*s,py-30*s],[px+30*s,py-52*s+Math.sin(t*4+i)*6*s],cols[i],6*s)}}
+function plane(px,py,s,t){x.save();x.translate(px,py+Math.sin(t*2)*4);x.scale(s,s);
+ ell(0,0,86,17,'#faf6eb');poly([[62,-4],[104,-34],[118,-32],[92,2]],VERM);
+ poly([[-6,-8],[-38,-48],[-14,-50],[22,-10]],'#2f7f7f');poly([[-2,10],[-30,42],[-8,42],[24,12]],'#2f7f7f');
+ x.fillStyle=DEEP;for(var i=-52;i<58;i+=17)ell(i,-4,6,5,DEEP);x.restore()}
+function torii(cx,cy,s){x.fillStyle=VERM;
+ x.fillRect(cx-120*s,cy-150*s,240*s,20*s);x.fillRect(cx-96*s,cy-112*s,192*s,15*s);
+ x.fillRect(cx-92*s,cy-150*s,20*s,150*s);x.fillRect(cx+72*s,cy-150*s,20*s,150*s);
+ x.fillRect(cx-8*s,cy-130*s,16*s,34*s)}
+function bear(px,py,s,t){var bob=Math.sin(t*3)*4*s;
+ ell(px-34*s,py-96*s+bob,20*s,20*s,'#a9743f');ell(px+34*s,py-96*s+bob,20*s,20*s,'#a9743f');
+ ell(px-34*s,py-96*s+bob,10*s,10*s,'#f2d7ae');ell(px+34*s,py-96*s+bob,10*s,10*s,'#f2d7ae');
+ ell(px,py-62*s+bob,52*s,46*s,'#b9834c');ell(px,py-48*s+bob,27*s,19*s,'#f7ead2');
+ ell(px-18*s,py-72*s+bob,5*s,7*s,INK);ell(px+18*s,py-72*s+bob,5*s,7*s,INK);
+ ell(px,py-56*s+bob,7*s,5*s,INK);ell(px,py+8*s,44*s,40*s,'#b9834c');ell(px,py+14*s,27*s,27*s,'#f7ead2')}
+function ramenBowl(cx,cy,s,t){ell(cx,cy,92*s,26*s,'#faf6eb');x.strokeStyle=VERM;x.lineWidth=5*s;
+ x.beginPath();x.ellipse(cx,cy,92*s,26*s,0,0,6.29);x.stroke();
+ poly([[cx-92*s,cy],[cx+92*s,cy],[cx+52*s,cy+52*s],[cx-52*s,cy+52*s]],DEEP);
+ ell(cx,cy-2*s,78*s,19*s,'#e8a13c');
+ x.strokeStyle='#f7d774';x.lineWidth=4*s;
+ for(var i=0;i<4;i++){x.beginPath();x.arc(cx-42*s+i*28*s,cy-4*s,13*s,Math.PI,0);x.stroke()}
+ ell(cx+34*s,cy-8*s,17*s,12*s,'#fff3d6');ell(cx+34*s,cy-8*s,8*s,6*s,'#f0a020');
+ x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5*s;x.lineCap='round';
+ for(i=0;i<3;i++){var sx=cx-38*s+i*38*s;x.beginPath();
+  for(var j=0;j<5;j++){var px=sx+11*s*Math.sin(t*2.6+j+i),py=cy-26*s-j*17*s;j?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}}
+function shopBag(px,py,s,c){x.fillStyle=c;x.beginPath();x.roundRect(px-30*s,py-38*s,60*s,72*s,6*s);x.fill();
+ x.strokeStyle=INK;x.lineWidth=5*s;x.beginPath();x.arc(px,py-38*s,17*s,Math.PI,0);x.stroke();
+ ell(px,py,13*s,13*s,'#fff6e6')}
+function day1(t){sakae(t);plane(180+((t*55)%620),92,.72,t);
+ x.fillStyle='rgba(250,246,235,.94)';x.beginPath();x.roundRect(56,318,250,64,12);x.fill();
+ x.strokeStyle=VERM;x.lineWidth=4;x.stroke();x.fillStyle='#7f1d2d';
+ x.font='bold 34px "Noto Serif TC",serif';x.textAlign='center';x.textBaseline='middle';
+ x.fillText('Workman',181,352);people3(480,452,.92,t)}
+function day3(t){sky('#b7d3df','#f6e8cf');sun(820,96,50);clouds(t,'#fff8e8',29);
+ poly([[0,430],[260,340],[560,420],[W,350],[W,H],[0,H]],'#5f8268');
+ x.fillStyle='#e9dcc0';x.fillRect(0,428,W,H-428);
+ torii(300,448,1.25);pine(92,470,1.05);pine(560,462,.85);
+ for(var i=0;i<6;i++){var lx=610+i*56,ly=252+Math.sin(t*2+i)*4;
+  line([lx,196],[lx,ly-24],INK,3);ell(lx,ly,20,27,[VERM,GOLD,'#2f7f7f'][i%3])}
+ x.fillStyle='#7f1d2d';x.font='bold 30px "Noto Serif TC",serif';x.textAlign='center';
+ x.fillText('大須商店街',752,196);
+ bear(752,438,1.02,t);people3(430,470,.8,t);snow(t,42,31)}
+function day4(t){castle(t);
+ x.save();x.globalAlpha=.96;ramenBowl(742,438,.92,t);x.restore();
+ x.fillStyle=VERM;x.beginPath();x.roundRect(600,300,284,52,24);x.fill();
+ x.fillStyle='#fff6e6';x.font='bold 29px "Noto Serif TC",serif';x.textAlign='center';x.textBaseline='middle';
+ x.fillText('🍜 拉麵祭最後一天',742,327);
+ ell(150,438,118,34,'#1c181c');ell(150,430,118,34,'#faf6eb');
+ x.fillStyle='#7a3e22';x.beginPath();x.roundRect(58,408,184,24,11);x.fill();
+ x.fillStyle='#7f1d2d';x.font='bold 25px "Noto Serif TC",serif';x.fillText('鰻魚飯',150,488);
+ people3(480,486,.68,t)}
+function day5(t){sky('#f2b183','#f7e3bd');sun(760,150,64,'#e8763c');clouds(t,'#fff0dc',37);
+ x.fillStyle='#466958';x.fillRect(0,452,W,H-452);waves(t,496);
+ x.fillStyle='#8a94a6';x.fillRect(96,300,54,154);poly([[82,302],[123,238],[164,302]],DEEP);
+ ell(123,330,17,17,'#ffe9a8');x.fillStyle=INK;x.font='bold 24px serif';x.textAlign='center';
+ x.fillText('NGO',123,402);
+ plane(300+((t*72)%560),128,.9,t);
+ shopBag(640,448,1,VERM);shopBag(716,456,.86,'#2f7f7f');shopBag(788,448,.94,GOLD);
+ people3(430,452,1,t);snow(t,36,41)}
+var FILM_LEN=30,SCENE_LEN=6;
+var SC=[[day1,'2/12抵達','2/12 抵達名古屋・榮燈飾・Workman買保暖'],
+[shirakawa,'2/13白川鄉','2/13 白川鄉合掌村，雪靜靜落下'],
+[day3,'2/14熱田大須','2/14 熱田神宮・大須・PARCO拉拉熊'],
+[day4,'2/15名古屋城','2/15 名古屋城・鰻魚飯・拉麵祭'],
+[day5,'2/16返台','2/16 榮最後購物・機場返台，家人3人']];
 function draw(t){
- var idx=Math.min(3,Math.floor(t/5)),lt=t-idx*5;
+ var idx=Math.min(SC.length-1,Math.floor(t/SCENE_LEN)),lt=t-idx*SCENE_LEN;
  SC[idx][0](lt);
- if(lt>4.4&&idx<3){x.save();x.globalAlpha=(lt-4.4)/.6;SC[idx+1][0](0);x.restore()}
+ if(lt>SCENE_LEN-.6&&idx<SC.length-1){x.save();x.globalAlpha=(lt-(SCENE_LEN-.6))/.6;SC[idx+1][0](0);x.restore()}
  var title=SC[idx][1];
  x.fillStyle=VERM;x.fillRect(884,34,48,44+title.length*40);
  x.strokeStyle='#822018';x.lineWidth=3;x.strokeRect(884,34,48,44+title.length*40);
  x.fillStyle='#fff6e6';x.font='bold 30px "Noto Serif TC","Songti TC",serif';
  x.textAlign='center';x.textBaseline='middle';
  for(var i=0;i<title.length;i++)x.fillText(title[i],908,64+i*40);
- var a=Math.max(0,Math.min(1,lt/.7)*Math.min(1,lt>4.5?(5-lt)/.5:1));
+ var a=Math.max(0,Math.min(1,lt/.7)*Math.min(1,lt>SCENE_LEN-.5?(SCENE_LEN-lt)/.5:1));
  if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(24,32,48,.72)';
-  x.beginPath();x.roundRect(W/2-300,H-82,600,48,22);x.fill();
+  x.beginPath();x.roundRect(W/2-360,H-82,720,48,22);x.fill();
   x.fillStyle='#fff6e6';x.font='bold 27px "Noto Serif TC","Songti TC",serif';
   x.fillText(SC[idx][2],W/2,H-58);x.restore()}
  if(t<2.2){x.save();x.globalAlpha=t<1.6?1:(2.2-t)/.6;
@@ -461,28 +530,29 @@ function draw(t){
   x.fillText('名古屋浮世繪',W/2,86);
   x.font='bold 26px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
   x.fillText('2027.2.12 – 2.16 ・ 家人3人',W/2,140);x.restore()}
- if(t>18.2){x.save();var a2=Math.min(1,(t-18.2)/.8);
+ if(t>FILM_LEN-1.8){x.save();var a2=Math.min(1,(t-(FILM_LEN-1.8))/.8);
   x.fillStyle='rgba(243,233,210,'+(.47*a2)+')';x.fillRect(0,0,W,H);
   x.globalAlpha=a2;x.font='bold 54px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
   x.fillText('明年二月，名古屋見',W/2,H/2-30);x.restore()}
  x.strokeStyle='#5a3c28';x.lineWidth=4;x.strokeRect(10,10,W-20,H-20);
  x.strokeStyle='#966e46';x.lineWidth=2;x.strokeRect(20,20,W-40,H-40);
 }
-try{draw(2.6)}catch(e){x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.fillStyle='#963028';x.font='bold 54px serif';x.textAlign='center';x.fillText('名古屋浮世繪',W/2,H/2)} window.addEventListener('load',function(){if(!playing){try{draw(2.6)}catch(e){}}});
+try{draw(3)}catch(e){x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.fillStyle='#963028';x.font='bold 54px serif';x.textAlign='center';x.fillText('名古屋浮世繪',W/2,H/2)} window.addEventListener('load',function(){if(!playing){try{draw(3)}catch(e){}}});
 var playing=false,start=0;
 function step(now){
  if(!playing)return;
  var t=(now-start)/1000;
- if(t>=20){draw(19.99);prog.style.width='100%';playing=false;
+ if(t>=FILM_LEN){draw(FILM_LEN-.01);prog.style.width='100%';playing=false;
+  if(window.__ukiyoeStopMusic)window.__ukiyoeStopMusic();
   btn.innerHTML='<span>↻ 再播一次</span>';btn.style.display='block';return}
- draw(t);prog.style.width=(t/20*100)+'%';requestAnimationFrame(step);
+ draw(t);prog.style.width=(t/FILM_LEN*100)+'%';requestAnimationFrame(step);
 }
 
 /* 浮世繪配樂：日本過年氣氛歌曲隨機播放（2026-12-27 主人指示）。
    曲目為公有領域日本傳統／童謠旋律（お正月・一月一日・ふるさと・雪），
    人聲以 WebAudio 母音共振峰合成（非真人原唱錄音、免版權音檔、離線可播），
    伴奏太鼓＋三味線風撥弦＋箏＋除夜鐘。每次播放隨機選一首且不與上一首重複。 */
-function musicLabel(){return '🧧 恭喜恭喜'}
+function musicLabel(){return '🎵 Auld Lang Syne'}
 var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null,lastSong=-1;
 if(muteBtn)muteBtn.textContent=musicLabel();
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
@@ -556,36 +626,64 @@ var SONGS=[
   [26,76,1,'a'],[27,79,1,'o'],[28,81,1,'a'],[29,79,1,'a'],[30,76,1,'a'],[31,74,1,'a'],[32,72,2.4,'u']]}
 ];
 
-/* 台灣過年真人原唱（2026-12-27 主人指示改找台灣）：
+/* 較新真人演唱（2026-12-27 主人指示歌找比較新的）：Jeris「Auld Lang Syne」2012，CC BY 3.0（ccMixter），真人男女合唱；原台灣過年真人原唱：
    「恭喜恭喜」陳歌辛詞曲（1961逝世，台灣詞曲保護期已屆滿，智慧局解釋函確認為公共財產）、
    姚莉・姚敏 1946 原版錄音（台灣錄音／表演保護期為公開發表後50年，早已屆滿）。
    音檔來源 Wikimedia Commons（PD 標示；美國錄音權狀態 Commons 討論仍有疑義，故不複製上站、直接串流 Commons 檔案）。
    每次播放隨機挑一段不重複；串流失敗時自動改播下方合成日本過年歌備援。 */
-var realAudio=null,lastVerse=-1;
+var realAudio=null,lastVerse=-1,musicTimer=null,fadeTimer=null;
+function stopMusic(){
+ if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
+ if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null}
+ if(realAudio){try{realAudio.pause()}catch(e){}}
+ nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];
+ if(master&&AC){try{master.gain.cancelScheduledValues(AC.currentTime);
+  master.gain.setValueAtTime(muted?0:.9,AC.currentTime)}catch(e){}}
+}
+window.__ukiyoeStopMusic=stopMusic;
+function scheduleMusicEnd(){
+ if(musicTimer)clearTimeout(musicTimer);
+ if(fadeTimer)clearInterval(fadeTimer);
+ var t0=performance.now();
+ fadeTimer=setInterval(function(){
+  var remain=FILM_LEN-(performance.now()-t0)/1000;
+  if(remain<=2&&remain>0){
+   var v=Math.max(0,remain/2);
+   if(realAudio&&!realAudio.paused)realAudio.volume=.95*v;
+   if(master&&AC&&!muted)master.gain.setValueAtTime(.9*v,AC.currentTime);
+  }
+  if(remain<=0){clearInterval(fadeTimer);fadeTimer=null}
+ },100);
+ musicTimer=setTimeout(stopMusic,FILM_LEN*1000);
+}
 function startMusic(){
+ stopMusic();
  try{
   var cap=document.getElementById('ukiyoe-song');
   if(!realAudio){
-   realAudio=new Audio('https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3');
+   realAudio=new Audio('https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3');
    realAudio.preload='auto';
-   realAudio.addEventListener('error',function(){try{startSynthMusic()}catch(e){}});
+   realAudio.addEventListener('error',function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
   }
   realAudio.muted=muted;realAudio.volume=.95;
   var playFrom=function(){
-   var dur=(isFinite(realAudio.duration)&&realAudio.duration>40)?realAudio.duration:180;
-   var verses=[0,.22,.44,.66].map(function(f){return Math.max(0,Math.min(dur-22,f*dur))});
-   var idx;do{idx=Math.floor(Math.random()*verses.length)}while(verses.length>1&&idx===lastVerse);
+   if(!playing)return;
+   var dur=(isFinite(realAudio.duration)&&realAudio.duration>60)?realAudio.duration:180;
+   var starts=[0,.18,.36,.54].map(function(f){return Math.max(0,Math.min(dur-FILM_LEN-2,f*dur))});
+   var idx;do{idx=Math.floor(Math.random()*starts.length)}while(starts.length>1&&idx===lastVerse);
    lastVerse=idx;
-   try{realAudio.currentTime=verses[idx]}catch(e){}
-   if(cap)cap.textContent='🧧 台灣過年真人原唱（隨機第'+(idx+1)+'段）：「恭喜恭喜」姚莉・姚敏 1946 原版';
-   if(muteBtn&&!muted)muteBtn.textContent='🧧 恭喜恭喜';
-   var p=realAudio.play();if(p&&p.catch)p.catch(function(){try{startSynthMusic()}catch(e){}});
+   try{realAudio.currentTime=starts[idx]}catch(e){}
+   if(cap)cap.textContent='🎵 較新真人演唱（隨機段落）：「Auld Lang Syne」Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0），音樂隨影片結束';
+   if(muteBtn&&!muted)muteBtn.textContent='🎵 Auld Lang Syne';
+   var p=realAudio.play();
+   if(p&&p.catch)p.catch(function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
+   scheduleMusicEnd();
   };
   if(realAudio.readyState>=1)playFrom();
   else{realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
-   setTimeout(function(){if(realAudio.paused&&realAudio.readyState<1){try{startSynthMusic()}catch(e){}}},4000);
+   setTimeout(function(){if(playing&&realAudio.paused&&realAudio.readyState<1){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}},4000);
    realAudio.load();}
- }catch(e){try{startSynthMusic()}catch(e2){}}
+ }catch(e){try{startSynthMusic();scheduleMusicEnd()}catch(e2){}}
 }
 function startSynthMusic(){try{
  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
