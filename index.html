@@ -952,6 +952,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
             <div class="day-title">${d.day}｜${d.title}${idx===todayIdx?'（今天）':''}</div>
             ${d.focus?`<p class="day-focus">🎯 今日重點：${d.focus}</p>`:''}
             <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
+            ${d.transport?`<div style="background:#eef6fb;border-left:5px solid #2b6cb0;border-radius:10px;padding:10px 14px;margin:10px 0;"><strong>🚃 交通票（坐什麼車・買什麼票）</strong><ul style="margin:6px 0 0;">${d.transport.map(t=>`<li>${t.route}<br>🎟️ ${t.ticket}${t.link?` <a class="map-link" href="${t.link}" target="_blank" rel="noopener">${t.label||'官方連結'} →</a>`:''}</li>`).join('')}</ul></div>`:''}
           </div>
         `).join('');
 
