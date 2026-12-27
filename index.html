@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 名古屋旅遊情報站</title>
-  <meta name="description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞">
+  <meta name="description" content="2027/2/12–2/16 家人3人名古屋五天四夜：2/13熱田大須PARCO南館閉館特賣、2/14白川鄉合掌村、拉麵祭、家人喜愛與現場急用">
   <meta name="theme-color" content="#7f1d2d">
   <link rel="canonical" href="https://bensirwu.github.io/nagoya-trip/">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="2027 名古屋旅遊情報站">
   <meta property="og:title" content="2027 名古屋旅遊情報站｜家人3人五天四夜">
-  <meta property="og:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞，離線也能看。">
+  <meta property="og:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：2/13熱田大須PARCO南館閉館特賣、2/14白川鄉合掌村、拉麵祭，離線也能看。">
   <meta property="og:url" content="https://bensirwu.github.io/nagoya-trip/">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Burg_Nagoya_Mai_2026.jpg?width=1200">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="名古屋城">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2027 名古屋旅遊情報站｜家人3人五天四夜">
-  <meta name="twitter:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：行程、家人喜愛、行前準備、預算與當地新聞，離線也能看。">
+  <meta name="twitter:description" content="2027/2/12–2/16 家人3人名古屋五天四夜：2/13熱田大須PARCO南館閉館特賣、2/14白川鄉合掌村、拉麵祭，離線也能看。">
   <meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Burg_Nagoya_Mai_2026.jpg?width=1200">
   <meta name="twitter:image:alt" content="名古屋城">
   <style>
@@ -307,6 +307,17 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
 #localnews .news-meta{display:none;}
 #localnews .news-item p{margin-bottom:2px!important;}
 </style>
+<style>
+/* 2026-12-27 meeting2: quick nav + big text + focus summary */
+.quick-nav{max-width:800px;margin:10px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.quick-nav button{border:1.5px solid #b91c3a;background:#fffaf0;color:#7f1d2d;border-radius:999px;padding:9px 16px;font-size:.95rem;font-weight:800;cursor:pointer;min-height:44px}
+.quick-nav button.urgent{background:#b91c3a;color:#fff}
+.quick-nav button:focus-visible{outline:3px solid #b91c3a;outline-offset:2px}
+body.big-text{font-size:19px}
+body.big-text .card p,body.big-text .card li{font-size:1.08rem;line-height:1.85}
+.day-focus{background:linear-gradient(90deg,#fff7e0,#fffaf0);border-left:5px solid #d4a017;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-weight:700;color:#5b4636}
+.alerts-more{margin-top:8px}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
@@ -334,7 +345,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
  <div class="film-card">
   <h2>🎬 名古屋浮世繪・五天行程</h2>
   <div id="ukiyoe-wrap">
-   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：五天行程，抵達榮燈飾、白川鄉、熱田神宮大須拉拉熊、名古屋城鰻魚飯拉麵祭、榮購物機場返台"></canvas>
+   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：五天行程，抵達榮燈飾、熱田神宮大須拉拉熊、白川鄉合掌村、名古屋城鰻魚飯拉麵祭、榮購物機場返台"></canvas>
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
@@ -675,6 +686,13 @@ btn.addEventListener('touchend',playFilm,{passive:false});
     <button class="tab-btn" aria-pressed="false" onclick="showTab('prep', this)">預算＆清單</button>
   </div>
   <div class="tabs-hint">← 分頁可左右滑，🆘 現場急用在右邊 →</div>
+  <nav class="quick-nav" aria-label="快速前往">
+    <button type="button" onclick="quickGo('itinerary','預定行程')">📅 預定行程</button>
+    <button type="button" onclick="quickGo('family','家人喜愛')">🧸 家人喜愛</button>
+    <button type="button" class="urgent" onclick="quickGo('emergency','現場急用')">🆘 現場急用</button>
+    <button type="button" onclick="quickGo('latest','最新動態')">📹 天氣・攝影機</button>
+    <button type="button" id="big-text-btn" aria-pressed="false" onclick="toggleBigText()">🔠 大字模式</button>
+  </nav>
 
   <div class="container">
     <div id="latest" class="section active">
@@ -719,7 +737,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
     <div id="netizen" class="section">
       <div class="card">
         <div class="card-header"><h2>網友介紹名古屋（精選10則）</h2></div>
-        <p style="font-size:0.85rem;color:#666;">以日本在地人寫的名古屋介紹與遊記為主（日文部落格、note、YouTube、食べログ等），台灣遊記補充1–2則，繁體中文摘要，每 6 小時檢查是否有更新熱門內容。點標題看原文，「看更多」展開重點整理。</p>
+        <p style="font-size:0.85rem;color:#666;">以日本在地人寫的名古屋介紹與遊記為主（日文部落格、note、YouTube、食べログ等），台灣遊記補充1–2則，「看更多」完整繁體中文翻譯，每 6 小時檢查是否有更新熱門內容。點標題看原文，「看更多」展開完整翻譯。</p>
         <div id="netizen-box">載入中...</div>
       </div>
     </div>
@@ -859,11 +877,14 @@ btn.addEventListener('touchend',playFilm,{passive:false});
     }
 
 
+    function quickGo(id,label){const btn=[...document.querySelectorAll('.tab-btn')].find(b=>b.textContent.includes(label));if(btn)showTab(id,btn);}
+    function toggleBigText(){const on=document.body.classList.toggle('big-text');const b=document.getElementById('big-text-btn');if(b)b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('nagoya_big_text',on?'1':'0')}catch(e){}}
+    try{if(localStorage.getItem('nagoya_big_text')==='1'){document.body.classList.add('big-text');const b=document.getElementById('big-text-btn');if(b)b.setAttribute('aria-pressed','true');}}catch(e){}
     function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' 名古屋');}
     function renderCountdown(){
       const start=new Date('2027-02-12T12:00:00+08:00'), end=new Date('2027-02-16T23:59:59+08:00');
       const el=document.getElementById('countdown');
-      const events=[['2027-02-12T12:00:00+08:00','CX530桃園起飛'],['2027-02-12T15:35:00+09:00','抵達名古屋機場'],['2027-02-12T17:20:00+09:00','榮站出發去Workman巨蛋前'],['2027-02-13T11:30:00+09:00','蓬萊軒熱田本店登記'],['2027-02-14T07:45:00+09:00','出門去白川鄉集合'],['2027-02-14T08:15:00+09:00','名古屋站太閣通口MINISTOP集合'],['2027-02-15T09:00:00+09:00','名古屋城'],['2027-02-15T12:30:00+09:00','しら河名駅店午餐已訂位'],['2027-02-16T12:10:00+09:00','Oasis21機場巴士'],['2027-02-16T16:40:00+09:00','CX531名古屋起飛']].map(e=>[new Date(e[0]),e[1]]);
+      const events=[['2027-02-10T12:00:00+08:00','去程線上報到免費選位'],['2027-02-12T12:00:00+08:00','CX530桃園起飛'],['2027-02-12T15:35:00+09:00','抵達名古屋機場'],['2027-02-12T17:20:00+09:00','榮站出發去Workman巨蛋前'],['2027-02-13T11:30:00+09:00','蓬萊軒熱田本店登記'],['2027-02-14T07:45:00+09:00','出門去白川鄉集合'],['2027-02-14T08:15:00+09:00','名古屋站太閣通口MINISTOP集合'],['2027-02-14T16:40:00+09:00','回程線上報到免費選位（合掌村團上手機操作）'],['2027-02-15T09:00:00+09:00','名古屋城'],['2027-02-15T12:30:00+09:00','しら河名駅店午餐已訂位'],['2027-02-16T12:10:00+09:00','Oasis21機場巴士'],['2027-02-16T16:40:00+09:00','CX531名古屋起飛']].map(e=>[new Date(e[0]),e[1]]);
       function fmt(diff){const dd=Math.floor(diff/86400000);diff%=86400000;const hh=Math.floor(diff/3600000);diff%=3600000;const mm=Math.floor(diff/60000);const ss=Math.floor(diff%60000/1000);return (dd?dd+' 天 ':'')+String(hh).padStart(2,'0')+' 時 '+String(mm).padStart(2,'0')+' 分 '+String(ss).padStart(2,'0')+' 秒';}
       function tick(){const n=new Date();if(n<start){el.textContent='距離出發還有 '+fmt(start-n);}else if(n<end){const next=events.find(e=>e[0]>n);const day=Math.min(5,Math.floor((n-new Date('2027-02-12T00:00:00+08:00'))/86400000)+1);el.textContent='旅程進行中 Day '+day+(next?'｜下一站：'+next[1]+'（還有 '+fmt(next[0]-n)+'）':'');}else{el.textContent='旅程已結束，お疲れ様でした';}}
       tick();setInterval(tick,1000);
@@ -883,7 +904,7 @@ btn.addEventListener('touchend',playFilm,{passive:false});
         wHtml += '</div>';
         document.getElementById('weather-box').innerHTML = wHtml;
 
-        document.getElementById('alerts-box').innerHTML = data.alerts.map(a => `<div class="alert-item">${a}</div>`).join('');
+        document.getElementById('alerts-box').innerHTML = data.alerts.slice(0,4).map(a => `<div class="alert-item">${a}</div>`).join('') + (data.alerts.length>4 ? `<details class="alerts-more"><summary>看其餘 ${data.alerts.length-4} 條提醒</summary>${data.alerts.slice(4).map(a => `<div class="alert-item">${a}</div>`).join('')}</details>` : '');
 
         currentNews = data.news || [];
         renderNews();
@@ -927,8 +948,9 @@ btn.addEventListener('touchend',playFilm,{passive:false});
         }
         const todayIdx = Math.floor((new Date()-new Date('2027-02-12T00:00:00+08:00'))/86400000);
         document.getElementById('itinerary-box').innerHTML = data.itinerary.map((d,idx) => `
-          <div class="card ${idx===todayIdx?'today-card':''}">
+          <div class="card ${idx===todayIdx?'today-card':''}" id="day-${idx}">
             <div class="day-title">${d.day}｜${d.title}${idx===todayIdx?'（今天）':''}</div>
+            ${d.focus?`<p class="day-focus">🎯 今日重點：${d.focus}</p>`:''}
             <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
           </div>
         `).join('');
