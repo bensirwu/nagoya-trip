@@ -554,18 +554,18 @@ function step(now){
    最後 2 秒淡出、與影片同時結束，不中途換歌、不提早沒聲音。
    授權逐首標示（ccMixter 錄音授權頁核對）：veezyn 三首日文歌 2016（CC BY 3.0／CC BY-NC 3.0）、
    Ivan Chew ft. Lynn Dresel 竹田子守唄 2016 CC BY-NC、IS ft. Anji Bee「Kokoro Ga」2016 CC BY-NC、
-   Ivan Chew 金屬混音版 2016 CC BY-NC。日本免費音樂站（魔王魂／こんとどぅふぇ）規約禁止音源直連，未採用。
+   Ivan Chew 金屬混音版 2016 CC BY-NC。ccMixter 防盜連（403），已改自架：合法授權音檔剪成 100 秒以 audio/*.b64 存放，播放時解碼。
    隨機用洗牌袋：一輪播完前不重複，localStorage 記住進度，重新進站接著播。 */
 function musicLabel(){return '🔊 音樂'}
 var muted=false,muteBtn=document.getElementById('ukiyoe-mute');
 var realAudio=null,musicTimer=null,fadeTimer=null,playToken=0;
 var PICKS=[
- {song:'夢を追い続けるのに期限はない（Yume o mitsuzukeruniwa kigen wa nai.）',by:'veezyn 日文演唱（2016，CC BY 3.0，ccMixter）',url:'https://ccmixter.org/content/veezyn/veezyn_-_Yume_o_mitsuzukeruniwa_kigen_wa_nai..mp3',at:20,dur:276},
- {song:'愛の誓い（Ai no Chikai）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'https://ccmixter.org/content/veezyn/veezyn_-_Ai_no_Chikai.mp3',at:15,dur:290},
- {song:'心の声を聞かせて（Kokoro no koe o kikasete）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'https://ccmixter.org/content/veezyn/veezyn_-_Kokoro_no_koe_o_kikasete.mp3',at:10,dur:280},
- {song:'竹田の子守唄（Takeda Lullaby）',by:'Lynn Dresel 日文演唱・Ivan Chew 編曲（2016，CC BY-NC，ccMixter）',url:'https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_2016_Takeda_Lullaby_ft._Lynn_Dresel.mp3',at:5,dur:0},
- {song:'Kokoro Ga（心が）',by:'Anji Bee 日文演唱・IS 編曲（2016，CC BY-NC，ccMixter）',url:'https://ccmixter.org/content/IngemannStrunch/IngemannStrunch_-_Kokoro_Ga.mp3',at:5,dur:0},
- {song:'心の声を聞かせて 金屬混音版（Kokoro No Koe O Kikasete Metal Remix）',by:'veezyn 日文演唱・Ivan Chew 混音（2016，CC BY-NC，ccMixter）',url:'https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Kokoro_No_Koe_O_Kikasete_(Metal_Remix_2016)_ft_veezyn.mp3',at:5,dur:0}
+ {song:'夢を追い続けるのに期限はない（Yume o mitsuzukeruniwa kigen wa nai.）',by:'veezyn 日文演唱（2016，CC BY 3.0，ccMixter）',url:'audio/yume.b64',at:0,dur:100},
+ {song:'愛の誓い（Ai no Chikai）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'audio/ai.b64',at:0,dur:100},
+ {song:'心の声を聞かせて（Kokoro no koe o kikasete）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'audio/kokoro.b64',at:0,dur:100},
+ {song:'竹田の子守唄（Takeda Lullaby）',by:'Lynn Dresel 日文演唱・Ivan Chew 編曲（2016，CC BY-NC，ccMixter）',url:'audio/takeda.b64',at:0,dur:100},
+ {song:'Kokoro Ga（心が）',by:'Anji Bee 日文演唱・IS 編曲（2016，CC BY-NC，ccMixter）',url:'audio/kokoroga.b64',at:0,dur:100},
+ {song:'心の声を聞かせて 金屬混音版（Kokoro No Koe O Kikasete Metal Remix）',by:'veezyn 日文演唱・Ivan Chew 混音（2016，CC BY-NC，ccMixter）',url:'audio/metal.b64',at:0,dur:100}
 ];
 function shuffledBag(excludeFirst){
  var bag=PICKS.map(function(_,i){return i});
@@ -618,7 +618,13 @@ function startMusic(){
   }
   attempts++;
   var sel=nextPick(),pick=PICKS[sel.idx];
-  realAudio=new Audio(pick.url);realAudio.preload='auto';
+  realAudio=new Audio();realAudio.preload='auto';
+  fetch(pick.url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(b64){
+   var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   realAudio.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+   realAudio.load();
+  }).catch(function(){if(playing&&token===playToken)tryNext()});
   realAudio.muted=muted;realAudio.volume=.95;
   var started=false;
   var fail=function(){if(!started&&playing&&token===playToken)tryNext()};
@@ -627,9 +633,9 @@ function startMusic(){
   var playFrom=function(){
    if(started||!playing||token!==playToken)return;
    var dur=isFinite(realAudio.duration)?realAudio.duration:0;
-   if(dur>0&&dur<FILM_LEN+2){fail();return}
+   if(dur>0&&dur<FILM_LEN-2){fail();return}
    var at=pick.at||0;
-   if(dur>0)at=Math.max(0,Math.min(at,Math.max(0,dur-FILM_LEN-2)));
+   at=0;
    try{realAudio.currentTime=at}catch(e){}
    if(cap)cap.textContent='🎵 本輪第'+sel.roundPos+'／'+PICKS.length+'首・日文真人演唱一首播滿100秒：「'+pick.song+'」'+pick.by+'（洗牌隨機、一輪不重複，最後淡出與影片一起結束）';
    if(muteBtn&&!muted)muteBtn.textContent='🎵 '+pick.song;
@@ -640,7 +646,7 @@ function startMusic(){
   if(realAudio.readyState>=1)playFrom();
   else{
    realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
-   setTimeout(function(){if(!started&&realAudio.readyState<1)fail()},5000);
+   setTimeout(function(){if(!started&&realAudio.readyState<1)fail()},20000);
    realAudio.load();
   }
  }
