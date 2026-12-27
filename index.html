@@ -338,7 +338,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 每次播放隨機換歌／段落（記住上次、不連續重複）：較新真人演唱「Auld Lang Syne」Jeris 2012 CC BY 3.0 為主，音樂隨影片30秒結束</p>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 8首較新真人演唱過年／冬季歌隨機洗牌輪播（一輪播完前不重複）：Speck、J.Lang、Jeris 等，音樂隨影片30秒結束</p>
  </div>
 </section>
 <script>
@@ -548,119 +548,53 @@ function step(now){
  draw(t);prog.style.width=(t/FILM_LEN*100)+'%';requestAnimationFrame(step);
 }
 
-/* 浮世繪配樂：日本過年氣氛歌曲隨機播放（2026-12-27 主人指示）。
-   曲目為公有領域日本傳統／童謠旋律（お正月・一月一日・ふるさと・雪），
-   人聲以 WebAudio 母音共振峰合成（非真人原唱錄音、免版權音檔、離線可播），
-   伴奏太鼓＋三味線風撥弦＋箏＋除夜鐘。每次播放隨機選一首且不與上一首重複。 */
-function musicLabel(){return '🎵 Auld Lang Syne'}
-var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null,lastSong=-1;
-if(muteBtn)muteBtn.textContent=musicLabel();
-function mf(m){return 440*Math.pow(2,(m-69)/12)}
-function tone(t0,midi,vol,dur,type,slide){var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
- o.type=type||'sine';o.frequency.setValueAtTime(mf(midi)*(slide||1),t0);
- if(slide)o.frequency.exponentialRampToValueAtTime(mf(midi),t0+.15);
- f.type='lowpass';f.frequency.value=4200;
- g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);
- g.gain.setValueAtTime(vol,t0+Math.max(.05,dur-.09));g.gain.linearRampToValueAtTime(0,t0+dur);
- o.connect(f);f.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.1);nodes.push(o)}
-/* 合成人聲：鋸齒波聲源＋顫音，經母音共振峰濾波，逐字唱出旋律 */
-var VOWEL={a:[730,1090],i:[270,2290],u:[300,870],e:[530,1840],o:[570,840]};
-function sing(t0,midi,dur,vowel){
- var o=AC.createOscillator();o.type='sawtooth';
- var f0=mf(midi);
- o.frequency.setValueAtTime(f0*.97,t0);
- o.frequency.exponentialRampToValueAtTime(f0,t0+Math.min(.12,dur*.3));
- var vib=AC.createOscillator(),vg=AC.createGain();
- vib.frequency.value=5.4;vg.gain.setValueAtTime(0,t0);
- vg.gain.linearRampToValueAtTime(f0*.008,t0+Math.min(.35,dur));
- vib.connect(vg);vg.connect(o.frequency);
- var g=AC.createGain();
- g.gain.setValueAtTime(0,t0);
- g.gain.linearRampToValueAtTime(.30,t0+.07);
- g.gain.setValueAtTime(.30,t0+Math.max(.08,dur-.10));
- g.gain.linearRampToValueAtTime(0,t0+dur);
- var fm=VOWEL[vowel]||VOWEL.a;
- fm.forEach(function(fc,idx){
-  var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fc;bp.Q.value=idx?7:5;
-  var bg=AC.createGain();bg.gain.value=idx?.55:1;
-  o.connect(bp);bp.connect(bg);bg.connect(g)});
- var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;
- o.connect(lp);var lg=AC.createGain();lg.gain.value=.18;lp.connect(lg);lg.connect(g);
- g.connect(master);
- o.start(t0);o.stop(t0+dur+.08);vib.start(t0);vib.stop(t0+dur+.08);
- nodes.push(o);nodes.push(vib)}
-function shamisen(t0,midi){tone(t0,midi,.10,.34,'square');tone(t0,midi+12,.035,.22,'triangle')}
-function koto(t0,midi){tone(t0,midi,.05,.8,'triangle')}
-function bell(t0){tone(t0,48,.30,2.2,'sine');tone(t0,55,.13,1.7,'sine');tone(t0,60,.07,1.2,'sine');tone(t0,67,.04,.9,'sine')}
-function taiko(t0,vol){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';
- o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(55,t0+.28);
- g.gain.setValueAtTime(vol||.4,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.32);
- o.connect(g);g.connect(master);o.start(t0);o.stop(t0+.36);nodes.push(o)}
-function noise(t0,vol,dur,fc,type){var s=AC.createBufferSource();s.buffer=noiseBuf;
- var f=AC.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=fc;
- var g=AC.createGain();g.gain.setValueAtTime(vol,t0);
- g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
- s.connect(f);f.connect(g);g.connect(master);s.start(t0);s.stop(t0+dur+.05);nodes.push(s)}
-/* 歌單：[拍, midi, 拍數, 母音]；旋律為公有領域傳統歌曲 */
-var SONGS=[
- {name:'お正月',beat:.44,notes:[
-  [0,76,1,'o'],[1,76,1,'u'],[2,79,1,'i'],[3,79,1,'u'],[4,81,1,'e'],[5,79,1,'u'],[6,76,1.6,'o'],
-  [8,76,1,'o'],[9,76,1,'o'],[10,79,1,'u'],[11,79,1,'a'],[12,81,1,'u'],[13,79,1,'e'],[14,76,1.6,'u'],
-  [16,79,1,'o'],[17,81,1,'o'],[18,84,1,'a'],[19,81,1,'i'],[20,79,1,'a'],[21,76,1,'o'],[22,74,1,'a'],[23,76,1,'e'],
-  [24,79,1,'o'],[25,79,1,'a'],[26,76,1,'a'],[27,74,1,'i'],[28,72,2.6,'o'],
-  [32,76,1,'a'],[33,79,1,'a'],[34,81,1,'u'],[35,79,1,'i'],[36,76,1,'o'],[37,74,1,'o'],[38,72,2.6,'o']]},
- {name:'一月一日',beat:.52,notes:[
-  [0,79,1,'o'],[1,84,1,'i'],[2,84,1,'a'],[3,83,1,'i'],[4,81,1,'e'],[5,79,1,'o'],[6,81,1,'a'],[7,79,1,'e'],[8,76,1.8,'o'],
-  [10,76,1,'o'],[11,79,1,'a'],[12,81,1,'i'],[13,79,1,'o'],[14,76,1,'e'],[15,74,1,'a'],[16,72,1.8,'o'],
-  [18,72,1,'a'],[19,76,1,'u'],[20,79,1,'a'],[21,81,1,'e'],[22,79,1,'o'],[23,76,1,'o'],[24,74,1,'i'],[25,76,1.8,'i'],
-  [27,79,1,'i'],[28,81,1,'a'],[29,79,1,'u'],[30,76,1,'o'],[31,74,1,'a'],[32,72,2.6,'e']]},
- {name:'ふるさと',beat:.56,notes:[
-  [0,79,1,'u'],[1,79,1,'a'],[2,81,1,'i'],[3,79,1,'o'],[4,76,1,'i'],[5,74,1,'a'],[6,72,1,'o'],[7,74,1,'a'],[8,76,1.8,'a'],
-  [10,76,1,'o'],[11,76,1,'u'],[12,79,1,'u'],[13,81,1,'i'],[14,84,1,'a'],[15,81,1,'o'],[16,79,1,'a'],[17,76,1.8,'a'],
-  [19,81,1,'u'],[20,81,1,'e'],[21,84,1,'a'],[22,81,1,'i'],[23,79,1,'o'],[24,76,1,'u'],[25,74,1,'i'],[26,76,1.8,'e'],
-  [28,76,1,'a'],[29,74,1,'u'],[30,72,1,'e'],[31,74,1,'a'],[32,72,2.6,'o']]},
- {name:'雪',beat:.40,notes:[
-  [0,79,1,'u'],[1,79,1,'i'],[2,81,1,'a'],[3,79,1,'o'],[4,76,1,'o'],[5,74,1,'a'],[6,76,1,'a'],[7,79,1.6,'o'],
-  [9,79,1,'u'],[10,79,1,'e'],[11,81,1,'a'],[12,79,1,'o'],[13,76,1,'o'],[14,74,1,'a'],[15,72,1.6,'o'],
-  [17,72,1,'u'],[18,74,1,'e'],[19,76,1,'a'],[20,79,1,'u'],[21,81,1,'u'],[22,79,1,'u'],[23,76,1,'o'],[24,74,1.6,'u'],
-  [26,76,1,'a'],[27,79,1,'o'],[28,81,1,'a'],[29,79,1,'a'],[30,76,1,'a'],[31,74,1,'a'],[32,72,2.4,'u']]}
-];
-
-/* 較新真人演唱（2026-12-27 主人指示歌找比較新的）：Jeris「Auld Lang Syne」2012，CC BY 3.0（ccMixter），真人男女合唱；原台灣過年真人原唱：
-   「恭喜恭喜」陳歌辛詞曲（1961逝世，台灣詞曲保護期已屆滿，智慧局解釋函確認為公共財產）、
-   姚莉・姚敏 1946 原版錄音（台灣錄音／表演保護期為公開發表後50年，早已屆滿）。
-   音檔來源 Wikimedia Commons（PD 標示；美國錄音權狀態 Commons 討論仍有疑義，故不複製上站、直接串流 Commons 檔案）。
-   每次播放隨機挑一段不重複；串流失敗時自動改播下方合成日本過年歌備援。 */
-var realAudio=null,lastVerse=-1,musicTimer=null,fadeTimer=null;
-/* 隨機歌單：每次進入／播放都換，不連續重複（localStorage 記住上次，重新進站也算）。
-   較新真人歌為主：Jeris「Auld Lang Syne」2012 CC BY 3.0 共6段；
-   台灣「恭喜恭喜」1946 真人原唱 2段（台灣保護期屆滿）。 */
+/* 浮世繪配樂（2026-12-27 主人指示）：只播真人演唱、較新的歌。
+   已拿掉太老的舊歌與全部沒人聲音樂備援；串流失敗就換下一首人聲歌，都失敗就靜默。
+   8 首不同演唱者（Auld Lang Syne 不同版本＋其他冬季歌），授權逐首標示：
+   Speck 2024 CC BY-NC 4.0、J.Lang ft. Snowflake 2024 CC BY 4.0、Jeris 2012 CC BY 3.0、
+   Admiral Bob 2010 CC BY 3.0（以上 ccMixter）；O Tannenbaum 美軍合唱團約2010 公有領域、
+   Joy to the World Kim Butler 等 2006 公有領域、Tu scendi dalle stelle Damian Borkowski 2012 CC BY、
+   蛍の光 自彈自唱 2008 公有領域（以上 Wikimedia Commons）。
+   隨機用洗牌袋：一輪 8 首播完前不重複，localStorage 記住進度，重新進站接著播。 */
+function musicLabel(){return '🔊 音樂'}
+var muted=false,muteBtn=document.getElementById('ukiyoe-mute');
+var realAudio=null,musicTimer=null,fadeTimer=null,playToken=0;
 var PICKS=[
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:0},
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.16},
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.32},
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.48},
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.64},
- {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',frac:.80},
- {song:'恭喜恭喜',by:'姚莉・姚敏 1946 真人原版',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3',frac:.10},
- {song:'恭喜恭喜',by:'姚莉・姚敏 1946 真人原版',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3',frac:.45}
+ {song:'Auld Lang Syne (times reworked)',by:'Speck ft. Snowflake・Admiral Bob（2024，CC BY-NC 4.0）',url:'https://ccmixter.org/content/speck/speck_-_Auld_Lang_Syne_(times_reworked_version).mp3',at:8},
+ {song:'Auld Lang Syne ReWorked',by:'J.Lang ft. Snowflake（2024，CC BY 4.0）',url:'https://ccmixter.org/content/djlang59/djlang59_-_Auld_Lang_Syne_ReWorked_1.mp3',at:5},
+ {song:'Auld Lang Syne',by:'Jeris ft. SackJo22・Admiral Bob（2012，CC BY 3.0）',url:'https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Auld_Lang_Syne.mp3',at:5},
+ {song:'Auld Lang Syne',by:'Admiral Bob（2010，CC BY 3.0）',url:'https://ccmixter.org/content/admiralbob77/admiralbob77_-_Auld_Lang_Syne_1.mp3',at:5},
+ {song:'O Tannenbaum',by:'U.S. Army Band 合唱團（約2010，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/U.S._Army_Band_-_O_Tannenbaum.ogg/U.S._Army_Band_-_O_Tannenbaum.ogg.mp3',at:2},
+ {song:'Joy to the World',by:'Kim Butler 等清唱（2006，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Joy-to-the-World_KB.ogg/Joy-to-the-World_KB.ogg.mp3',at:2},
+ {song:'Tu scendi dalle stelle',by:'Damian Borkowski（2012，CC BY）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Damian-Borkowski_Tu-scendi.ogg/Damian-Borkowski_Tu-scendi.ogg.mp3',at:5},
+ {song:'蛍の光（Hotaru no Hikari）',by:'自彈自唱（2008，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg.mp3',at:2}
 ];
-function pickRandom(){
- var last=-1;
- try{last=parseInt(localStorage.getItem('ukiyoeLastPick')||'-1',10)}catch(e){}
- if(isNaN(last))last=-1;
- var idx;
- do{idx=Math.floor(Math.random()*PICKS.length)}while(PICKS.length>1&&idx===last);
- try{localStorage.setItem('ukiyoeLastPick',String(idx))}catch(e){}
- lastVerse=idx;return idx;
+function shuffledBag(excludeFirst){
+ var bag=PICKS.map(function(_,i){return i});
+ for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t}
+ if(bag.length>1&&bag[0]===excludeFirst){var t2=bag[0];bag[0]=bag[1];bag[1]=t2}
+ return bag;
+}
+function nextPick(){
+ var state=null;
+ try{state=JSON.parse(localStorage.getItem('ukiyoeSongBagV2')||'null')}catch(e){}
+ if(!state||!Array.isArray(state.bag)||typeof state.pos!=='number'||state.bag.length!==PICKS.length){
+  state={bag:shuffledBag(-1),pos:0,last:-1};
+ }
+ if(state.pos>=state.bag.length){
+  state={bag:shuffledBag(state.last),pos:0,last:state.last};
+ }
+ var idx=state.bag[state.pos];
+ var roundPos=state.pos+1;
+ state.pos+=1;state.last=idx;
+ try{localStorage.setItem('ukiyoeSongBagV2',JSON.stringify(state))}catch(e){}
+ return {idx:idx,roundPos:roundPos};
 }
 function stopMusic(){
+ playToken++;
  if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
  if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null}
  if(realAudio){try{realAudio.pause()}catch(e){}}
- nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];
- if(master&&AC){try{master.gain.cancelScheduledValues(AC.currentTime);
-  master.gain.setValueAtTime(muted?0:.9,AC.currentTime)}catch(e){}}
 }
 window.__ukiyoeStopMusic=stopMusic;
 function scheduleMusicEnd(){
@@ -669,71 +603,52 @@ function scheduleMusicEnd(){
  var t0=performance.now();
  fadeTimer=setInterval(function(){
   var remain=FILM_LEN-(performance.now()-t0)/1000;
-  if(remain<=2&&remain>0){
-   var v=Math.max(0,remain/2);
-   if(realAudio&&!realAudio.paused)realAudio.volume=.95*v;
-   if(master&&AC&&!muted)master.gain.setValueAtTime(.9*v,AC.currentTime);
-  }
+  if(remain<=2&&remain>0&&realAudio&&!realAudio.paused)realAudio.volume=.95*Math.max(0,remain/2);
   if(remain<=0){clearInterval(fadeTimer);fadeTimer=null}
  },100);
  musicTimer=setTimeout(stopMusic,FILM_LEN*1000);
 }
 function startMusic(){
  stopMusic();
- try{
-  var cap=document.getElementById('ukiyoe-song');
-  var idx=pickRandom(),pick=PICKS[idx];
-  if(!realAudio||realAudio.dataset.url!==pick.url){
-   realAudio=new Audio(pick.url);realAudio.dataset.url=pick.url;
-   realAudio.preload='auto';
-   realAudio.addEventListener('error',function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
+ var token=playToken,attempts=0,cap=document.getElementById('ukiyoe-song');
+ scheduleMusicEnd();
+ function tryNext(){
+  if(!playing||token!==playToken)return;
+  if(attempts>=PICKS.length){
+   if(cap)cap.textContent='🎵 人聲歌曲串流暫時連不上，本次靜默播放（不播器樂）';
+   return;
   }
+  attempts++;
+  var sel=nextPick(),pick=PICKS[sel.idx];
+  realAudio=new Audio(pick.url);realAudio.preload='auto';
   realAudio.muted=muted;realAudio.volume=.95;
+  var started=false;
+  var fail=function(){if(!started&&playing&&token===playToken)tryNext()};
+  realAudio.addEventListener('error',fail);
   var playFrom=function(){
-   if(!playing)return;
-   var dur=(isFinite(realAudio.duration)&&realAudio.duration>60)?realAudio.duration:180;
-   var at=Math.max(0,Math.min(dur-FILM_LEN-2,pick.frac*dur));
+   if(started||!playing||token!==playToken)return;
+   var dur=isFinite(realAudio.duration)?realAudio.duration:0;
+   var at=pick.at||0;
+   if(dur>0)at=Math.max(0,Math.min(at,Math.max(0,dur-FILM_LEN-2)));
    try{realAudio.currentTime=at}catch(e){}
-   if(cap)cap.textContent='🎵 本次隨機第'+(idx+1)+'／'+PICKS.length+'段：「'+pick.song+'」'+pick.by+'（從 '+Math.round(at)+' 秒播，音樂隨影片結束）';
+   if(cap)cap.textContent='🎵 本輪第'+sel.roundPos+'／'+PICKS.length+'首真人演唱：「'+pick.song+'」'+pick.by+'（洗牌隨機、一輪不重複，音樂隨影片結束）';
    if(muteBtn&&!muted)muteBtn.textContent='🎵 '+pick.song;
    var p=realAudio.play();
-   if(p&&p.catch)p.catch(function(){if(playing){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}});
-   scheduleMusicEnd();
+   if(p&&p.then)p.then(function(){started=true}).catch(fail);
+   else started=true;
   };
   if(realAudio.readyState>=1)playFrom();
-  else{realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
-   setTimeout(function(){if(playing&&realAudio.paused&&realAudio.readyState<1){try{startSynthMusic();scheduleMusicEnd()}catch(e){}}},4000);
-   realAudio.load();}
- }catch(e){try{startSynthMusic();scheduleMusicEnd()}catch(e2){}}
-}
-function startSynthMusic(){try{
- if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
-  master=AC.createGain();master.gain.value=muted?0:.9;master.connect(AC.destination);
-  noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);
-  var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- if(AC.state==='suspended')AC.resume();
- nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];
- var idx;do{idx=Math.floor(Math.random()*SONGS.length)}while(SONGS.length>1&&idx===lastSong);
- lastSong=idx;var song=SONGS[idx],B=song.beat,T=AC.currentTime+.08;
- var cap=document.getElementById('ukiyoe-song');
- if(cap)cap.textContent='🎍 過年日本歌（隨機）：「'+song.name+'」合成人聲演唱';
- if(muteBtn&&!muted)muteBtn.textContent='🎍 '+song.name;
- bell(T);
- song.notes.forEach(function(n){sing(T+.35+n[0]*B,n[1],n[2]*B*.94,n[3])});
- var total=song.notes[song.notes.length-1][0]+3;
- var PEN=[72,74,76,79,81,84,81,79];
- for(var bt=0;bt<total;bt++){
-  var tt=T+.35+bt*B;
-  if(bt%4===0)taiko(tt,.34);else if(bt%4===2)taiko(tt,.20);
-  if(bt%2===1)shamisen(tt,PEN[(bt*2)%8]-12);
-  koto(tt+.02,PEN[(bt*3)%8]+12);
-  if(bt%8===7)noise(tt,.05,.16,7000,'highpass');
+  else{
+   realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
+   setTimeout(function(){if(!started&&realAudio.readyState<1)fail()},5000);
+   realAudio.load();
+  }
  }
- bell(T+.35+total*B);
-}catch(e){}}
+ tryNext();
+}
 if(muteBtn)muteBtn.addEventListener('click',function(ev){ev.stopPropagation();
- muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();if(realAudio)realAudio.muted=muted;
- if(master)master.gain.linearRampToValueAtTime(muted?0:.9,AC.currentTime+.15)});
+ muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();
+ if(realAudio)realAudio.muted=muted});
 function playFilm(ev){if(ev)ev.preventDefault();if(playing)return;playing=true;btn.style.display='none';if(muteBtn)muteBtn.style.display='block';try{startMusic();}catch(e){}
  prog.style.width='0';start=performance.now();requestAnimationFrame(step);}
 btn.addEventListener('click',playFilm);
