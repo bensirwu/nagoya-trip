@@ -338,7 +338,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎍 過年日本歌（隨機播放・合成人聲）</p>
  </div>
 </section>
 <script>
@@ -478,11 +478,13 @@ function step(now){
  draw(t);prog.style.width=(t/20*100)+'%';requestAnimationFrame(step);
 }
 
-/* 浮世繪配樂依節日切換（WebAudio程式合成、免版權音檔）：12/1–12/26聖誕（Jingle Bells公有領域旋律＋雪橇鈴）、12/27–1/5新年（原創和風＋鐘聲太鼓）、平常日式流行原創 */
-function musicSeason(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();if(m===12&&d<=26)return'christmas';if((m===12&&d>=27)||(m===1&&d<=5))return'newyear';return'normal'}
-function musicLabel(){var q=musicSeason();return q==='christmas'?'🎄 聖誕音樂':q==='newyear'?'🎍 新年音樂':'🔊 音樂'}
-var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null;
-if(muteBtn)muteBtn.textContent=musicLabel();/* v5: show season before play, e.g. 12/25 = christmas */
+/* 浮世繪配樂：日本過年氣氛歌曲隨機播放（2026-12-27 主人指示）。
+   曲目為公有領域日本傳統／童謠旋律（お正月・一月一日・ふるさと・雪），
+   人聲以 WebAudio 母音共振峰合成（非真人原唱錄音、免版權音檔、離線可播），
+   伴奏太鼓＋三味線風撥弦＋箏＋除夜鐘。每次播放隨機選一首且不與上一首重複。 */
+function musicLabel(){return '🎍 過年歌'}
+var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null,lastSong=-1;
+if(muteBtn)muteBtn.textContent=musicLabel();
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
 function tone(t0,midi,vol,dur,type,slide){var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
  o.type=type||'sine';o.frequency.setValueAtTime(mf(midi)*(slide||1),t0);
@@ -491,20 +493,68 @@ function tone(t0,midi,vol,dur,type,slide){var o=AC.createOscillator(),g=AC.creat
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);
  g.gain.setValueAtTime(vol,t0+Math.max(.05,dur-.09));g.gain.linearRampToValueAtTime(0,t0+dur);
  o.connect(f);f.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.1);nodes.push(o)}
-function lead(t0,midi,dur){tone(t0,midi,.20,dur,'triangle');tone(t0,midi+12,.05,dur,'sine')}
-function piano(t0,midi,vol){tone(t0,midi,vol,.85,'triangle');tone(t0,midi+12,vol*.35,.5,'sine')}
-function bassN(t0,midi,vol){tone(t0,midi,vol,.4,'sine');tone(t0,midi+12,vol*.3,.3,'triangle')}
-function koto(t0,midi){tone(t0,midi,.055,.75,'triangle')}
-function pad(t0,midis){midis.forEach(function(m){tone(t0,m,.035,2,'sine')})}
-function kick(t0){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';
- o.frequency.setValueAtTime(120,t0);o.frequency.exponentialRampToValueAtTime(50,t0+.25);
- g.gain.setValueAtTime(.42,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.28);
- o.connect(g);g.connect(master);o.start(t0);o.stop(t0+.32);nodes.push(o)}
+/* 合成人聲：鋸齒波聲源＋顫音，經母音共振峰濾波，逐字唱出旋律 */
+var VOWEL={a:[730,1090],i:[270,2290],u:[300,870],e:[530,1840],o:[570,840]};
+function sing(t0,midi,dur,vowel){
+ var o=AC.createOscillator();o.type='sawtooth';
+ var f0=mf(midi);
+ o.frequency.setValueAtTime(f0*.97,t0);
+ o.frequency.exponentialRampToValueAtTime(f0,t0+Math.min(.12,dur*.3));
+ var vib=AC.createOscillator(),vg=AC.createGain();
+ vib.frequency.value=5.4;vg.gain.setValueAtTime(0,t0);
+ vg.gain.linearRampToValueAtTime(f0*.008,t0+Math.min(.35,dur));
+ vib.connect(vg);vg.connect(o.frequency);
+ var g=AC.createGain();
+ g.gain.setValueAtTime(0,t0);
+ g.gain.linearRampToValueAtTime(.30,t0+.07);
+ g.gain.setValueAtTime(.30,t0+Math.max(.08,dur-.10));
+ g.gain.linearRampToValueAtTime(0,t0+dur);
+ var fm=VOWEL[vowel]||VOWEL.a;
+ fm.forEach(function(fc,idx){
+  var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fc;bp.Q.value=idx?7:5;
+  var bg=AC.createGain();bg.gain.value=idx?.55:1;
+  o.connect(bp);bp.connect(bg);bg.connect(g)});
+ var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;
+ o.connect(lp);var lg=AC.createGain();lg.gain.value=.18;lp.connect(lg);lg.connect(g);
+ g.connect(master);
+ o.start(t0);o.stop(t0+dur+.08);vib.start(t0);vib.stop(t0+dur+.08);
+ nodes.push(o);nodes.push(vib)}
+function shamisen(t0,midi){tone(t0,midi,.10,.34,'square');tone(t0,midi+12,.035,.22,'triangle')}
+function koto(t0,midi){tone(t0,midi,.05,.8,'triangle')}
+function bell(t0){tone(t0,48,.30,2.2,'sine');tone(t0,55,.13,1.7,'sine');tone(t0,60,.07,1.2,'sine');tone(t0,67,.04,.9,'sine')}
+function taiko(t0,vol){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';
+ o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(55,t0+.28);
+ g.gain.setValueAtTime(vol||.4,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.32);
+ o.connect(g);g.connect(master);o.start(t0);o.stop(t0+.36);nodes.push(o)}
 function noise(t0,vol,dur,fc,type){var s=AC.createBufferSource();s.buffer=noiseBuf;
  var f=AC.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=fc;
  var g=AC.createGain();g.gain.setValueAtTime(vol,t0);
  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
  s.connect(f);f.connect(g);g.connect(master);s.start(t0);s.stop(t0+dur+.05);nodes.push(s)}
+/* 歌單：[拍, midi, 拍數, 母音]；旋律為公有領域傳統歌曲 */
+var SONGS=[
+ {name:'お正月',beat:.44,notes:[
+  [0,76,1,'o'],[1,76,1,'u'],[2,79,1,'i'],[3,79,1,'u'],[4,81,1,'e'],[5,79,1,'u'],[6,76,1.6,'o'],
+  [8,76,1,'o'],[9,76,1,'o'],[10,79,1,'u'],[11,79,1,'a'],[12,81,1,'u'],[13,79,1,'e'],[14,76,1.6,'u'],
+  [16,79,1,'o'],[17,81,1,'o'],[18,84,1,'a'],[19,81,1,'i'],[20,79,1,'a'],[21,76,1,'o'],[22,74,1,'a'],[23,76,1,'e'],
+  [24,79,1,'o'],[25,79,1,'a'],[26,76,1,'a'],[27,74,1,'i'],[28,72,2.6,'o'],
+  [32,76,1,'a'],[33,79,1,'a'],[34,81,1,'u'],[35,79,1,'i'],[36,76,1,'o'],[37,74,1,'o'],[38,72,2.6,'o']]},
+ {name:'一月一日',beat:.52,notes:[
+  [0,79,1,'o'],[1,84,1,'i'],[2,84,1,'a'],[3,83,1,'i'],[4,81,1,'e'],[5,79,1,'o'],[6,81,1,'a'],[7,79,1,'e'],[8,76,1.8,'o'],
+  [10,76,1,'o'],[11,79,1,'a'],[12,81,1,'i'],[13,79,1,'o'],[14,76,1,'e'],[15,74,1,'a'],[16,72,1.8,'o'],
+  [18,72,1,'a'],[19,76,1,'u'],[20,79,1,'a'],[21,81,1,'e'],[22,79,1,'o'],[23,76,1,'o'],[24,74,1,'i'],[25,76,1.8,'i'],
+  [27,79,1,'i'],[28,81,1,'a'],[29,79,1,'u'],[30,76,1,'o'],[31,74,1,'a'],[32,72,2.6,'e']]},
+ {name:'ふるさと',beat:.56,notes:[
+  [0,79,1,'u'],[1,79,1,'a'],[2,81,1,'i'],[3,79,1,'o'],[4,76,1,'i'],[5,74,1,'a'],[6,72,1,'o'],[7,74,1,'a'],[8,76,1.8,'a'],
+  [10,76,1,'o'],[11,76,1,'u'],[12,79,1,'u'],[13,81,1,'i'],[14,84,1,'a'],[15,81,1,'o'],[16,79,1,'a'],[17,76,1.8,'a'],
+  [19,81,1,'u'],[20,81,1,'e'],[21,84,1,'a'],[22,81,1,'i'],[23,79,1,'o'],[24,76,1,'u'],[25,74,1,'i'],[26,76,1.8,'e'],
+  [28,76,1,'a'],[29,74,1,'u'],[30,72,1,'e'],[31,74,1,'a'],[32,72,2.6,'o']]},
+ {name:'雪',beat:.40,notes:[
+  [0,79,1,'u'],[1,79,1,'i'],[2,81,1,'a'],[3,79,1,'o'],[4,76,1,'o'],[5,74,1,'a'],[6,76,1,'a'],[7,79,1.6,'o'],
+  [9,79,1,'u'],[10,79,1,'e'],[11,81,1,'a'],[12,79,1,'o'],[13,76,1,'o'],[14,74,1,'a'],[15,72,1.6,'o'],
+  [17,72,1,'u'],[18,74,1,'e'],[19,76,1,'a'],[20,79,1,'u'],[21,81,1,'u'],[22,79,1,'u'],[23,76,1,'o'],[24,74,1.6,'u'],
+  [26,76,1,'a'],[27,79,1,'o'],[28,81,1,'a'],[29,79,1,'a'],[30,76,1,'a'],[31,74,1,'a'],[32,72,2.4,'u']]}
+];
 function startMusic(){try{
  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=muted?0:.9;master.connect(AC.destination);
@@ -512,35 +562,23 @@ function startMusic(){try{
   var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  if(AC.state==='suspended')AC.resume();
  nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];
- var T=AC.currentTime+.05,B=.5,SEASON=musicSeason();
- if(muteBtn&&!muted)muteBtn.textContent=musicLabel();
- var SONGS={
- normal:{mel:[[0,0,76,1],[0,1,79,1],[0,2,81,1],[0,3,79,1],[1,0,76,1],[1,1,74,1],[1,2,76,1],[1,3,79,1],[2,0,81,1.5],[2,1.5,79,.5],[2,2,76,1],[2,3,74,1],[3,0,76,2],[3,2,72,2],[4,0,76,1],[4,1,79,1],[4,2,84,1],[4,3,81,1],[5,0,79,1],[5,1,76,1],[5,2,74,1],[5,3,76,1],[6,0,81,1],[6,1,79,1],[6,2,76,1],[6,3,79,1],[7,0,81,1],[7,1,79,1],[7,2,77,1],[7,3,76,1],[8,0,74,1],[8,1,76,1],[8,2,79,1],[8,3,81,1],[9,0,79,1],[9,1,76,1],[9,2,72,2]],
-  ch:[[48,[60,64,67]],[43,[59,62,67]],[45,[57,60,64]],[41,[57,60,65]],[48,[60,64,67]],[43,[59,62,67]],[45,[57,60,64]],[41,[57,60,65]],[48,[60,64,67]],[48,[60,64,67]]]},
- christmas:{mel:[[0,0,76,1],[0,1,76,1],[0,2,76,2],[1,0,76,1],[1,1,76,1],[1,2,76,2],[2,0,76,1],[2,1,79,1],[2,2,72,1.5],[2,3.5,74,.5],[3,0,76,3.5],[4,0,77,1],[4,1,77,1],[4,2,77,1.5],[4,3.5,77,.5],[5,0,77,1],[5,1,76,1],[5,2,76,1],[5,3,76,1],[6,0,76,1],[6,1,74,1],[6,2,74,1],[6,3,76,1],[7,0,74,2],[7,2,67,2],[8,0,76,1],[8,1,76,1],[8,2,76,2],[9,0,76,1],[9,1,74,1],[9,2,72,2]],
-  ch:[[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[41,[57,60,65]],[41,[57,60,65]],[43,[59,62,67]],[43,[59,62,67]],[48,[60,64,67]],[48,[60,64,67]]]},
- newyear:{mel:[[0,0,72,2],[0,2,76,2],[1,0,79,2],[1,2,76,2],[2,0,81,2],[2,2,79,1],[2,3,76,1],[3,0,74,2],[3,2,72,2],[4,0,76,1],[4,1,79,1],[4,2,84,2],[5,0,81,2],[5,2,79,1],[5,3,76,1],[6,0,79,1],[6,1,76,1],[6,2,74,1],[6,3,76,1],[7,0,72,3.5],[8,0,76,1],[8,1,79,1],[8,2,81,1],[8,3,79,1],[9,0,76,1],[9,1,74,1],[9,2,72,2]],
-  ch:[[45,[57,60,64]],[41,[57,60,65]],[48,[60,64,67]],[43,[59,62,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]],[48,[60,64,67]],[45,[57,60,64]],[48,[60,64,67]]]}
- };
- var MEL=SONGS[SEASON].mel,CH=SONGS[SEASON].ch;
- MEL.forEach(function(n){var tt=T+n[0]*2+n[1]*B+.02;lead(tt,n[2],n[3]*B*.96);
-  if(SEASON==='christmas'){tone(tt,n[2],.22,n[3]*B*.96,'sine');tone(tt,n[2]+12,.14,.7,'sine');tone(tt,n[2]+24,.08,.6,'sine')}
-  if(SEASON==='newyear')koto(tt,n[2]+12)});
+ var idx;do{idx=Math.floor(Math.random()*SONGS.length)}while(SONGS.length>1&&idx===lastSong);
+ lastSong=idx;var song=SONGS[idx],B=song.beat,T=AC.currentTime+.08;
+ var cap=document.getElementById('ukiyoe-song');
+ if(cap)cap.textContent='🎍 過年日本歌（隨機）：「'+song.name+'」合成人聲演唱';
+ if(muteBtn&&!muted)muteBtn.textContent='🎍 '+song.name;
+ bell(T);
+ song.notes.forEach(function(n){sing(T+.35+n[0]*B,n[1],n[2]*B*.94,n[3])});
+ var total=song.notes[song.notes.length-1][0]+3;
  var PEN=[72,74,76,79,81,84,81,79];
- CH.forEach(function(c,bar){var t0=T+bar*2,last=bar===9;pad(t0,c[1]);
-  [[0,.11],[1.5,.085],[3,.10]].forEach(function(s){if(last&&s[0]>0)return;
-   c[1].forEach(function(m){piano(t0+s[0]*B,m+12,s[1])})});
-  for(var e=0;e<8;e++){if(last&&e>=4)break;
-   bassN(t0+e*.25,e%4===2?c[0]+12:c[0],SEASON==='christmas'?(e%2===0?.13:.07):(e%2===0?.26:.17))}
-  if(SEASON==='newyear'&&(bar===0||bar===4||bar===8)){tone(t0,48,.30,1.8,'sine');tone(t0,55,.12,1.4,'sine');tone(t0,60,.06,1,'sine')}
-  if(!last){for(var bt=0;bt<4;bt++){if(SEASON==='newyear'&&bt%2===1)continue;kick(t0+bt*B)}
-   if(SEASON!=='newyear')[1,3].forEach(function(bt){noise(t0+bt*B,SEASON==='christmas'?.05:.16,.18,1800);noise(t0+bt*B,SEASON==='christmas'?.03:.07,.14,1200)});
-   for(var h=0;h<8;h++)noise(t0+h*.25,SEASON==='christmas'?(h%2===0?.14:.09):(h%2===0?.035:.025),SEASON==='christmas'?.12:(h===7?.14:.05),SEASON==='christmas'?10000:8000,'highpass')}
-  else{kick(t0);if(SEASON!=='newyear')noise(t0+B,.07,.14,1200);
-   if(SEASON==='christmas')for(var h2=0;h2<4;h2++)noise(t0+h2*.25,.08,.12,10000,'highpass')}
-  var steps=last?4:8;
-  if(SEASON!=='christmas')for(var k=0;k<steps;k++)koto(t0+k*.25+.02,PEN[(bar*3+k)%8])});
- koto(T+19,84);piano(T+19,72,.13);piano(T+19,76,.10);piano(T+19,79,.10);
+ for(var bt=0;bt<total;bt++){
+  var tt=T+.35+bt*B;
+  if(bt%4===0)taiko(tt,.34);else if(bt%4===2)taiko(tt,.20);
+  if(bt%2===1)shamisen(tt,PEN[(bt*2)%8]-12);
+  koto(tt+.02,PEN[(bt*3)%8]+12);
+  if(bt%8===7)noise(tt,.05,.16,7000,'highpass');
+ }
+ bell(T+.35+total*B);
 }catch(e){}}
 if(muteBtn)muteBtn.addEventListener('click',function(ev){ev.stopPropagation();
  muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();
