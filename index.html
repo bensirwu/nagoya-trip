@@ -338,7 +338,7 @@ details[open]>summary{background:#b91c3a;color:#fff;border-color:#b91c3a;}
    <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
    <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎍 過年日本歌（隨機播放・合成人聲）</p>
+  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🧧 台灣過年真人原唱（隨機段落）：「恭喜恭喜」姚莉・姚敏 1946 原版</p>
  </div>
 </section>
 <script>
@@ -482,7 +482,7 @@ function step(now){
    曲目為公有領域日本傳統／童謠旋律（お正月・一月一日・ふるさと・雪），
    人聲以 WebAudio 母音共振峰合成（非真人原唱錄音、免版權音檔、離線可播），
    伴奏太鼓＋三味線風撥弦＋箏＋除夜鐘。每次播放隨機選一首且不與上一首重複。 */
-function musicLabel(){return '🎍 過年歌'}
+function musicLabel(){return '🧧 恭喜恭喜'}
 var AC=null,master=null,muted=false,muteBtn=document.getElementById('ukiyoe-mute'),nodes=[],noiseBuf=null,lastSong=-1;
 if(muteBtn)muteBtn.textContent=musicLabel();
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
@@ -555,7 +555,39 @@ var SONGS=[
   [17,72,1,'u'],[18,74,1,'e'],[19,76,1,'a'],[20,79,1,'u'],[21,81,1,'u'],[22,79,1,'u'],[23,76,1,'o'],[24,74,1.6,'u'],
   [26,76,1,'a'],[27,79,1,'o'],[28,81,1,'a'],[29,79,1,'a'],[30,76,1,'a'],[31,74,1,'a'],[32,72,2.4,'u']]}
 ];
-function startMusic(){try{
+
+/* 台灣過年真人原唱（2026-12-27 主人指示改找台灣）：
+   「恭喜恭喜」陳歌辛詞曲（1961逝世，台灣詞曲保護期已屆滿，智慧局解釋函確認為公共財產）、
+   姚莉・姚敏 1946 原版錄音（台灣錄音／表演保護期為公開發表後50年，早已屆滿）。
+   音檔來源 Wikimedia Commons（PD 標示；美國錄音權狀態 Commons 討論仍有疑義，故不複製上站、直接串流 Commons 檔案）。
+   每次播放隨機挑一段不重複；串流失敗時自動改播下方合成日本過年歌備援。 */
+var realAudio=null,lastVerse=-1;
+function startMusic(){
+ try{
+  var cap=document.getElementById('ukiyoe-song');
+  if(!realAudio){
+   realAudio=new Audio('https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus/Gong_Xi_Gong_Xi_%28%E6%81%AD%E5%96%9C%E6%81%AD%E5%96%9C%29%2C_written_and_composed_by_Chen_Gexin_%28%E9%99%B3%E6%AD%8C%E8%BE%9B%29%2C_sung_by_Yao_Lee_%28%E5%A7%9A%E8%8E%89%29%2C_1940s_recording.opus.mp3');
+   realAudio.preload='auto';
+   realAudio.addEventListener('error',function(){try{startSynthMusic()}catch(e){}});
+  }
+  realAudio.muted=muted;realAudio.volume=.95;
+  var playFrom=function(){
+   var dur=(isFinite(realAudio.duration)&&realAudio.duration>40)?realAudio.duration:180;
+   var verses=[0,.22,.44,.66].map(function(f){return Math.max(0,Math.min(dur-22,f*dur))});
+   var idx;do{idx=Math.floor(Math.random()*verses.length)}while(verses.length>1&&idx===lastVerse);
+   lastVerse=idx;
+   try{realAudio.currentTime=verses[idx]}catch(e){}
+   if(cap)cap.textContent='🧧 台灣過年真人原唱（隨機第'+(idx+1)+'段）：「恭喜恭喜」姚莉・姚敏 1946 原版';
+   if(muteBtn&&!muted)muteBtn.textContent='🧧 恭喜恭喜';
+   var p=realAudio.play();if(p&&p.catch)p.catch(function(){try{startSynthMusic()}catch(e){}});
+  };
+  if(realAudio.readyState>=1)playFrom();
+  else{realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
+   setTimeout(function(){if(realAudio.paused&&realAudio.readyState<1){try{startSynthMusic()}catch(e){}}},4000);
+   realAudio.load();}
+ }catch(e){try{startSynthMusic()}catch(e2){}}
+}
+function startSynthMusic(){try{
  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=muted?0:.9;master.connect(AC.destination);
   noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);
@@ -581,7 +613,7 @@ function startMusic(){try{
  bell(T+.35+total*B);
 }catch(e){}}
 if(muteBtn)muteBtn.addEventListener('click',function(ev){ev.stopPropagation();
- muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();
+ muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();if(realAudio)realAudio.muted=muted;
  if(master)master.gain.linearRampToValueAtTime(muted?0:.9,AC.currentTime+.15)});
 function playFilm(ev){if(ev)ev.preventDefault();if(playing)return;playing=true;btn.style.display='none';if(muteBtn)muteBtn.style.display='block';try{startMusic();}catch(e){}
  prog.style.width='0';start=performance.now();requestAnimationFrame(step);}
