@@ -555,7 +555,7 @@ function step(now){
    Admiral Bob 2010 CC BY 3.0（以上 ccMixter）；O Tannenbaum 美軍合唱團約2010 公有領域、
    Joy to the World Kim Butler 等 2006 公有領域、Tu scendi dalle stelle Damian Borkowski 2012 CC BY、
    蛍の光 自彈自唱 2008 公有領域（以上 Wikimedia Commons）。
-   隨機用洗牌袋：一輪 8 首播完前不重複，localStorage 記住進度，重新進站接著播。 */
+   隨機用洗牌袋：一輪 12 首播完前不重複，localStorage 記住進度，重新進站接著播。 */
 function musicLabel(){return '🔊 音樂'}
 var muted=false,muteBtn=document.getElementById('ukiyoe-mute');
 var realAudio=null,musicTimer=null,fadeTimer=null,playToken=0;
@@ -567,7 +567,11 @@ var PICKS=[
  {song:'O Tannenbaum',by:'U.S. Army Band 合唱團（約2010，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/U.S._Army_Band_-_O_Tannenbaum.ogg/U.S._Army_Band_-_O_Tannenbaum.ogg.mp3',at:2},
  {song:'Joy to the World',by:'Kim Butler 等清唱（2006，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Joy-to-the-World_KB.ogg/Joy-to-the-World_KB.ogg.mp3',at:2},
  {song:'Tu scendi dalle stelle',by:'Damian Borkowski（2012，CC BY）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Damian-Borkowski_Tu-scendi.ogg/Damian-Borkowski_Tu-scendi.ogg.mp3',at:5},
- {song:'蛍の光（Hotaru no Hikari）',by:'自彈自唱（2008，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg.mp3',at:2}
+ {song:'蛍の光（Hotaru no Hikari）',by:'自彈自唱（2008，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg/Hotaru_no_Hikari%28Auld_lang_syne_in_Japan%29.ogg.mp3',at:2},
+ {song:'Auld Lang Syne (Old Times Mix)',by:'Madam Snowflake（2024，CC BY 4.0，ccMixter）',url:'https://ccmixter.org/content/snowflake/snowflake_-_Auld_Lang_Syne_(Old_Times_Mix).mp3',at:4},
+ {song:'Here We Come A-wassailing（新年頌歌）',by:'U.S. Army Band 合唱團（約2010，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/U.S._Army_Band_-_Here_We_Come_A-wassailing.ogg/U.S._Army_Band_-_Here_We_Come_A-wassailing.ogg.mp3',at:2},
+ {song:'Hark! The Herald Angels Sing',by:'U.S. Army Band 合唱團（約2010，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/43/U.S._Army_Band_-_Hark%21_The_Herald_Angels_Sing.ogg/U.S._Army_Band_-_Hark%21_The_Herald_Angels_Sing.ogg.mp3',at:2},
+ {song:'Good King Wenceslaus',by:'U.S. Army Band 合唱團（約2010，公有領域）',url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/U.S._Army_Band_-_Good_King_Wenceslaus.ogg/U.S._Army_Band_-_Good_King_Wenceslaus.ogg.mp3',at:2}
 ];
 function shuffledBag(excludeFirst){
  var bag=PICKS.map(function(_,i){return i});
@@ -577,7 +581,7 @@ function shuffledBag(excludeFirst){
 }
 function nextPick(){
  var state=null;
- try{state=JSON.parse(localStorage.getItem('ukiyoeSongBagV2')||'null')}catch(e){}
+ try{state=JSON.parse(localStorage.getItem('ukiyoeSongBagV3')||'null')}catch(e){}
  if(!state||!Array.isArray(state.bag)||typeof state.pos!=='number'||state.bag.length!==PICKS.length){
   state={bag:shuffledBag(-1),pos:0,last:-1};
  }
@@ -587,7 +591,7 @@ function nextPick(){
  var idx=state.bag[state.pos];
  var roundPos=state.pos+1;
  state.pos+=1;state.last=idx;
- try{localStorage.setItem('ukiyoeSongBagV2',JSON.stringify(state))}catch(e){}
+ try{localStorage.setItem('ukiyoeSongBagV3',JSON.stringify(state))}catch(e){}
  return {idx:idx,roundPos:roundPos};
 }
 function stopMusic(){
