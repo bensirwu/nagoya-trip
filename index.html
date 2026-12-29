@@ -346,10 +346,23 @@ body.big-text .card p,body.big-text .card li{font-size:1.08rem;line-height:1.85}
 /* 2026-12-29 04:23 meeting polish: preparation purple left accent to tell apart from family gold */
 #ready .card{border-left:5px solid #7c3aed!important;}
 </style>
+
+<style>/* ui-parts-v1: shadcn focus ring + daisyUI/Tabler card-button hierarchy, Lucide-style inline icon, no framework */
+:root{--ring:rgba(45,90,76,.30);--card-border:rgba(45,90,76,.14)}
+::selection{background:#bbf7d0;color:#14532d}
+button,.tab-btn,.filter-btn{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+button:hover{transform:translateY(-1px)}button:active{transform:translateY(0) scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.card,.news-item{border:1px solid var(--card-border);box-shadow:0 1px 2px rgba(45,60,50,.05),0 8px 24px rgba(45,60,50,.07);transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){.card:hover,.news-item:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(45,60,50,.07),0 14px 32px rgba(45,60,50,.11)}}
+.badge,.news-tag,.date-badge{border-radius:999px;letter-spacing:.01em}
+.ui-icon{width:1em;height:1em;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){button,.card,.news-item{transition:none}button:hover,.card:hover,.news-item:hover{transform:none}}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
-    <h1 id="trip-title">名古屋旅遊情報站</h1>
+    <h1 id="trip-title"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 名古屋旅遊情報站</h1>
     <p id="trip-dates">載入中...</p>
     <p id="countdown" class="countdown"></p>
     <p id="updated-at" style="margin-top:4px; font-size:0.75rem; opacity:0.8;"></p>
