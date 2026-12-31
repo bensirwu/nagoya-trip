@@ -380,353 +380,56 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <p id="countdown" class="countdown"></p>
     <p id="updated-at" style="margin-top:4px; font-size:0.75rem; opacity:0.8;"></p>
   </header>
-<!-- 名古屋浮世繪短片（canvas程式繪製，概念參考lemo-opuscar Ukiyo-e；點擊才播放，離線可看） -->
+<!-- 名古屋現實景短片（Gemini生成三段，點擊才載入播放；第4、5段待補） -->
 <style>
-#ukiyoe-film{max-width:760px;margin:14px auto 4px;padding:0 14px}
-#ukiyoe-film .film-card{background:#fffaf0;border:2px solid #d6c7a8;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(90,60,40,.12)}
-#ukiyoe-film h2{font-size:1.05rem;color:#7f1d2d;margin:2px 4px 10px}
-#ukiyoe-wrap{position:relative;border-radius:10px;overflow:hidden;background:#f3e9d2}
-#ukiyoe-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
-#ukiyoe-play{position:absolute;inset:0;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:100%;border:0;background:rgba(24,32,48,.18);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-#ukiyoe-play span{display:inline-block;background:rgba(185,28,58,.92);border-radius:999px;padding:12px 26px;min-height:48px}
-#ukiyoe-play:focus-visible{outline:3px solid #b91c3a;outline-offset:-3px}
-#ukiyoe-mute{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:rgba(24,32,48,.55);color:#fff;font-size:1rem;padding:8px 14px;cursor:pointer;display:block}
-#ukiyoe-bar{height:6px;background:#e7dcc4;border-radius:99px;margin-top:10px;overflow:hidden}
-#ukiyoe-prog{height:100%;width:0;background:#b91c3a;transition:width .2s linear}
-#ukiyoe-film p{font-size:.85rem;color:#6b5a48;margin:8px 4px 2px}
+#real-film{max-width:760px;margin:14px auto 4px;padding:0 14px}
+#real-film .film-card{background:#fffaf0;border:2px solid #d6c7a8;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(90,60,40,.12)}
+#real-film h2{font-size:1.05rem;color:#7f1d2d;margin:2px 4px 10px}
+#real-wrap{position:relative;border-radius:10px;overflow:hidden;background:#182030;aspect-ratio:16/9}
+#real-video{display:block;width:100%;height:100%;object-fit:cover}
+#real-play{position:absolute;inset:0;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:100%;border:0;background:rgba(24,32,48,.18);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#real-play span{display:inline-block;background:rgba(185,28,58,.92);border-radius:999px;padding:12px 26px;min-height:48px}
+#real-mute{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:rgba(24,32,48,.55);color:#fff;font-size:1rem;padding:8px 14px;cursor:pointer}
+#real-bar{height:6px;background:#e7dcc4;border-radius:99px;margin-top:10px;overflow:hidden}
+#real-prog{height:100%;width:0;background:#b91c3a;transition:width .2s linear}
+#real-film p{font-size:.85rem;color:#6b5a48;margin:8px 4px 2px}
 </style>
-<section id="ukiyoe-film" aria-label="名古屋浮世繪短片">
+<section id="real-film" aria-label="名古屋現實景行程短片">
  <div class="film-card">
-  <h2>🎬 名古屋浮世繪・五天行程</h2>
-  <div id="ukiyoe-wrap">
-   <canvas id="ukiyoe-canvas" width="960" height="540" role="img" aria-label="浮世繪風動畫：五天行程，抵達榮燈飾、熱田神宮大須拉拉熊、白川鄉合掌村、名古屋城鰻魚飯拉麵祭、榮購物機場返台"></canvas>
-   <button id="ukiyoe-play" type="button"><span>▶ 播放短片</span></button>
-   <button id="ukiyoe-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
+  <h2>🎬 名古屋現實景・行程短片</h2>
+  <div id="real-wrap">
+   <video id="real-video" playsinline preload="none" aria-label="現實景影片：榮夜景、熱田神宮與大須、白川鄉合掌村雪景"></video>
+   <button id="real-play" type="button"><span>▶ 播放短片</span></button>
+   <button id="real-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
-  <div id="ukiyoe-bar"><div id="ukiyoe-prog"></div></div><p id="ukiyoe-song">🎵 12首真人演唱過年／冬季歌隨機洗牌輪播（一輪播完前不重複）：Speck、J.Lang、Jeris 等，音樂隨影片100秒結束</p>
+  <div id="real-bar"><div id="real-prog"></div></div>
+  <p>🎵 現實景三段（約29秒）：榮夜景 → 熱田神宮・大須 → 白川鄉合掌村，含影片音樂；第4、5段（名古屋城・機場返程）待補。</p>
  </div>
 </section>
 <script>
 (function(){
-var cv=document.getElementById('ukiyoe-canvas');if(!cv)return;
-var x=cv.getContext('2d');if(x&&!x.roundRect){x.roundRect=function(a,b,w,h){this.rect(a,b,w,h);};}var W=960,H=540,btn=document.getElementById('ukiyoe-play'),prog=document.getElementById('ukiyoe-prog');
-var VERM='#c73e2e',GOLD='#d4a020',INK='#262228',DEEP='#12304a';
-function R(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648}}
-function sky(a,b){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)}
-function ell(cx,cy,rx,ry,c){x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.29);x.fill()}
-function poly(p,c){x.fillStyle=c;x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.closePath();x.fill()}
-function line(a,b,c,w){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
-function sun(cx,cy,r,c){ell(cx,cy,r,r,c||VERM)}
-function clouds(t,c,seed){var r=R(seed);for(var i=0;i<5;i++){var bx=(r()*W+t*(8+i*3))%(W+260)-130,by=40+r()*150,s=.7+r()*.7;
- ell(bx,by,90*s,16*s,c);ell(bx+50*s,by-10*s,70*s,14*s,c);ell(bx-55*s,by-6*s,60*s,12*s,c)}}
-function waves(t,y0){var cols=['#1d4e6b','#2f7f7f','#5aa0a0'];
- for(var row=0;row<3;row++){var y=y0+row*24;x.strokeStyle=cols[row];
-  for(var px=-40;px<W+40;px+=56){var ox=px+Math.sin(t*1.4+row)*10;
-   x.lineWidth=5;x.beginPath();x.arc(ox+28,y+20,28,Math.PI,0);x.stroke();
-   x.lineWidth=3;x.beginPath();x.arc(ox+28,y+20,18,Math.PI,0);x.stroke()}}}
-function snow(t,n,seed){var r=R(seed);x.fillStyle='rgba(255,255,255,.95)';
- for(var i=0;i<n;i++){var px=(r()*W+Math.sin(t+r()*6)*18)%W,py=(r()*H+t*(28+r()*32))%H,rr=1.4+r()*2;
-  x.beginPath();x.arc(px,py,rr,0,6.29);x.fill()}}
-function pine(px,py,s){line([px,py],[px+14*s,py-70*s],'#3c2a1e',7*s);
- [[-38,-78,52],[28,-96,58],[0,-122,46]].forEach(function(o){
-  ell(px+o[0]*s,py+o[1]*s,o[2]*s,16*s,'#22543e');ell(px+o[0]*s,py+(o[1]-6)*s,o[2]*s,12*s,'#f0f4ee')})}
-function roof(cx,y,w,h){poly([[cx-w/2,y],[cx-w/2+26,y-h],[cx+w/2-26,y-h],[cx+w/2,y],[cx+w/2-14,y+8],[cx-w/2+14,y+8]],'#203a4a');
- line([cx-w/2,y],[cx-w/2-16,y-14],'#203a4a',7);line([cx+w/2,y],[cx+w/2+16,y-14],'#203a4a',7)}
-function castle(t){sky('#a8cddc','#f3e9d2');sun(770,110,58);clouds(t,'#faf4e4',2);
- poly([[0,470],[240,360],[520,440],[760,350],[W,430],[W,H],[0,H]],'#60826e');
- poly([[0,500],[300,420],[640,490],[W,430],[W,H],[0,H]],'#466958');
- var cx=430+Math.sin(t*.5)*4;
- poly([[cx-170,470],[cx-120,380],[cx+120,380],[cx+170,470]],'#787872');
- [[300,382,74],[252,312,66],[204,248,58],[150,192,50]].forEach(function(o){
-  x.fillStyle='#f8f4e8';x.fillRect(cx-o[0]/2,o[1]-o[2],o[0],o[2]);
-  x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(cx-o[0]/2,o[1]-o[2],o[0],o[2]);
-  x.fillStyle=DEEP;for(var wx=cx-o[0]/2+22;wx<cx+o[0]/2-10;wx+=42)x.fillRect(wx,o[1]-o[2]+16,18,o[2]-30);
-  roof(cx,o[1]-o[2]+4,o[0]+56,30)});
- x.fillStyle='#f8f4e8';x.fillRect(cx-34,96,68,46);x.strokeStyle=INK;x.strokeRect(cx-34,96,68,46);roof(cx,100,128,34);
- [-46,46].forEach(function(s){ell(cx+s,66,10,14,GOLD);poly([[cx+s,44],[cx+s-12,66],[cx+s+12,66]],GOLD)});
- pine(120,480,1.15);pine(820,490,1.3);pine(700,470,.8);waves(t,492);snow(t,55,3)}
-function sakae(t){sky('#343a69','#e89669');sun(150,120,46,'#f0aa5a');clouds(t,'#f5cdb4',5);
- var r=R(9);
- for(var i=0;i<11;i++){var bx=i*92-10,h=120+r()*140;
-  x.fillStyle=['#263050','#343c60','#2c3658'][i%3];x.fillRect(bx,470-h,78,h);
-  for(var wy=478-h;wy<455;wy+=24)for(var wx=bx+10;wx<bx+66;wx+=20)
-   if(r()>.45){x.fillStyle='rgb(255,'+(200+Math.floor(55*Math.sin(t*3+wx+wy)))+',130)';x.fillRect(wx,wy,11,13)}}
- var cx=480,base=478,top=120;
- [-1,1].forEach(function(s){line([cx+s*62,base],[cx+s*16,top+70],'#e1e1e6',6);line([cx+s*30,base],[cx+s*8,top+70],'#c8cdd7',4)});
- for(i=0;i<9;i++){var y=base-i*36,w=62-i*5.4;line([cx-w,y],[cx+w,y],'#d7dae4',4);
-  line([cx-w,y],[cx+w,y-36],'#b4bcc9',2);line([cx+w,y],[cx-w,y-36],'#b4bcc9',2)}
- x.fillStyle=VERM;x.fillRect(cx-52,top+38,104,38);line([cx,top+38],[cx,top-28],'#e6e6eb',5);
- ell(cx,top-31,7,7,Math.floor(t*2)%2?'#ff503c':'#ffc8a0');
- var fx=800,fy=300,fr=105;x.strokeStyle='#f0dcc8';x.lineWidth=5;
- x.beginPath();x.arc(fx,fy,fr,0,6.29);x.stroke();
- for(i=0;i<8;i++){var a=t*.35+i*Math.PI/4,px=fx+fr*Math.cos(a),py=fy+fr*Math.sin(a);
-  line([fx,fy],[px,py],'#dccdbd',3);ell(px,py+1,13,11,[VERM,GOLD,'#2f7f7f','#f0f0f0'][i%4])}
- line([fx,fy],[fx-55,478],'#dccdbd',6);line([fx,fy],[fx+55,478],'#dccdbd',6);
- x.fillStyle='#1e243e';x.fillRect(0,470,W,H-470);
- for(i=0;i<26;i++)ell((i*83+t*70)%W,496+(i%3)*14,11,4,'#ffd68c');
- snow(t,45,11)}
-function gassho(px,py,s){x.fillStyle='#eee4cd';x.fillRect(px-58*s,py-58*s,116*s,58*s);
- x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(px-58*s,py-58*s,116*s,58*s);
- poly([[px-78*s,py-52*s],[px,py-150*s],[px+78*s,py-52*s],[px+58*s,py-40*s],[px,py-128*s],[px-58*s,py-40*s]],'#69523a');
- poly([[px-78*s,py-52*s],[px,py-150*s],[px+78*s,py-52*s],[px+62*s,py-58*s],[px,py-136*s],[px-62*s,py-58*s]],'#faf8f2');
- x.fillStyle='#5a3c26';x.fillRect(px-14*s,py-42*s,28*s,42*s);
- x.fillStyle='#ffc460';x.fillRect(px-42*s,py-48*s,18*s,18*s);x.fillRect(px+24*s,py-48*s,18*s,18*s)}
-function shirakawa(t){sky('#96b9d2','#f0eee6');sun(130,96,44,'#f0c896');clouds(t,'#ffffff',13);
- [[[0,360],[220,150],[430,360]],[[330,370],[590,120],[850,370]],[[650,380],[860,190],[W,330],[W,380]]].forEach(function(p,i){
-  poly(p,i%2?'#5c7e9b':'#6e8ca5');var cx=p[1][0],cy=p[1][1];
-  poly([[cx-52,cy+58],[cx,cy],[cx+52,cy+58],[cx+24,cy+44],[cx,cy+66],[cx-24,cy+44]],'#faf8f2')});
- x.fillStyle='#f2f4f0';x.fillRect(0,360,W,H-360);
- poly([[0,520],[330,448],[620,500],[W,452],[W,H],[0,H]],'#78afc3');waves(t,492);
- gassho(215,452,1.05);gassho(500,470,1.3);gassho(775,448,.95);gassho(640,430,.62);
- [[500,275],[215,294]].forEach(function(o){for(var i=0;i<4;i++){
-  ell(o[0]+Math.sin(t*2+i)*9+i*4,o[1]-((t*22+i*17)%68),7+i*4,7+i*4,'rgba(235,235,238,.9)')}});
- pine(80,470,.9);pine(905,478,1);snow(t,170,17)}
-function eel(t){sky('#f6e2be','#eec8a0');sun(815,105,52);
- ell(130,485,290,155,'#96af96');ell(850,505,290,155,'#789e87');clouds(t,'#fff8e8',19);
- x.fillStyle='#603a26';x.fillRect(0,430,W,H-430);
- for(var i=0;i<8;i++)line([0,442+i*14],[W,442+i*14],'#4c2c1c',3);
- var bx=480,by=392;
- poly([[bx-255,by],[bx+255,by],[bx+225,by+78],[bx-225,by+78]],'#1c181c');
- ell(bx,by,255,58,'#faf6eb');x.strokeStyle=GOLD;x.lineWidth=4;
- x.beginPath();x.ellipse(bx,by,255,58,0,0,6.29);x.stroke();
- for(i=0;i<4;i++){var y=by-38+i*25;x.fillStyle='#7a3e22';
-  x.beginPath();x.roundRect(bx-205,y,410,21,10);x.fill();
-  for(var px=bx-180;px<bx+190;px+=46)ell(px+10*Math.sin(t*2+i)+11,y+7,11,3,'#d78c50')}
- x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=6;x.lineCap='round';
- for(i=0;i<5;i++){var sx=bx-150+i*75;x.beginPath();
-  for(var j=0;j<6;j++){var px2=sx+16*Math.sin(t*2.4+j*.9+i),py=by-72-j*22;
-   j?x.lineTo(px2,py):x.moveTo(px2,py)}x.stroke()}
- var lift=Math.sin(Math.min(t,4.4)/4.4*Math.PI)*26;
- line([bx+120,by-150-lift],[bx+330,by-235-lift],'#462c1a',7);
- line([bx+132,by-132-lift],[bx+345,by-205-lift],'#462c1a',7);
- x.fillStyle='#7a3e22';x.beginPath();x.roundRect(bx+78,by-158-lift,100,30,12);x.fill();
- [[150,'#d25a46'],[812,'#5a965a']].forEach(function(o){
-  ell(o[0],460,62,22,'#f8f4e8');ell(o[0],460,38,12,o[1])});
- snow(t,26,23)}
-
-function people3(cx,cy,s,t){var cols=[VERM,'#2f7f7f',GOLD];
- for(var i=0;i<3;i++){var px=cx+(i-1)*44*s,py=cy+Math.sin(t*3+i*2)*3*s;
-  ell(px,py-52*s,13*s,13*s,'#f2c9a0');
-  x.fillStyle=cols[i];x.beginPath();x.roundRect(px-15*s,py-40*s,30*s,44*s,10*s);x.fill();
-  line([px-8*s,py+4*s],[px-12*s,py+34*s],INK,6*s);line([px+8*s,py+4*s],[px+14*s,py+34*s],INK,6*s);
-  line([px+14*s,py-30*s],[px+30*s,py-52*s+Math.sin(t*4+i)*6*s],cols[i],6*s)}}
-function plane(px,py,s,t){x.save();x.translate(px,py+Math.sin(t*2)*4);x.scale(s,s);
- ell(0,0,86,17,'#faf6eb');poly([[62,-4],[104,-34],[118,-32],[92,2]],VERM);
- poly([[-6,-8],[-38,-48],[-14,-50],[22,-10]],'#2f7f7f');poly([[-2,10],[-30,42],[-8,42],[24,12]],'#2f7f7f');
- x.fillStyle=DEEP;for(var i=-52;i<58;i+=17)ell(i,-4,6,5,DEEP);x.restore()}
-function torii(cx,cy,s){x.fillStyle=VERM;
- x.fillRect(cx-120*s,cy-150*s,240*s,20*s);x.fillRect(cx-96*s,cy-112*s,192*s,15*s);
- x.fillRect(cx-92*s,cy-150*s,20*s,150*s);x.fillRect(cx+72*s,cy-150*s,20*s,150*s);
- x.fillRect(cx-8*s,cy-130*s,16*s,34*s)}
-function bear(px,py,s,t){var bob=Math.sin(t*3)*4*s;
- ell(px-34*s,py-96*s+bob,20*s,20*s,'#a9743f');ell(px+34*s,py-96*s+bob,20*s,20*s,'#a9743f');
- ell(px-34*s,py-96*s+bob,10*s,10*s,'#f2d7ae');ell(px+34*s,py-96*s+bob,10*s,10*s,'#f2d7ae');
- ell(px,py-62*s+bob,52*s,46*s,'#b9834c');ell(px,py-48*s+bob,27*s,19*s,'#f7ead2');
- ell(px-18*s,py-72*s+bob,5*s,7*s,INK);ell(px+18*s,py-72*s+bob,5*s,7*s,INK);
- ell(px,py-56*s+bob,7*s,5*s,INK);ell(px,py+8*s,44*s,40*s,'#b9834c');ell(px,py+14*s,27*s,27*s,'#f7ead2')}
-function ramenBowl(cx,cy,s,t){ell(cx,cy,92*s,26*s,'#faf6eb');x.strokeStyle=VERM;x.lineWidth=5*s;
- x.beginPath();x.ellipse(cx,cy,92*s,26*s,0,0,6.29);x.stroke();
- poly([[cx-92*s,cy],[cx+92*s,cy],[cx+52*s,cy+52*s],[cx-52*s,cy+52*s]],DEEP);
- ell(cx,cy-2*s,78*s,19*s,'#e8a13c');
- x.strokeStyle='#f7d774';x.lineWidth=4*s;
- for(var i=0;i<4;i++){x.beginPath();x.arc(cx-42*s+i*28*s,cy-4*s,13*s,Math.PI,0);x.stroke()}
- ell(cx+34*s,cy-8*s,17*s,12*s,'#fff3d6');ell(cx+34*s,cy-8*s,8*s,6*s,'#f0a020');
- x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5*s;x.lineCap='round';
- for(i=0;i<3;i++){var sx=cx-38*s+i*38*s;x.beginPath();
-  for(var j=0;j<5;j++){var px=sx+11*s*Math.sin(t*2.6+j+i),py=cy-26*s-j*17*s;j?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}}
-function shopBag(px,py,s,c){x.fillStyle=c;x.beginPath();x.roundRect(px-30*s,py-38*s,60*s,72*s,6*s);x.fill();
- x.strokeStyle=INK;x.lineWidth=5*s;x.beginPath();x.arc(px,py-38*s,17*s,Math.PI,0);x.stroke();
- ell(px,py,13*s,13*s,'#fff6e6')}
-function day1(t){sakae(t);plane(180+((t*55)%620),92,.72,t);
- x.fillStyle='rgba(250,246,235,.94)';x.beginPath();x.roundRect(56,318,250,64,12);x.fill();
- x.strokeStyle=VERM;x.lineWidth=4;x.stroke();x.fillStyle='#7f1d2d';
- x.font='bold 34px "Noto Serif TC",serif';x.textAlign='center';x.textBaseline='middle';
- x.fillText('Workman',181,352);people3(480,452,.92,t)}
-function day3(t){sky('#b7d3df','#f6e8cf');sun(820,96,50);clouds(t,'#fff8e8',29);
- poly([[0,430],[260,340],[560,420],[W,350],[W,H],[0,H]],'#5f8268');
- x.fillStyle='#e9dcc0';x.fillRect(0,428,W,H-428);
- torii(300,448,1.25);pine(92,470,1.05);pine(560,462,.85);
- for(var i=0;i<6;i++){var lx=610+i*56,ly=252+Math.sin(t*2+i)*4;
-  line([lx,196],[lx,ly-24],INK,3);ell(lx,ly,20,27,[VERM,GOLD,'#2f7f7f'][i%3])}
- x.fillStyle='#7f1d2d';x.font='bold 30px "Noto Serif TC",serif';x.textAlign='center';
- x.fillText('大須商店街',752,196);
- bear(752,438,1.02,t);people3(430,470,.8,t);snow(t,42,31)}
-function day4(t){castle(t);
- x.save();x.globalAlpha=.96;ramenBowl(742,438,.92,t);x.restore();
- x.fillStyle=VERM;x.beginPath();x.roundRect(600,300,284,52,24);x.fill();
- x.fillStyle='#fff6e6';x.font='bold 29px "Noto Serif TC",serif';x.textAlign='center';x.textBaseline='middle';
- x.fillText('🍜 拉麵祭最後一天',742,327);
- ell(150,438,118,34,'#1c181c');ell(150,430,118,34,'#faf6eb');
- x.fillStyle='#7a3e22';x.beginPath();x.roundRect(58,408,184,24,11);x.fill();
- x.fillStyle='#7f1d2d';x.font='bold 25px "Noto Serif TC",serif';x.fillText('鰻魚飯',150,488);
- people3(480,486,.68,t)}
-function day5(t){sky('#f2b183','#f7e3bd');sun(760,150,64,'#e8763c');clouds(t,'#fff0dc',37);
- x.fillStyle='#466958';x.fillRect(0,452,W,H-452);waves(t,496);
- x.fillStyle='#8a94a6';x.fillRect(96,300,54,154);poly([[82,302],[123,238],[164,302]],DEEP);
- ell(123,330,17,17,'#ffe9a8');x.fillStyle=INK;x.font='bold 24px serif';x.textAlign='center';
- x.fillText('NGO',123,402);
- plane(300+((t*72)%560),128,.9,t);
- shopBag(640,448,1,VERM);shopBag(716,456,.86,'#2f7f7f');shopBag(788,448,.94,GOLD);
- people3(430,452,1,t);snow(t,36,41)}
-var FILM_LEN=100,SCENE_LEN=20;
-var SC=[[day1,'2/12抵達',['2/12 抵達中部機場，家人3人出發','榮燈飾，MIRAI TOWER 夜色','Workman買保暖，明天雪地用得到','Aeon晚餐，輕鬆走不趕場']],
-[day3,'2/13熱田大須',['2/13 熱田神宮參拜','蓬萊軒等太久就改吃別的','大須商店街，設時間上限','PARCO拉拉熊優先，南館特賣順路看']],
-[shirakawa,'2/14白川鄉',['2/14 白川鄉合掌村，雪靜靜落下','展望台看村落，屋頂積雪','飛驒高山老街，慢慢逛','回名古屋，累了就簡單吃早休息']],
-[day4,'2/15名古屋城',['2/15 名古屋城本丸御殿','しら河鰻魚飯，慢慢吃','名古屋站購物可刪減','拉麵祭最後一天，18:00前到']],
-[day5,'2/16返台',['2/16 榮最後購物，買清單上的就好','回飯店拿行李，不趕場','機場退稅確認後再託運','返台，名古屋下次見，家人3人']]];
-function draw(t){
- var idx=Math.min(SC.length-1,Math.floor(t/SCENE_LEN)),lt=t-idx*SCENE_LEN;
- SC[idx][0](lt);
- if(lt>SCENE_LEN-.6&&idx<SC.length-1){x.save();x.globalAlpha=(lt-(SCENE_LEN-.6))/.6;SC[idx+1][0](0);x.restore()}
- var title=SC[idx][1];
- x.fillStyle=VERM;x.fillRect(884,34,48,44+title.length*40);
- x.strokeStyle='#822018';x.lineWidth=3;x.strokeRect(884,34,48,44+title.length*40);
- x.fillStyle='#fff6e6';x.font='bold 30px "Noto Serif TC","Songti TC",serif';
- x.textAlign='center';x.textBaseline='middle';
- for(var i=0;i<title.length;i++)x.fillText(title[i],908,64+i*40);
- var seg=Math.min(3,Math.floor(lt/5)),st=lt-seg*5;
- var a=Math.max(0,Math.min(1,st/.7)*Math.min(1,st>4.5?(5-st)/.5:1));
- if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(24,32,48,.72)';
-  x.beginPath();x.roundRect(W/2-360,H-82,720,48,22);x.fill();
-  x.fillStyle='#fff6e6';x.font='bold 27px "Noto Serif TC","Songti TC",serif';
-  x.fillText(SC[idx][2][seg],W/2,H-58);x.restore()}
- if(t<4){x.save();x.globalAlpha=t<3.2?1:(4-t)/.8;
-  x.font='bold 58px "Noto Serif TC","Songti TC",serif';x.fillStyle='#18304a';
-  x.strokeStyle='#faf4e4';x.lineWidth=5;x.strokeText('名古屋浮世繪',W/2,86);
-  x.fillText('名古屋浮世繪',W/2,86);
-  x.font='bold 26px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
-  x.fillText('2027.2.12 – 2.16 ・ 家人3人',W/2,140);x.restore()}
- if(t>FILM_LEN-3){x.save();var a2=Math.min(1,(t-(FILM_LEN-3))/1.2);
-  x.fillStyle='rgba(243,233,210,'+(.47*a2)+')';x.fillRect(0,0,W,H);
-  x.globalAlpha=a2;x.font='bold 54px "Noto Serif TC","Songti TC",serif';x.fillStyle='#963028';
-  x.fillText('明年二月，名古屋見',W/2,H/2-30);x.restore()}
- x.strokeStyle='#5a3c28';x.lineWidth=4;x.strokeRect(10,10,W-20,H-20);
- x.strokeStyle='#966e46';x.lineWidth=2;x.strokeRect(20,20,W-40,H-40);
+var v=document.getElementById('real-video'),btn=document.getElementById('real-play'),mute=document.getElementById('real-mute'),prog=document.getElementById('real-prog');
+if(!v||!btn)return;var loaded=false,loading=false;
+function setLabel(t){btn.querySelector('span').textContent=t}
+function load(){
+ if(loaded)return Promise.resolve();if(loading)return loading;
+ setLabel('⏳ 載入影片中…');
+ loading=Promise.all([0,1,2,3].map(function(i){return fetch('video/part-0'+i+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})})).then(function(parts){var t=parts.join('');
+  var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;
+ }).catch(function(){setLabel('⚠ 載入失敗，點我重試');loading=null;throw new Error('load')});
+ return loading;
 }
-try{draw(3)}catch(e){x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.fillStyle='#963028';x.font='bold 54px serif';x.textAlign='center';x.fillText('名古屋浮世繪',W/2,H/2)} window.addEventListener('load',function(){if(!playing){try{draw(3)}catch(e){}}});
-var playing=false,start=0;
-function step(now){
- if(!playing)return;
- var t=(now-start)/1000;
- if(t>=FILM_LEN){draw(FILM_LEN-.01);prog.style.width='100%';playing=false;
-  if(window.__ukiyoeStopMusic)window.__ukiyoeStopMusic();
-  btn.innerHTML='<span>↻ 再播一次</span>';btn.style.display='block';return}
- draw(t);prog.style.width=(t/FILM_LEN*100)+'%';requestAnimationFrame(step);
-}
-
-/* 浮世繪配樂（2026-12-27 主人指示）：只播唱日文的真人演唱，一次一首播滿 100 秒影片。
-   英文歌與舊歌全部拿掉、無器樂備援；每首歌長都超過 100 秒，從適當段落起播，
-   最後 2 秒淡出、與影片同時結束，不中途換歌、不提早沒聲音。
-   授權逐首標示（ccMixter 錄音授權頁核對）：veezyn 三首日文歌 2016（CC BY 3.0／CC BY-NC 3.0）、
-   Ivan Chew ft. Lynn Dresel 竹田子守唄 2016 CC BY-NC、IS ft. Anji Bee「Kokoro Ga」2016 CC BY-NC、
-   Ivan Chew 金屬混音版 2016 CC BY-NC。ccMixter 防盜連（403），已改自架：合法授權音檔剪成 100 秒以 audio/*.b64 存放，播放時解碼。
-   隨機用洗牌袋：一輪播完前不重複，localStorage 記住進度，重新進站接著播。 */
-function musicLabel(){return '🔊 音樂'}
-var muted=false,muteBtn=document.getElementById('ukiyoe-mute');
-var realAudio=null,musicTimer=null,fadeTimer=null,playToken=0;
-var PICKS=[
- {song:'夢を追い続けるのに期限はない（Yume o mitsuzukeruniwa kigen wa nai.）',by:'veezyn 日文演唱（2016，CC BY 3.0，ccMixter）',url:'audio/yume.b64',at:0,dur:100},
- {song:'愛の誓い（Ai no Chikai）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'audio/ai.b64',at:0,dur:100},
- {song:'心の声を聞かせて（Kokoro no koe o kikasete）',by:'veezyn 日文演唱（2016，CC BY-NC 3.0，ccMixter）',url:'audio/kokoro.b64',at:0,dur:100},
- {song:'竹田の子守唄（Takeda Lullaby）',by:'Lynn Dresel 日文演唱・Ivan Chew 編曲（2016，CC BY-NC，ccMixter）',url:'audio/takeda.b64',at:0,dur:100},
- {song:'Kokoro Ga（心が）',by:'Anji Bee 日文演唱・IS 編曲（2016，CC BY-NC，ccMixter）',url:'audio/kokoroga.b64',at:0,dur:100},
- {song:'心の声を聞かせて 金屬混音版（Kokoro No Koe O Kikasete Metal Remix）',by:'veezyn 日文演唱・Ivan Chew 混音（2016，CC BY-NC，ccMixter）',url:'audio/metal.b64',at:0,dur:100}
-];
-function shuffledBag(excludeFirst){
- var bag=PICKS.map(function(_,i){return i});
- for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t}
- if(bag.length>1&&bag[0]===excludeFirst){var t2=bag[0];bag[0]=bag[1];bag[1]=t2}
- return bag;
-}
-function nextPick(){
- var state=null;
- try{state=JSON.parse(localStorage.getItem('ukiyoeSongBagV4')||'null')}catch(e){}
- if(!state||!Array.isArray(state.bag)||typeof state.pos!=='number'||state.bag.length!==PICKS.length){
-  state={bag:shuffledBag(-1),pos:0,last:-1};
- }
- if(state.pos>=state.bag.length){
-  state={bag:shuffledBag(state.last),pos:0,last:state.last};
- }
- var idx=state.bag[state.pos];
- var roundPos=state.pos+1;
- state.pos+=1;state.last=idx;
- try{localStorage.setItem('ukiyoeSongBagV4',JSON.stringify(state))}catch(e){}
- return {idx:idx,roundPos:roundPos};
-}
-function stopMusic(){
- playToken++;
- if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
- if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null}
- if(realAudio){try{realAudio.pause()}catch(e){}}
-}
-window.__ukiyoeStopMusic=stopMusic;
-function scheduleMusicEnd(){
- if(musicTimer)clearTimeout(musicTimer);
- if(fadeTimer)clearInterval(fadeTimer);
- var t0=performance.now();
- fadeTimer=setInterval(function(){
-  var remain=FILM_LEN-(performance.now()-t0)/1000;
-  if(remain<=2&&remain>0&&realAudio&&!realAudio.paused)realAudio.volume=.95*Math.max(0,remain/2);
-  if(remain<=0){clearInterval(fadeTimer);fadeTimer=null}
- },100);
- musicTimer=setTimeout(stopMusic,FILM_LEN*1000);
-}
-function startMusic(){
- stopMusic();
- var token=playToken,attempts=0,cap=document.getElementById('ukiyoe-song');
- scheduleMusicEnd();
- function tryNext(){
-  if(!playing||token!==playToken)return;
-  if(attempts>=PICKS.length*3){
-   if(cap)cap.textContent='🎵 人聲歌曲串流暫時連不上，本次靜默播放（不播器樂）';
-   return;
-  }
-  attempts++;
-  var sel=nextPick(),pick=PICKS[sel.idx];
-  realAudio=new Audio();realAudio.preload='auto';
-  fetch(pick.url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(b64){
-   var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   realAudio.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-   realAudio.load();
-  }).catch(function(){if(playing&&token===playToken)tryNext()});
-  realAudio.muted=muted;realAudio.volume=.95;
-  var started=false;
-  var fail=function(){if(!started&&playing&&token===playToken)tryNext()};
-  realAudio.addEventListener('error',fail);
-  realAudio.addEventListener('ended',function(){if(started&&playing&&token===playToken){try{realAudio.currentTime=pick.at||0;realAudio.play()}catch(e){}}});
-  var playFrom=function(){
-   if(started||!playing||token!==playToken)return;
-   var dur=isFinite(realAudio.duration)?realAudio.duration:0;
-   if(dur>0&&dur<FILM_LEN-2){fail();return}
-   var at=pick.at||0;
-   at=0;
-   try{realAudio.currentTime=at}catch(e){}
-   if(cap)cap.textContent='🎵 本輪第'+sel.roundPos+'／'+PICKS.length+'首・日文真人演唱一首播滿100秒：「'+pick.song+'」'+pick.by+'（洗牌隨機、一輪不重複，最後淡出與影片一起結束）';
-   if(muteBtn&&!muted)muteBtn.textContent='🎵 '+pick.song;
-   var p=realAudio.play();
-   if(p&&p.then)p.then(function(){started=true}).catch(fail);
-   else started=true;
-  };
-  if(realAudio.readyState>=1)playFrom();
-  else{
-   realAudio.addEventListener('loadedmetadata',playFrom,{once:true});
-   setTimeout(function(){if(!started&&realAudio.readyState<1)fail()},20000);
-   realAudio.load();
-  }
- }
- tryNext();
-}
-if(muteBtn)muteBtn.addEventListener('click',function(ev){ev.stopPropagation();
- muted=!muted;muteBtn.textContent=muted?'🔇 靜音':musicLabel();
- if(realAudio)realAudio.muted=muted});
-function playFilm(ev){if(ev)ev.preventDefault();if(playing)return;playing=true;btn.style.display='none';if(muteBtn)muteBtn.style.display='block';try{startMusic();}catch(e){}
- prog.style.width='0';start=performance.now();requestAnimationFrame(step);}
-btn.addEventListener('click',playFilm);
-btn.addEventListener('touchend',playFilm,{passive:false});
+btn.addEventListener('click',function(){
+ load().then(function(){v.play();btn.style.display='none'}).catch(function(){});
+});
+v.addEventListener('click',function(){if(!v.paused){v.pause();setLabel('▶ 繼續播放');btn.style.display='block'}});
+v.addEventListener('timeupdate',function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
+v.addEventListener('ended',function(){prog.style.width='100%';setLabel('↻ 再看一次');btn.style.display='block';v.currentTime=0});
+if(mute)mute.addEventListener('click',function(ev){ev.stopPropagation();v.muted=!v.muted;mute.textContent=v.muted?'🔇 靜音':'🔊 音樂'});
 })();
 </script>
-
 
   <div class="tabs">
     <button class="tab-btn active" aria-pressed="true" onclick="showTab('latest', this)">最新動態＆天氣</button>
