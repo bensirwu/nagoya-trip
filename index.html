@@ -384,7 +384,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <p id="countdown" class="countdown"></p>
     <p id="updated-at" style="margin-top:4px; font-size:0.75rem; opacity:0.8;"></p>
   </header>
-<!-- 名古屋現實景短片（Gemini生成三段，點擊才載入播放；第4、5段待補） -->
+<!-- 名古屋現實景短片（阿芝主角版七段，點擊才載入播放） -->
 <style>
 #real-film{max-width:760px;margin:14px auto 4px;padding:0 14px}
 #real-film .film-card{background:#fffaf0;border:2px solid #d6c7a8;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(90,60,40,.12)}
@@ -402,12 +402,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  <div class="film-card">
   <h2>🎬 名古屋現實景・行程短片</h2>
   <div id="real-wrap">
-   <video id="real-video" playsinline preload="none" aria-label="現實景影片：榮夜景、熱田神宮與大須、白川鄉合掌村雪景"></video>
+   <video id="real-video" playsinline preload="none" aria-label="現實景影片：阿芝露台開場、榮夜景、熱田神宮與大須、白川鄉合掌村、榮購物與機場夕陽"></video>
    <button id="real-play" type="button"><span>▶ 播放短片</span></button>
    <button id="real-mute" type="button" aria-label="靜音切換">🔊 音樂</button>
   </div>
   <div id="real-bar"><div id="real-prog"></div></div>
-  <p>🎵 現實景三段（約29秒）：榮夜景 → 熱田神宮・大須 → 白川鄉合掌村，含影片音樂；第4、5段（名古屋城・機場返程）待補。</p>
+  <p>🎵 阿芝主角版七段（約73秒）：露台開場 → 榮夜景 → 熱田神宮・大須 → 合掌村 → 榮夜景 → 白川鄉 → 榮購物・機場夕陽收尾，含影片音樂。</p>
  </div>
 </section>
 <script>
@@ -418,7 +418,7 @@ function setLabel(t){btn.querySelector('span').textContent=t}
 function load(){
  if(loaded)return Promise.resolve();if(loading)return loading;
  setLabel('⏳ 載入影片中…');
- loading=Promise.all([0,1,2,3].map(function(i){return fetch('video/part-0'+i+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})})).then(function(parts){var t=parts.join('');
+ loading=Promise.all([0,1,2,3,4,5,6].map(function(i){return fetch('video/part-0'+i+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})})).then(function(parts){var t=parts.join('');
   var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));loaded=true;
