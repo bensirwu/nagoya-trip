@@ -381,6 +381,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #latest .news-item a{line-height:1.65;overflow-wrap:anywhere;}
 #latest .news-meta{margin-top:4px;line-height:1.5;}
 </style>
+<style>
+/* 2026-12-31 eight-role meeting: per-spot February temperature grid */
+.spot-temp-grid{background:linear-gradient(180deg,#eff6ff,#fffaf0);border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.spot-temp-title{font-weight:800;color:#1e3a5f;margin:0 0 8px;font-size:.95rem}
+.spot-temp-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.spot-temp{background:rgba(255,255,255,.85);border:1px solid #dbeafe;border-radius:10px;padding:8px 10px}
+.spot-temp .spot-name{font-weight:700;color:#334155}
+.spot-temp .spot-deg{font-size:1.15rem;font-weight:800;color:#0369a1;font-variant-numeric:tabular-nums}
+.spot-temp .spot-note{font-size:.85rem;color:#555;line-height:1.55}
+.spot-temp.highlight{background:#fff1f2;border:2px solid #b91c3a}
+.spot-temp.highlight .spot-deg{color:#b91c3a;font-size:1.3rem}
+.climate-box .climate-src{font-size:.78rem;color:#64748b;margin-top:6px}
+.climate-box .climate-src a{color:#0369a1}
+</style>
 </head>
 <body><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
@@ -668,8 +682,7 @@ if(mute)mute.addEventListener('click',function(ev){ev.stopPropagation();v.muted=
         document.getElementById('trip-dates').textContent = data.trip_info.dates;
         document.getElementById('updated-at').textContent = '資料最後更新：' + fmtUpdated(data.updated_at,lastModified) + (isOfflineCache?'（目前為離線快取資料）':'');
 
-        const forecastMode = new Date() >= new Date('2027-02-02T00:00:00+08:00');
-        let wHtml = `<div class="climate-box"><p style="font-size:1.05rem;font-weight:700;">2月中旬名古屋氣候平均：白天約10°C、清晨約1°C</p><p>穿衣：發熱衣＋毛衣＋防風厚外套、圍巾手套；白川鄉約-5～4°C，防水防滑靴＋暖暖包。${forecastMode?'（已進入出發前10天，下方為即時預報）':'（2/2起下方自動切換為行程即時預報）'}</p></div>`;
+        let wHtml = `<div class="climate-box"><p style="font-size:1.05rem;font-weight:700;">🌡️ 2月中旬各點溫度（氣候平均，非即時預報）</p><p>名古屋市區／榮錦／熱田／大須／名古屋城／Aeon巨蛋前：約1~11°C，北風乾冷、偶飄雪罕見積雪｜中部國際機場：約3~9°C，海風強、體感再冷2~4°C｜飛驒高山：約-5~5°C，積雪約35cm｜白川鄉合掌村：約-5~4°C，積雪約150cm，防水防滑雪靴＋毛帽手套圍巾＋暖暖包＋備乾襪。</p><p>穿衣：發熱衣＋毛衣＋防風厚外套、圍巾手套；各日行程卡「今日重點」下方有當天各點溫度。</p><p>下方為名古屋近5日即時預報；行程各點先看氣候平均，出發前一週（2/5起）再對照行程日預報。</p><p class="climate-src">溫度來源：日本氣象廳1991–2020平年值（2月中旬）<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=51&block_no=47636" target="_blank" rel="noopener">名古屋</a>・<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_10d.php?block_no=47617&prec_no=52" target="_blank" rel="noopener">高山</a>・<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_amd_10d.php?prec_no=52&block_no=1306" target="_blank" rel="noopener">白川</a></p></div>`;
         wHtml += `<p style="font-size:1.1rem;font-weight:700;">名古屋目前氣溫：${data.weather.temp}°C（${data.weather.desc}）</p><div class="weather-grid">`;
         (data.weather.daily || []).forEach(d => { wHtml += `<div class="weather-day"><div><strong>${d.date}</strong></div><div>${d.min}° ~ ${d.max}°C</div><div>降雨 ${d.rain}%</div></div>`; });
         wHtml += '</div>';
@@ -722,6 +735,7 @@ if(mute)mute.addEventListener('click',function(ev){ev.stopPropagation();v.muted=
           <div class="card ${idx===todayIdx?'today-card':''}" id="day-${idx}">
             <div class="day-title">${d.day}｜${d.title}${idx===todayIdx?'（今天）':''}</div>
             ${d.focus?`<p class="day-focus">🎯 今日重點：${d.focus}</p>`:''}
+            ${(d.spot_temps&&d.spot_temps.length)?`<div class="spot-temp-grid"><p class="spot-temp-title">🌡️ 各點溫度｜2月中旬平均（非即時預報，2/5起對照行程日預報）</p><div class="spot-temp-list">${d.spot_temps.map(s=>`<div class="spot-temp${s.highlight?' highlight':''}"><div class="spot-name">${s.spot}</div><div class="spot-deg">${s.temp}</div><div class="spot-note">${s.note||''}</div></div>`).join('')}</div></div>`:''}
             <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
             ${d.transport?`<div style="background:#eef6fb;border-left:5px solid #2b6cb0;border-radius:10px;padding:10px 14px;margin:10px 0;"><strong>🚃 交通票（坐什麼車・買什麼票）</strong><ul style="margin:6px 0 0;">${d.transport.map(t=>`<li>${t.route}<br>🎟️ ${t.ticket}${t.link?` <a class="map-link" href="${t.link}" target="_blank" rel="noopener">${t.label||'官方連結'} →</a>`:''}</li>`).join('')}</ul></div>`:''}
           </div>
