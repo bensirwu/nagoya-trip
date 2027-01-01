@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 18:37 (台灣時間)",
+  "updated_at": "2027-01-01 19:33 (台灣時間)",
   "weather": {
-    "temp": 2.5,
+    "temp": 2.1,
     "desc": "晴朗",
     "daily": [
       {
@@ -14,25 +14,25 @@
         "date": "01-02",
         "min": 0,
         "max": 7,
-        "rain": 43
+        "rain": 39
       },
       {
         "date": "01-03",
         "min": 2,
         "max": 7,
-        "rain": 30
+        "rain": 20
       },
       {
         "date": "01-04",
         "min": 1,
         "max": 8,
-        "rain": 6
+        "rain": 4
       },
       {
         "date": "01-05",
         "min": -1,
         "max": 7,
-        "rain": 6
+        "rain": 18
       }
     ]
   },
