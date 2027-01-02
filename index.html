@@ -423,6 +423,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 details>summary{min-height:44px;display:inline-flex;align-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 details>summary:focus-visible{outline:3px solid #b91c3a;outline-offset:2px;}
 </style>
+<style>
+/* 2027-01-02 04:23 meeting polish: checklist rows easier to tap on phone */
+.check-item{min-height:44px;padding-top:10px;padding-bottom:10px;}
+</style>
 </head>
 <body><a class="skip-link" href="#itinerary">跳到行程 Skip to itinerary</a><canvas id="snow"></canvas><script>const c=document.getElementById("snow");if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();}else{const x=c.getContext("2d");let W,H,fl=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6.28});(function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";fl.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.d+=.01)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fill()});requestAnimationFrame(loop)})();}</script>
   <header>
